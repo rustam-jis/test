@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import closeIcon from '../../../assets/icons/close.svg'
 import chevronRight from '../../../assets/icons/chevron-right.svg'
 import iconPencil from '../../../assets/cabinet/icons/pencil-line-24.svg'
@@ -26,11 +26,24 @@ import {
   utilities,
   type BankCard,
   type Payee,
+  type PaymentCategory,
   type Payment,
 } from '../../../data/cabinetPayments'
 import { matches, SearchField } from '../../../components/SearchField/SearchField'
-import { Card, PageHeader, PageIntro } from '../PageParts/PageParts'
+import { Card, PageHeader, PageIntro, PageTitle } from '../PageParts/PageParts'
 import s from './Payments.module.css'
+
+/** Accent → its tint token (accent/*-tint in tokens.css). */
+const tintOf: Record<PaymentCategory['accent'], string> = {
+  orange: '--palette-orange-alpha',
+  green: '--palette-green-alpha',
+  cyan: '--palette-dodger-alpha',
+  blue: '--palette-sirab-alpha',
+  teal: '--palette-sapphire-alpha',
+  red: '--palette-red-alpha',
+  purple: '--palette-purple-alpha',
+  magenta: '--palette-rubby-red-alpha',
+}
 
 /** Kit avatar type=logo (or monogram) for a payee. */
 function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 }) {
@@ -52,8 +65,10 @@ export function PaymentsView() {
       {/* The mobile app's segmented control (Ödənişlər / Tarixçə / Kartlarım) is one long page on the web: all three open, one after another. */}
       <div className={s.panel}>
         <PayTab query={query} />
-        <HistoryTab query={query} onOpen={setPayment} />
-        {!query && <CardsTab onOpen={setCard} />}
+        <div className={s.pair}>
+          <HistoryTab query={query} onOpen={setPayment} />
+          {!query && <CardsTab onOpen={setCard} />}
+        </div>
       </div>
 
       <Sheet open={payment !== null} label="odenis-detal" onClose={() => setPayment(null)}>
@@ -110,7 +125,7 @@ export function PaymentsView() {
 
 function PayTab({ query }: { query: string }) {
   const shownTemplates = templates.filter((item) => matches(query, item.name, item.number))
-  const shownCategories = paymentCategories.filter((item) => matches(query, item.label))
+  const shownCategories = paymentCategories.filter((item) => matches(query, item.label, item.providers))
   return (
     <>
       {shownTemplates.length > 0 && (
@@ -137,13 +152,27 @@ function PayTab({ query }: { query: string }) {
       </Card>
       )}
       {shownCategories.length > 0 && (
-        <Card id="odenis-kateqoriyalar" title="Kateqoriyalar">
-          <ListItems columns label="Ödəniş kateqoriyaları">
+        <section aria-labelledby="odenis-kateqoriyalar" className={s.categories}>
+          <div className={s.categoriesHeader}>
+            <PageTitle id="odenis-kateqoriyalar">Kateqoriyalar</PageTitle>
+          </div>
+          <ul className={s.categoryGrid}>
             {shownCategories.map((item) => (
-              <ListItem key={item.id} href={item.href} icon={item.icon} title={item.label} />
+              <li key={item.id}>
+                <a href={item.href} className={s.category} style={{ '--accent': `var(--color-accent-${item.accent})`, '--tint': `var(${tintOf[item.accent]})` } as CSSProperties}>
+                  <span className={s.categoryIcon} aria-hidden="true">
+                    <MaskIcon src={item.icon} size={24} />
+                  </span>
+                  <span className={s.categoryText}>
+                    <span className={s.categoryName}>{item.label}</span>
+                    <span className={s.categoryProviders}>{item.providers}</span>
+                    <span className={s.categoryCount}>{item.count}</span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </ListItems>
-        </Card>
+          </ul>
+        </section>
       )}
     </>
   )

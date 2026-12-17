@@ -24,57 +24,75 @@
   grid-column: 1 / -1;
 }
 
-/* Home cards (Figma 486:7850): başlıq and footer p20, content inset 8 so rows run nearly edge to edge */
+/* Gömrük stands apart from the 2×2 cards: 24 above it, like the other blocks on the page (Figma 425:29009) */
+.grid > .wide {
+  margin-top: var(--space-sm);
+}
+
+/* Home cards (Figma 485:7842): başlıq p24/20, footer p20, content p10/16; lists and plates sit in 0.5px r16 frames, 20 apart */
 .grid > article {
   gap: 0;
   padding: 0;
 }
 
-.grid > article > header,
+.grid > article > header {
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
 .grid > article > footer {
   padding: var(--space-lg);
 }
 
 .grid > article > div {
-  gap: var(--space-xs);
-  padding: 0 var(--space-2xs);
+  gap: var(--space-lg);
+  padding: var(--space-xs) var(--space-md);
 }
 
-/* Lists sit 8 from the card edge, gray plates 16, with 10 above and below them */
-.grid > article > div > a:last-child {
-  margin: auto var(--space-2xs) var(--space-xs);
+.grid > .family > div {
+  padding-top: var(--space-2xs);
+  padding-bottom: var(--space-2xs);
 }
 
-/* Nəqliyyat with no "Daha N avtomobil": Ətraflı sits next to the button (Figma 486:8341) */
+/* Məşğulluq and Gömrük: "Ətraflı" right after the button */
 .footStart > footer {
   justify-content: flex-start;
 }
 
-.family > ul:first-child {
-  gap: 0;
+.footStart > footer > :only-child {
+  margin-left: 0;
 }
 
-.grid > article > div > .empty,
-.grid .dates {
-  margin: 0 var(--space-2xs);
+/* The frame around the Nəqliyyat rows and "Daha N avtomobil" */
+.frame {
+  overflow: hidden;
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-2xl);
 }
 
-.grid > article > div > .empty:first-child {
-  margin-top: var(--space-xs);
-}
-
-.family {
-  padding-top: var(--space-sm);
-}
-
-/* Figma 486:7858: members sit on the card itself, no gray plate */
-.family > :first-child {
-  padding: 0;
+/* Plates (DYP, iş yeri, əməkhaqqı, limit): white with the 0.5px frame, p16 */
+.grid .framedPlate {
+  padding: var(--space-md);
+  border: var(--stroke-2xs) solid var(--color-border-primary);
   background: none;
 }
 
-.plates {
-  padding: var(--space-xs) var(--space-2xs);
+.grid .framedPlate.framedPlate:not(.limit) {
+  gap: var(--space-lg);
+}
+
+/* Əməkhaqqı / pensiya keeps its own p12/16, 64 tall */
+.grid .framedAmount {
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  background: none;
+}
+
+/* DYP: a 24 high title row (lozenge amount), a 20 high points row */
+.police > :first-child {
+  min-height: 24px;
+}
+
+.police > :last-child {
+  min-height: 20px;
 }
 
 /* ── Rows: 64 tall, a 0.5px divider between them ───────── */
@@ -98,13 +116,6 @@
 }
 
 
-/* ── Ailə ──────────────────────────────────────────────── */
-
-.family {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
 
 
 
@@ -118,19 +129,11 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: var(--space-sm) 0;
+  padding: var(--space-sm) var(--space-md);
   color: var(--color-on-surface-quaternary);
   font: var(--type-body-3-bold);
   letter-spacing: var(--font-letter-spacing-dense);
   text-align: left;
-}
-
-.dates.dates {
-  padding: var(--space-sm) var(--space-md);
-}
-
-.dates > dl > div {
-  flex: 1 1 0;
 }
 
 .empty {
@@ -161,12 +164,13 @@
 .plates {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-md);
 }
 
 /* ── Əmlak və kommunal ─────────────────────────────────── */
 
 .bills {
+  margin: 0 var(--space-md) var(--space-2xs);
   padding: 0 var(--space-2xs) 0 var(--space-sm);
   border-radius: var(--radius-2xl);
   background: var(--color-surface-quaternary);
@@ -175,15 +179,20 @@
 /* ── Gömrük ────────────────────────────────────────────── */
 
 /* The columns continue the two cards above: card padding + gap + card padding between them */
+/* Gömrük: limit and parcels side by side, 16 apart, p16 (Figma 566:6041) */
+.grid > .wide > div {
+  padding: var(--space-md);
+}
+
 .customs {
   display: grid;
-  grid-template-columns: 376px minmax(0, 1fr);
-  column-gap: 60px;
-  padding: var(--space-md) var(--space-2xs);
+  grid-template-columns: minmax(0, 422fr) minmax(0, 390fr);
+  gap: var(--space-md);
 }
 
 
-.limit {
+.limit.limit {
+  gap: var(--space-lg);
   justify-content: space-between;
 }
 
@@ -219,7 +228,7 @@
   }
 
   .customs {
-    row-gap: var(--space-sm);
+    row-gap: var(--space-md);
   }
 }
 
@@ -230,6 +239,19 @@
 
   .title {
     font: var(--type-heading-2);
+  }
+
+  .grid > article > header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .grid > article > div,
+  .grid > .wide > div {
+    padding: var(--space-2xs);
+  }
+
+  .grid > article > footer {
+    padding: var(--space-sm) var(--space-md) var(--space-md);
   }
 }
 

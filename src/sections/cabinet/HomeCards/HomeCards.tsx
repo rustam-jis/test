@@ -3,6 +3,7 @@ import arrowRight from '../../../assets/icons/arrow-right.svg'
 import chevronDown from '../../../assets/icons/chevron-down.svg'
 import iconCar from '../../../assets/cabinet/icons/car-24.svg'
 import iconPackage from '../../../assets/cabinet/icons/package-24.svg'
+import { Avatar } from '../../../components/Avatar/Avatar'
 import { Button } from '../../../components/Button/Button'
 import { IconBig } from '../../../components/IconBig/IconBig'
 import { IllustrationBadge } from '../../../components/IllustrationBadge/IllustrationBadge'
@@ -12,12 +13,12 @@ import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import { formatManat } from '../../../data/cabinet'
 import { categories } from '../../../data/home'
-import { customs, employment, familyServices, homeCards, homeVehicles, VISIBLE_VEHICLES } from '../../../data/cabinetHome'
-import { homes, largeCategories, type HubStatus } from '../../../data/categoryHub'
+import { customs, employment, homeCards, homeVehicles, VISIBLE_VEHICLES } from '../../../data/cabinetHome'
+import { familyMembers, homes, largeCategories, type HubStatus } from '../../../data/categoryHub'
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
-import { Facts, HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
-import { BillList, HiddenAmount, MemberList, Meter, PoliceLink, unpaidBills, useBillSelection } from '../CategoryHub/Parts'
+import { HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
+import { BillList, HiddenAmount, Meter, PoliceLink, unpaidBills, useBillSelection } from '../CategoryHub/Parts'
 import s from './HomeCards.module.css'
 
 /* ── Ortaq hissələr ───────────────────────────────────── */
@@ -46,35 +47,44 @@ function Empty({ icon, title, text }: { icon: string; title: string; text: strin
 
 /* ── Ailə ─────────────────────────────────────────────── */
 
-/** The relatives, and the two services for the whole family. */
+/** The relatives as rows (Figma 486:7850; the family services are hidden on Ana səhifə). */
 function FamilyCard() {
   const { id, name, subtitle, href } = largeCategories.find((category) => category.id === 'aile')!
   return (
-    <HubCard category={{ id, name, subtitle, href }}>
-      <div className={s.family}>
-        <MemberList />
-        <ListItems label="Ailə üzrə xidmətlər">
-          {familyServices.map((service) => (
-            <ListItem key={service.label} href={service.href} icon={service.icon} title={service.label} />
-          ))}
-        </ListItems>
-      </div>
+    <HubCard
+      category={{ id, name, subtitle, href }}
+      className={s.family}
+      action={
+        <Button href="#" variant="secondary">
+          Arayış al
+        </Button>
+      }
+    >
+      <ListItems framed label="Ailə üzvləri">
+        {familyMembers.map((member) => (
+          <ListItem
+            key={member.id}
+            href="#"
+            leading={<Avatar size={40} photo={member.photo} initials={member.initials} />}
+            title={member.firstName}
+            subtitle={member.relation}
+          />
+        ))}
+      </ListItems>
     </HubCard>
   )
 }
 
 /* ── Nəqliyyat ────────────────────────────────────────── */
 
-/** 0 cars — an invitation; 1 — its dates as well; 2 — a list; more — the rest behind "Daha N avtomobil". */
+/** 0 cars — an invitation; 1–2 — a list; more — the rest behind "Daha N avtomobil". DYP under it. */
 function TransportCard() {
   const [all, setAll] = useState(false)
   const shown = all ? homeVehicles : homeVehicles.slice(0, VISIBLE_VEHICLES)
   const hidden = homeVehicles.length - VISIBLE_VEHICLES
-  const dates = homeVehicles.length === 1 ? homeVehicles[0].facts.filter((fact) => !fact.copy) : []
   return (
     <HubCard
       category={homeCards.transport}
-      className={hidden > 0 ? undefined : s.footStart}
       action={
         <Button href="#" variant="secondary">
           {homeVehicles.length ? 'Etibarnamə ver' : 'Avtomobil qeydiyyatı'}
@@ -82,7 +92,7 @@ function TransportCard() {
       }
     >
       {homeVehicles.length ? (
-        <div id="neqliyyat-siyahi">
+        <div id="neqliyyat-siyahi" className={s.frame}>
           <ListItems label="Avtomobillər">
             {shown.map((car) => (
               <ListItem
@@ -105,12 +115,7 @@ function TransportCard() {
       ) : (
         <Empty icon={iconCar} title="Adınıza avtomobil yoxdur" text="Qeydiyyata alınan avtomobil burada görünəcək" />
       )}
-      {dates.length > 0 && (
-        <Plate className={s.dates}>
-          <Facts facts={dates} />
-        </Plate>
-      )}
-      <PoliceLink />
+      <PoliceLink className={cx(s.framedPlate, s.police)} />
     </HubCard>
   )
 }
@@ -122,6 +127,7 @@ function WorkCard() {
   return (
     <HubCard
       category={homeCards.work}
+      className={s.footStart}
       action={
         <Button href="#" variant="secondary">
           {employment.kind === 'worker' ? 'İş yeri arayışı al' : 'Pensiya arayışı al'}
@@ -132,22 +138,22 @@ function WorkCard() {
         {employment.kind === 'worker' ? (
           <>
             {employment.places.map((place) => (
-              <Plate key={place.id}>
+              <Plate key={place.id} className={s.framedPlate}>
                 <PlateTitle title={place.employer} meta={place.position} status={place.status} />
               </Plate>
             ))}
-            <HiddenAmount label="Fərdi şəxsi hesab" {...employment.account} />
+            <HiddenAmount label="Fərdi şəxsi hesab" {...employment.account} className={s.framedAmount} />
           </>
         ) : (
           <>
-            <Plate>
+            <Plate className={s.framedPlate}>
               <PlateTitle
                 title={employment.pension.name}
                 meta={`Növbəti ödəniş: ${employment.pension.nextPayment}`}
                 status={employment.pension.status}
               />
             </Plate>
-            <HiddenAmount label="Aylıq pensiya" amount={employment.pension.amount} href={employment.pension.href} />
+            <HiddenAmount label="Aylıq pensiya" amount={employment.pension.amount} href={employment.pension.href} className={s.framedAmount} />
           </>
         )}
       </div>
@@ -171,7 +177,7 @@ function PropertyCard() {
         </Button>
       }
     >
-      <ListItems label="Ünvanlar">
+      <ListItems framed label="Ünvanlar">
         {homes.map((home) => {
           const unpaid = unpaidBills(home)
           const expanded = home.id === open
@@ -204,7 +210,7 @@ function CustomsCard() {
   return (
     <HubCard
       category={homeCards.customs}
-      className={s.wide}
+      className={cx(s.wide, s.footStart)}
       action={
         <Button href="#" variant="secondary">
           Bağlama bəyan et
@@ -212,7 +218,7 @@ function CustomsCard() {
       }
     >
       <div className={s.customs}>
-        <Plate className={s.limit}>
+        <Plate className={cx(s.framedPlate, s.limit)}>
           <div>
             <p className={s.limitLabel}>Aylıq limitdən qalıb</p>
             <p className={s.limitLeft}>{Math.max(limit - used, 0)} $</p>
@@ -228,7 +234,7 @@ function CustomsCard() {
           </div>
         </Plate>
         {parcels.length ? (
-          <ListItems label="Bəyannamələr">
+          <ListItems framed label="Bəyannamələr">
             {parcels.map((parcel) => (
               <ListItem
                 key={parcel.id}
@@ -263,8 +269,8 @@ export function HomeCards() {
       <div className={s.grid}>
         <FamilyCard />
         <TransportCard />
-        <WorkCard />
         <PropertyCard />
+        <WorkCard />
         <CustomsCard />
       </div>
     </section>

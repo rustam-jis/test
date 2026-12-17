@@ -45,8 +45,8 @@
 
 .number {
   flex-shrink: 0;
-  color: var(--color-on-surface-secondary);
-  font: var(--type-body-1);
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-1-bold);
   letter-spacing: var(--font-letter-spacing-dense);
 }
 

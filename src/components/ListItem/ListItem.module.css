@@ -3,6 +3,13 @@
   flex-direction: column;
 }
 
+/* Figma home cards: the rows sit in a 0.5px border/primary frame, r16 */
+.framed {
+  overflow: hidden;
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-2xl);
+}
+
 .item + .item {
   border-top: var(--stroke-2xs) solid var(--color-border-primary);
 }

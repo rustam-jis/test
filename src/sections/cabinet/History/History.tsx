@@ -87,7 +87,6 @@ export function HistoryView() {
     <>
       <header className={s.header}>
         <h1 className={s.title}>Tarixçəm</h1>
-        <p className={s.lead}>Portalda etdiyiniz bütün əməliyyatlar — sifarişlər, ödənişlər, icazələr və müraciətlər.</p>
         <SearchField label="Əməliyyatlarda axtar" placeholder="Əməliyyatlarda axtar..." value={query} onChange={setQuery} className={s.search} />
         <div role="group" aria-label="Filtrlər" className={s.filters}>
           <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} surface="page" />

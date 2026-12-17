@@ -1,18 +1,32 @@
+/* Figma 536:1090: title, search 20 below, filters 32 below, the timeline 32 under the filters */
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4xs);
+  margin-bottom: var(--space-2xs);
 }
 
 .title {
   color: var(--color-on-surface-primary);
-  font: var(--type-heading-1);
+  font: var(--type-title-2);
   letter-spacing: var(--font-letter-spacing-denser);
 }
 
-.lead {
-  color: var(--color-on-surface-secondary);
-  font: var(--type-body-2);
+@media (max-width: 767px) {
+  .header {
+    margin-bottom: 0;
+  }
+
+  .title {
+    font: var(--type-heading-1);
+  }
+
+  .search {
+    margin-top: var(--space-md);
+  }
+
+  .filters {
+    margin-top: var(--space-md);
+  }
 }
 
 .search {
@@ -21,7 +35,7 @@
 
 .filters {
   display: flex;
-  margin-top: var(--space-xs);
+  margin-top: var(--space-2xl);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2xs);
@@ -444,7 +458,6 @@
 }
 
 /* Headings and paragraphs keep no browser margins here */
-.lead,
 .summary,
 .yearTitle,
 .monthTitle,

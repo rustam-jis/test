@@ -1,7 +1,17 @@
+/* Tabs, then the cards 20 below (Figma 568:14907) */
 .section {
   display: flex;
   flex-direction: column;
+  gap: var(--space-lg);
   min-width: 0;
+  margin-top: var(--space-2xs);
+}
+
+@media (max-width: 767px) {
+  .section {
+    gap: var(--space-md);
+    margin-top: 0;
+  }
 }
 
 .empty {

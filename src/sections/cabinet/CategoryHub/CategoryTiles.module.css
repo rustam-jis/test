@@ -25,6 +25,12 @@
   height: 64px;
 }
 
+/* Həyat hadisələri / Qurumlar art: the same 64 circle as the category badge */
+.visual {
+  --visual-size: 64px;
+  border-radius: var(--radius-full);
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -82,6 +88,10 @@
   .art {
     width: 56px;
     height: 56px;
+  }
+
+  .visual {
+    --visual-size: 56px;
   }
 
   .badge {

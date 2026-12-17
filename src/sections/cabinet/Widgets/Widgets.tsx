@@ -56,6 +56,7 @@ export function Insurances() {
   return (
     <CabinetCard
       id="kabinet-sigortalar"
+      framed
       title="Sığortalarınız"
       action={
         <TextButton href="#" iconLeft={plus}>
@@ -92,7 +93,7 @@ export function Insurances() {
 /** Fövqəladə nömrələr — `.widgets / urgent phones`: pill rows that dial the number. */
 export function EmergencyNumbers() {
   return (
-    <CabinetCard id="kabinet-fovqelade" title="Fövqəladə nömrələr" list="stack">
+    <CabinetCard id="kabinet-fovqelade" title="Fövqəladə nömrələr" list="stack" framed>
       {emergencyNumbers.map(({ number, name }) => (
         <CardRow
           key={number}
@@ -121,6 +122,7 @@ export function Accesses() {
   return (
     <CabinetCard
       id="kabinet-icazeler"
+      framed
       title="İcazələr"
       subtitle="Təşkilatların məlumatlarınıza müraciətləri"
       badge={pending > 0 ? <Lozenge type="warning">{pending} yeni sorğu</Lozenge> : undefined}

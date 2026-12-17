@@ -131,6 +131,30 @@
   padding: var(--space-2xs) 0 0;
 }
 
+/* framed (İcazələr, Sığortalarınız, Fövqəladə nömrələr — Figma 391:6023): no card padding,
+   başlıq 24 on top and 20 around, rows in a 0.5px r16 frame 10 below it and 16 from the card edge */
+.framed {
+  padding: 0;
+}
+
+.framed .header {
+  min-height: 0;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+.framed .list,
+.framed .stack {
+  margin: var(--space-xs) var(--space-md) var(--space-md);
+  overflow: hidden;
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-2xl);
+}
+
+/* The banner below the rows: 20 under the frame, 16 from the card edge */
+.framed .footerFlush {
+  padding: var(--space-4xs) var(--space-md) var(--space-md);
+}
+
 /* Mobile frame (280:465): p16 / r20 cards, Healine/heading-2 titles */
 @media (max-width: 767px) {
   .card {
@@ -146,5 +170,18 @@
 
   .title {
     font: var(--type-heading-2);
+  }
+
+  .framed .header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .framed .list,
+  .framed .stack {
+    margin: var(--space-2xs) var(--space-2xs) var(--space-2xs);
+  }
+
+  .framed .footerFlush {
+    padding: 0 var(--space-2xs) var(--space-2xs);
   }
 }

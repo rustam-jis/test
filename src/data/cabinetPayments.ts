@@ -1,10 +1,12 @@
 import type { LogoLayer } from '../components/Avatar/Avatar'
 import iconBank from '../assets/cabinet/icons/landmark-24.svg'
-import iconBook from '../assets/cabinet/icons/book-open-check-24.svg'
-import iconBuilding from '../assets/cabinet/icons/building-2-24.svg'
 import iconHeart from '../assets/cabinet/icons/hand-heart-24.svg'
 import iconBulb from '../assets/cabinet/icons/lightbulb-24.svg'
-import iconShield from '../assets/cabinet/icons/shield-alert-24.svg'
+import iconCar from '../assets/cabinet/icons/car-front-24.svg'
+import iconCard from '../assets/cabinet/icons/credit-card-24.svg'
+import iconCap from '../assets/cabinet/icons/graduation-cap-24.svg'
+import iconReceipt from '../assets/cabinet/icons/receipt-text-24.svg'
+import iconWifi from '../assets/cabinet/icons/wifi-24.svg'
 import iconPhone from '../assets/cabinet/icons/smartphone-24.svg'
 import { cabinetBase } from '../lib/cabinetPath'
 import { aynaEmblem } from './cabinet'
@@ -40,14 +42,29 @@ export const templates: Template[] = [
 
 export const templateGroups = ['Kommunal', 'Mobil', 'Digər']
 
-export const paymentCategories = [
-  { id: 'kommunal', label: 'Kommunal', icon: iconBulb, href: utilitiesHref },
-  { id: 'mobil', label: 'Mobil', icon: iconPhone, href: '#' },
-  { id: 'dovlet', label: 'Dövlət', icon: iconBuilding, href: '#' },
-  { id: 'cerimeler', label: 'Cərimələr', icon: iconShield, href: '#' },
-  { id: 'iane', label: 'İanə', icon: iconHeart, href: '#' },
-  { id: 'bank', label: 'Bank', icon: iconBank, href: '#' },
-  { id: 'tehsil', label: 'Təhsil', icon: iconBook, href: '#' },
+export type PaymentCategory = {
+  id: string
+  label: string
+  /** Who you can pay there, as people know them. */
+  providers: string
+  count: string
+  icon: string
+  /** Accent of the outline icon; its tint sits behind it. */
+  accent: 'orange' | 'green' | 'cyan' | 'blue' | 'teal' | 'red' | 'purple' | 'magenta'
+  href: string
+}
+
+/** One card per category (after the guest Ödənişlər catalog): icon on its accent tint, name, providers, how many. */
+export const paymentCategories: PaymentCategory[] = [
+  { id: 'kommunal', label: 'Kommunal', providers: 'Qaz, işıq, su, istilik', count: '4 təminatçı', icon: iconBulb, accent: 'orange', href: utilitiesHref },
+  { id: 'mobil', label: 'Mobil operatorlar', providers: 'Azercell, Bakcell, Nar', count: '3 operator', icon: iconPhone, accent: 'green', href: '#' },
+  { id: 'internet', label: 'İnternet və TV', providers: 'Ev interneti, IPTV, kabel TV', count: '6 provayder', icon: iconWifi, accent: 'cyan', href: '#' },
+  { id: 'dovlet', label: 'Dövlət rüsumları', providers: 'Notariat, konsulluq, sənədlər', count: '14 rüsum', icon: iconBank, accent: 'blue', href: '#' },
+  { id: 'vergiler', label: 'Vergilər', providers: 'Əmlak, torpaq, sadələşdirilmiş', count: '5 vergi', icon: iconReceipt, accent: 'teal', href: '#' },
+  { id: 'cerimeler', label: 'Cərimələr', providers: 'DYP, AYNA, parklanma', count: '3 qurum', icon: iconCar, accent: 'red', href: '#' },
+  { id: 'bank', label: 'Bank və kreditlər', providers: 'Kredit və kart borcu', count: '12 bank', icon: iconCard, accent: 'purple', href: '#' },
+  { id: 'tehsil', label: 'Təhsil', providers: 'Universitet, kurs, imtahan', count: '9 qurum', icon: iconCap, accent: 'blue', href: '#' },
+  { id: 'iane', label: 'İanə', providers: 'Fondlar və xeyriyyə', count: '7 fond', icon: iconHeart, accent: 'magenta', href: '#' },
 ]
 
 export const utilities: (Payee & { id: string; name: string })[] = [

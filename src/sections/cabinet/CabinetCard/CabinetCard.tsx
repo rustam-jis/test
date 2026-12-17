@@ -19,12 +19,14 @@ type CabinetCardProps = {
   /** The footer is a banner that runs edge to edge (no 16px inset). */
   footerFlush?: boolean
   className?: string
+  /** Figma 391:6023: card p0, başlıq p24/20, rows in a 0.5px frame 16 from the card edge. */
+  framed?: boolean
 }
 
 /** Kabinet white card — p8, r24, a 56px header with a 16px inset and kit list_item rows (mobile: r20, 8px insets, heading-2). */
-export function CabinetCard({ id, title, subtitle, badge, action, list = 'list', children, footer, footerFlush, className }: CabinetCardProps) {
+export function CabinetCard({ id, title, subtitle, badge, action, list = 'list', children, footer, footerFlush, className, framed }: CabinetCardProps) {
   return (
-    <section aria-labelledby={id} className={cx(s.card, className)}>
+    <section aria-labelledby={id} className={cx(s.card, framed && s.framed, className)}>
       <div className={s.body}>
         <div className={s.header}>
           <div className={s.heading}>
