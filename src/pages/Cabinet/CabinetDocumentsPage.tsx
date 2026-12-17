@@ -27,5 +27,9 @@ function view(path: string): ReactNode {
 
 /** Şəxsi kabinet · Sənədlərim (Figma page 512:1818). `path` is the part of the address after `…/senedler/`. */
 export function CabinetDocumentsPage({ path }: { path: string }) {
-  return <CabinetLayout current="senedlerim">{view(path)}</CabinetLayout>
+  return (
+    <CabinetLayout current="senedlerim" inner={path !== ''}>
+      {view(path)}
+    </CabinetLayout>
+  )
 }

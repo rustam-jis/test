@@ -1,35 +1,36 @@
 import { useState } from 'react'
 import arrowRight from '../../../assets/icons/arrow-right.svg'
 import chevronDown from '../../../assets/icons/chevron-down.svg'
-import chevronRight from '../../../assets/icons/chevron-right.svg'
 import iconCar from '../../../assets/cabinet/icons/car-24.svg'
-import iconHouse from '../../../assets/cabinet/icons/house-24.svg'
 import iconPackage from '../../../assets/cabinet/icons/package-24.svg'
 import { Button } from '../../../components/Button/Button'
 import { IconBig } from '../../../components/IconBig/IconBig'
+import { IllustrationBadge } from '../../../components/IllustrationBadge/IllustrationBadge'
+import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import { formatManat } from '../../../data/cabinet'
+import { categories } from '../../../data/home'
 import { customs, employment, familyServices, homeCards, homeVehicles, VISIBLE_VEHICLES } from '../../../data/cabinetHome'
 import { homes, largeCategories, type HubStatus } from '../../../data/categoryHub'
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
-import { CardRow } from '../CabinetCard/CabinetCard'
 import { Facts, HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
 import { BillList, HiddenAmount, MemberList, Meter, PoliceLink, unpaidBills, useBillSelection } from '../CategoryHub/Parts'
 import s from './HomeCards.module.css'
 
 /* ── Ortaq hissələr ───────────────────────────────────── */
 
-/** End of an object row: its state and the arrow to its page. */
+/** State of an object row (kit list_item trailing · lozenge + chevron). */
 function RowStatus({ status }: { status: HubStatus }) {
-  return (
-    <>
-      <Lozenge type={status.type}>{status.label}</Lozenge>
-      <MaskIcon src={chevronRight} size={20} className={s.chevron} />
-    </>
-  )
+  return <Lozenge type={status.type}>{status.label}</Lozenge>
+}
+
+/** Leading of an object row: the category's 3D illustration on its tint (kit avatar type=illustration). */
+function CategoryArt({ name }: { name: string }) {
+  const category = categories.find((c) => c.name === name)!
+  return <IllustrationBadge layers={category.layers} background={category.tint} />
 }
 
 /** Nothing here yet — shown in place of the list. */
@@ -52,17 +53,11 @@ function FamilyCard() {
     <HubCard category={{ id, name, subtitle, href }}>
       <div className={s.family}>
         <MemberList />
-        <ul className={cx(s.rows, s.links)}>
+        <ListItems label="Ailə üzrə xidmətlər">
           {familyServices.map((service) => (
-            <li key={service.label}>
-              <a href={service.href} className={s.link}>
-                <MaskIcon src={service.icon} size={20} className={s.linkIcon} />
-                <span className={s.linkLabel}>{service.label}</span>
-                <MaskIcon src={chevronRight} size={20} className={s.chevron} />
-              </a>
-            </li>
+            <ListItem key={service.label} href={service.href} icon={service.icon} title={service.label} />
           ))}
-        </ul>
+        </ListItems>
       </div>
     </HubCard>
   )
@@ -86,19 +81,19 @@ function TransportCard() {
       }
     >
       {homeVehicles.length ? (
-        <div>
-          <ul id="neqliyyat-siyahi" className={s.rows}>
+        <div id="neqliyyat-siyahi">
+          <ListItems label="Avtomobillər">
             {shown.map((car) => (
-              <CardRow
+              <ListItem
                 key={car.id}
                 href="#"
-                leading={<IconBig src={iconCar} />}
+                leading={<CategoryArt name="Nəqliyyat" />}
                 title={car.plate}
-                meta={`${car.brand} ${car.model}`}
-                trailing={<RowStatus status={car.alert ?? car.status} />}
+                subtitle={`${car.brand} ${car.model}`}
+                status={<RowStatus status={car.alert ?? car.status} />}
               />
             ))}
-          </ul>
+          </ListItems>
           {hidden > 0 && (
             <button type="button" aria-expanded={all} aria-controls="neqliyyat-siyahi" className={s.more} onClick={() => setAll((v) => !v)}>
               {all ? 'Daha az göstər' : `Daha ${hidden} avtomobil`}
@@ -175,24 +170,17 @@ function PropertyCard() {
         </Button>
       }
     >
-      <ul className={s.rows}>
+      <ListItems label="Ünvanlar">
         {homes.map((home) => {
           const unpaid = unpaidBills(home)
           const expanded = home.id === open
           return (
-            <CardRow
+            <ListItem
               key={home.id}
-              leading={<IconBig src={iconHouse} />}
+              leading={<CategoryArt name="Əmlak" />}
               title={home.label}
-              meta={`${home.address} · ${unpaid.length ? `${unpaid.length}\u00a0hesab` : 'borc yoxdur'}`}
-              trailing={
-                <>
-                  {unpaid.length > 0 && (
-                    <span className={s.amount}>{formatManat(unpaid.reduce((sum, bill) => sum + bill.amount, 0))}</span>
-                  )}
-                  <MaskIcon src={chevronDown} size={20} className={cx(s.chevron, s.toggle, expanded && s.toggleOpen)} />
-                </>
-              }
+              subtitle={`${home.address} · ${unpaid.length ? `${unpaid.length}\u00a0hesab` : 'borc yoxdur'}`}
+              value={unpaid.length > 0 ? formatManat(unpaid.reduce((sum, bill) => sum + bill.amount, 0)) : undefined}
               expandable={{
                 panelId: `unvan-${home.id}`,
                 open: expanded,
@@ -202,7 +190,7 @@ function PropertyCard() {
             />
           )
         })}
-      </ul>
+      </ListItems>
     </HubCard>
   )
 }
@@ -239,18 +227,18 @@ function CustomsCard() {
           </div>
         </Plate>
         {parcels.length ? (
-          <ul className={s.rows}>
+          <ListItems label="Bəyannamələr">
             {parcels.map((parcel) => (
-              <CardRow
+              <ListItem
                 key={parcel.id}
                 href={parcel.href}
-                leading={<IconBig src={iconPackage} />}
+                leading={<CategoryArt name="Gömrük" />}
                 title={parcel.shop}
-                meta={`${parcel.price} $ · ${parcel.items} məhsul`}
-                trailing={<RowStatus status={parcel.status} />}
+                subtitle={`${parcel.price} $ · ${parcel.items} məhsul`}
+                status={<RowStatus status={parcel.status} />}
               />
             ))}
-          </ul>
+          </ListItems>
         ) : (
           <Empty icon={iconPackage} title="Yolda bağlamanız yoxdur" text="Adınıza gələn bağlama burada görünəcək" />
         )}

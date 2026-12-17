@@ -10,10 +10,12 @@ type TabsProps = {
   label: string
   /** Id of the single panel the tabs switch. */
   panelId: string
+  /** `card` (default): inside a white card, 16px inset; `page`: on the gray page — no inset, white pills for the other tabs. */
+  surface?: 'card' | 'page'
 }
 
 /** Kit `tab` — brand pill on the selected tab; scrolls sideways when the tabs do not fit. */
-export function Tabs({ items, value, onChange, label, panelId }: TabsProps) {
+export function Tabs({ items, value, onChange, label, panelId, surface = 'card' }: TabsProps) {
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -29,7 +31,7 @@ export function Tabs({ items, value, onChange, label, panelId }: TabsProps) {
   }
 
   return (
-    <div role="tablist" aria-label={label} className={s.tabs} onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label={label} className={cx(s.tabs, surface === 'page' && s.page)} onKeyDown={onKeyDown}>
       {items.map((item, i) => {
         const selected = item.id === value
         return (

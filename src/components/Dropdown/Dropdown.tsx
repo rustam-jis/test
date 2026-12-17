@@ -10,11 +10,13 @@ type DropdownProps<T extends string> = {
   value: T
   options: { id: T; label: string }[]
   onChange: (value: T) => void
+  /** `card` (default): gray pill inside a white card; `page`: white pill straight on the page background. */
+  surface?: 'card' | 'page'
   className?: string
 }
 
 /** Filter pill (kit chip look, gray in a white card) that opens a list of options under it. */
-export function Dropdown<T extends string>({ label, value, options, onChange, className }: DropdownProps<T>) {
+export function Dropdown<T extends string>({ label, value, options, onChange, surface = 'card', className }: DropdownProps<T>) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const root = useRef<HTMLDivElement>(null)
@@ -66,7 +68,7 @@ export function Dropdown<T extends string>({ label, value, options, onChange, cl
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-activedescendant={open ? `${id}-${active}` : undefined}
-        className={cx(s.button, open && s.open)}
+        className={cx(s.button, surface === 'page' && s.onPage, open && s.open)}
         onClick={() => (open ? setOpen(false) : show())}
       >
         <span className={s.label}>{label}:</span>

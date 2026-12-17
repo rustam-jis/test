@@ -20,6 +20,10 @@
   transition: background 0.2s ease;
 }
 
+.onPage {
+  background: var(--color-surface-primary);
+}
+
 .label {
   color: var(--color-on-surface-secondary);
 }
@@ -72,8 +76,29 @@
   font: var(--type-body-2-bold);
 }
 
+/* On the gray page a tint melts into the background: the pill turns brand blue with white text on hover and while open. */
+.onPage.open {
+  background: var(--color-brand-primary);
+}
+
+.onPage.open,
+.onPage.open .label,
+.onPage.open .chevron {
+  color: var(--color-on-brand);
+}
+
 @media (hover: hover) {
   .button:hover {
     background: var(--color-brand-tint);
+  }
+
+  .onPage:hover {
+    background: var(--color-brand-primary);
+  }
+
+  .onPage:hover,
+  .onPage:hover .label,
+  .onPage:hover .chevron {
+    color: var(--color-on-brand);
   }
 }

@@ -26,14 +26,6 @@ const din: Payee = { logo: govLogos.din }
 const ayna: Payee = { logo: aynaEmblem }
 const azercell: Payee = { initials: 'AZ' }
 
-export type PaymentTab = 'odenisler' | 'tarixce' | 'kartlar'
-
-export const paymentTabs: { id: PaymentTab; label: string }[] = [
-  { id: 'odenisler', label: 'Ödənişlər' },
-  { id: 'tarixce', label: 'Tarixçə' },
-  { id: 'kartlar', label: 'Kartlarım' },
-]
-
 export type Template = Payee & { id: string; name: string; group: string; title: string; number: string; debt?: number }
 
 /** Şablonlarım — short name for the strip, full title for the Şablonlar page. */

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import chevronDown from '../../assets/icons/chevron-down.svg'
 import chevronRight from '../../assets/icons/chevron-right.svg'
 import { cx } from '../../lib/cx'
 import { IconBig } from '../IconBig/IconBig'
@@ -23,10 +24,12 @@ type ListItemProps = {
   value?: ReactNode
   /** `false` — no chevron (a plain value row). */
   chevron?: boolean
+  /** The row is a button that opens `panel` right under itself (chevron down, turns when open). */
+  expandable?: { panelId: string; open: boolean; onToggle: () => void; panel: ReactNode }
 }
 
 /** Kit `list_item` (leading + center + trailing, 72 high) as a link or a button. Put it in a `ListItems` list. */
-export function ListItem({ href, onClick, icon, leading, title, subtitle, status, counter, value, chevron = true }: ListItemProps) {
+export function ListItem({ href, onClick, icon, leading, title, subtitle, status, counter, value, chevron = true, expandable }: ListItemProps) {
   const parts = (
     <>
       {icon ? <IconBig src={icon} /> : leading}
@@ -39,9 +42,26 @@ export function ListItem({ href, onClick, icon, leading, title, subtitle, status
       </span>
       {value !== undefined && <span className={s.value}>{value}</span>}
       {counter}
-      {chevron && <MaskIcon src={chevronRight} size={20} className={s.chevron} />}
+      {expandable ? (
+        <MaskIcon src={chevronDown} size={20} className={cx(s.chevron, s.toggle, expandable.open && s.toggleOpen)} />
+      ) : (
+        chevron && <MaskIcon src={chevronRight} size={20} className={s.chevron} />
+      )}
     </>
   )
+  if (expandable) {
+    const { panelId, open, onToggle, panel } = expandable
+    return (
+      <li className={s.item}>
+        <button type="button" aria-expanded={open} aria-controls={panelId} className={cx(s.parts, s.link, s.button)} onClick={onToggle}>
+          {parts}
+        </button>
+        <div id={panelId} hidden={!open}>
+          {panel}
+        </div>
+      </li>
+    )
+  }
   return (
     <li className={s.item}>
       {href ? (

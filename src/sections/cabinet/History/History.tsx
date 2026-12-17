@@ -3,7 +3,6 @@ import chevronDown from '../../../assets/icons/chevron-down.svg'
 import { Dropdown } from '../../../components/Dropdown/Dropdown'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
-import { Tabs } from '../../../components/Tabs/Tabs'
 import { formatManat } from '../../../data/cabinet'
 import {
   historyCategories,
@@ -19,18 +18,16 @@ import s from './History.module.css'
 
 const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr']
 
-type Tab = 'hamisi' | 'kateqoriya' | 'odenisler'
-const tabs: { id: Tab; label: string }[] = [
-  { id: 'hamisi', label: 'Hamısı' },
-  { id: 'kateqoriya', label: 'Kateqoriya üzrə' },
-  { id: 'odenisler', label: 'Ödənişlər' },
-]
-
 const categoryOptions = [
   { id: 'all' as const, label: 'Hamısı' },
   ...(Object.keys(historyCategories) as HistoryCategory[]).map((id) => ({ id, label: historyCategories[id].label })),
 ]
-const kindOptions = [{ id: 'all' as const, label: 'Hamısı' }, ...(Object.keys(paymentKinds) as PaymentKind[]).map((id) => ({ id, label: paymentKinds[id] }))]
+type Kind = PaymentKind | 'all' | 'payments'
+const kindOptions: { id: Kind; label: string }[] = [
+  { id: 'all', label: 'Hamısı' },
+  { id: 'payments', label: 'Bütün ödənişlər' },
+  ...(Object.keys(paymentKinds) as PaymentKind[]).map((id) => ({ id, label: paymentKinds[id] })),
+]
 const yearOptions = [{ id: 'all', label: 'Bütün illər' }, ...historyYears.map((year) => ({ id: year, label: year }))]
 
 /** "2026-12" → months since year 0, to find the quiet months between two groups. */
@@ -56,11 +53,10 @@ function group(events: HistoryEvent[]): Year[] {
   return years
 }
 
-/** Tarixçəm: every action of the citizen on one timeline — by year and month, filtered by tab, category, payment kind and year. */
+/** Tarixçəm: every action of the citizen on one timeline — by year and month, filtered by category, payment kind and year. */
 export function HistoryView() {
-  const [tab, setTab] = useState<Tab>('hamisi')
   const [category, setCategory] = useState<HistoryCategory | 'all'>('all')
-  const [kind, setKind] = useState<PaymentKind | 'all'>('all')
+  const [kind, setKind] = useState<Kind>('all')
   const [year, setYear] = useState('all')
 
   const events = useMemo(
@@ -68,16 +64,15 @@ export function HistoryView() {
       historyEvents.filter(
         (event) =>
           (year === 'all' || event.date.startsWith(year)) &&
-          (tab !== 'kateqoriya' || category === 'all' || event.category === category) &&
-          (tab !== 'odenisler' || (event.payment && (kind === 'all' || event.payment.kind === kind))),
+          (category === 'all' || event.category === category) &&
+          (kind === 'all' || (event.payment && (kind === 'payments' || event.payment.kind === kind))),
       ),
-    [tab, category, kind, year],
+    [category, kind, year],
   )
   const years = group(events)
   const total = events.reduce((sum, event) => sum + (event.payment?.amount ?? 0), 0)
 
   const reset = () => {
-    setTab('hamisi')
     setCategory('all')
     setKind('all')
     setYear('all')
@@ -88,17 +83,13 @@ export function HistoryView() {
       <header className={s.header}>
         <h1 className={s.title}>Tarixçəm</h1>
         <p className={s.lead}>Portalda etdiyiniz bütün əməliyyatlar — sifarişlər, ödənişlər, icazələr və müraciətlər.</p>
-      </header>
-
-      <section aria-label="Filtrlər" className={s.toolbar}>
-        <Tabs label="Tarixçə bölmələri" panelId="tarixce-siyahi" items={tabs} value={tab} onChange={(id) => setTab(id as Tab)} />
-        <div className={s.filters}>
-          {tab === 'kateqoriya' && <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} />}
-          {tab === 'odenisler' && <Dropdown label="Ödəniş növü" value={kind} options={kindOptions} onChange={setKind} />}
-          <Dropdown label="İl" value={year} options={yearOptions} onChange={setYear} />
+        <div role="group" aria-label="Filtrlər" className={s.filters}>
+          <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} surface="page" />
+          <Dropdown label="Ödəniş növü" value={kind} options={kindOptions} onChange={setKind} surface="page" />
+          <Dropdown label="İl" value={year} options={yearOptions} onChange={setYear} surface="page" />
           <p className={s.summary} aria-live="polite">
             {events.length} əməliyyat
-            {tab === 'odenisler' && events.length > 0 && (
+            {kind !== 'all' && events.length > 0 && (
               <>
                 {' · '}
                 <span className={s.total}>Cəmi {formatManat(total)}</span>
@@ -106,9 +97,9 @@ export function HistoryView() {
             )}
           </p>
         </div>
-      </section>
+      </header>
 
-      <div id="tarixce-siyahi" role="tabpanel" aria-labelledby={`tarixce-siyahi-${tab}`}>
+      <div id="tarixce-siyahi">
         {years.length === 0 ? (
           <div className={s.empty}>
             <p className={s.emptyTitle}>Bu filtrə uyğun əməliyyat yoxdur</p>

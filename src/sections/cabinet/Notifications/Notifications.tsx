@@ -67,10 +67,11 @@ export function NotificationsView() {
         </div>
       </header>
 
-      <section aria-label="Bildirişlər siyahısı" className={s.card}>
+      <section aria-label="Bildirişlər siyahısı" className={s.section}>
         <Tabs
           label="Bildiriş növləri"
           panelId="bildiris-siyahi"
+          surface="page"
           value={tab}
           onChange={(id) => {
             setTab(id as typeof tab)
@@ -81,7 +82,7 @@ export function NotificationsView() {
             return { id: item.id, label: count ? `${item.label} (${count})` : item.label }
           })}
         />
-        <div id="bildiris-siyahi" role="tabpanel" aria-labelledby={`bildiris-siyahi-${tab}`}>
+        <div id="bildiris-siyahi" role="tabpanel" aria-labelledby={`bildiris-siyahi-${tab}`} className={s.card}>
           {selecting && visible.length > 0 && (
             <div className={s.selectBar}>
               <div className={s.selectText}>

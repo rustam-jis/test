@@ -10,7 +10,17 @@ import s from './CabinetLayout.module.css'
  * Cabinet frame: sticky sidebar (280) + work area (860), 60 apart; the same search panel tops every page. No footer / Rəy bildirin in the cabinet.
  * Mobile: the sidebar gives way to nav / top, a logo bar and the chips row (mobile frame 280:465).
  */
-export function CabinetLayout({ current, children }: { /** Id of the open item in `cabinetNavGroups`. */ current: string; children: ReactNode }) {
+export function CabinetLayout({
+  current,
+  inner,
+  children,
+}: {
+  /** Id of the open item in `cabinetNavGroups`. */
+  current: string
+  /** A second-level page (breadcrumb + back button in its header): no greeting and search panel on top. */
+  inner?: boolean
+  children: ReactNode
+}) {
   return (
     <div className={s.page}>
       <div className={s.mobileTop}>
@@ -23,7 +33,8 @@ export function CabinetLayout({ current, children }: { /** Id of the open item i
         <main className={s.main}>
           <MobileHeader />
           <ChipsNav current={current} />
-          <CabinetSearch />
+          {/* Sənədlər, Ödənişlər, Bildirişlər and Tarixçəm keep the search without the chips under it; second-level pages drop it. */}
+          {!inner && <CabinetSearch chips={current === 'esas' || current === 'xidmetler'} />}
           {children}
           <p className={s.copyright}>© 2026 mygov · Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi</p>
         </main>

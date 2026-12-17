@@ -204,7 +204,7 @@
 }
 
 @media (hover: hover) {
-  .member:not(.memberActive):hover {
+  .member:not(.memberActive, .memberPlain):hover {
     background: var(--color-surface-quaternary);
   }
 

@@ -78,6 +78,14 @@
   color: var(--color-icon-secondary);
 }
 
+.toggle {
+  transition: transform 0.2s ease;
+}
+
+.toggleOpen {
+  transform: rotate(180deg);
+}
+
 .fields {
   display: grid;
   margin: 0;

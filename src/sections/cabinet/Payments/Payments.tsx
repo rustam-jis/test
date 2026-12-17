@@ -12,7 +12,6 @@ import { IconButton } from '../../../components/IconButton/IconButton'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
-import { SegmentedControl } from '../../../components/SegmentedControl/SegmentedControl'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import { formatManat } from '../../../data/cabinet'
 import {
@@ -20,7 +19,6 @@ import {
   paymentCategories,
   payments,
   paymentsHref,
-  paymentTabs,
   templateGroups,
   templates,
   templatesHref,
@@ -28,15 +26,9 @@ import {
   type BankCard,
   type Payee,
   type Payment,
-  type PaymentTab,
 } from '../../../data/cabinetPayments'
 import { Card, PageHeader } from '../PageParts/PageParts'
 import s from './Payments.module.css'
-
-const tabFromHash = (): PaymentTab => {
-  const hash = window.location.hash.slice(1)
-  return paymentTabs.some((tab) => tab.id === hash) ? (hash as PaymentTab) : 'odenisler'
-}
 
 /** Kit avatar type=logo (or monogram) for a payee. */
 function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 }) {
@@ -45,26 +37,20 @@ function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 }) {
 
 /** Ödənişlər: payments by template and category, the history of paid ones and the saved bank cards. */
 export function PaymentsView() {
-  const [tab, setTab] = useState<PaymentTab>(tabFromHash)
   const [payment, setPayment] = useState<Payment | null>(null)
   const [card, setCard] = useState<BankCard | null>(null)
-
-  const choose = (id: PaymentTab) => {
-    setTab(id)
-    window.history.replaceState(null, '', id === 'odenisler' ? window.location.pathname : `#${id}`)
-  }
 
   return (
     <>
       <header className={s.header}>
         <h1 className={s.title}>Ödənişlər</h1>
-        <SegmentedControl label="Ödənişlər bölmələri" idPrefix="odenis" items={paymentTabs} value={tab} onChange={choose} variant="card" className={s.tabs} />
       </header>
 
-      <div id={`odenis-panel-${tab}`} role="tabpanel" aria-labelledby={`odenis-tab-${tab}`} className={s.panel}>
-        {tab === 'odenisler' && <PayTab />}
-        {tab === 'tarixce' && <HistoryTab onOpen={setPayment} />}
-        {tab === 'kartlar' && <CardsTab onOpen={setCard} />}
+      {/* The mobile app's segmented control (Ödənişlər / Tarixçə / Kartlarım) is one long page on the web: all three open, one after another. */}
+      <div className={s.panel}>
+        <PayTab />
+        <HistoryTab onOpen={setPayment} />
+        <CardsTab onOpen={setCard} />
       </div>
 
       <Sheet open={payment !== null} label="odenis-detal" onClose={() => setPayment(null)}>
@@ -157,12 +143,11 @@ function PayTab() {
 function HistoryTab({ onOpen }: { onOpen: (payment: Payment) => void }) {
   const days = [...new Set(payments.map((item) => item.date))]
   return (
-    <>
+    <Card id="tarixce" title="Ödəniş tarixçəsi">
       {days.map((day) => (
-        <section key={day} aria-label={day} className={s.day}>
-          <h2 className={s.dayTitle}>{day}</h2>
-          <Card>
-            <ListItems>
+        <section key={day} aria-label={day}>
+          <h3 className={s.cardDay}>{day}</h3>
+          <ListItems>
               {payments
                 .filter((item) => item.date === day)
                 .map((item) => (
@@ -176,17 +161,16 @@ function HistoryTab({ onOpen }: { onOpen: (payment: Payment) => void }) {
                     chevron={false}
                   />
                 ))}
-            </ListItems>
-          </Card>
+          </ListItems>
         </section>
       ))}
-    </>
+    </Card>
   )
 }
 
 function CardsTab({ onOpen }: { onOpen: (card: BankCard) => void }) {
   return (
-    <Card>
+    <Card id="kartlar" title="Kartlarım">
       <ListItems label="Bank kartlarım">
         {bankCards.map((item) => (
           <ListItem

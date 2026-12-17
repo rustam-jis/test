@@ -26,17 +26,6 @@
 
 /* ── Rows: 64 tall, a 0.5px divider between them ───────── */
 
-.rows {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.rows > li + li {
-  position: relative;
-}
-
-.rows > li + li::before,
 .more::before {
   position: absolute;
   top: 0;
@@ -46,9 +35,6 @@
   content: '';
 }
 
-.chevron {
-  color: var(--color-icon-secondary);
-}
 
 .toggle {
   transition: rotate 0.2s ease;
@@ -58,13 +44,6 @@
   rotate: 180deg;
 }
 
-.amount {
-  flex-shrink: 0;
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-2-bold);
-  letter-spacing: var(--font-letter-spacing-dense);
-  white-space: nowrap;
-}
 
 /* ── Ailə ──────────────────────────────────────────────── */
 
@@ -74,31 +53,9 @@
   gap: var(--space-md);
 }
 
-.links {
-  padding: var(--space-2xs) var(--space-md);
-  border-radius: var(--radius-2xl);
-  background: var(--color-surface-quaternary);
-}
 
-.link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm) 0;
-}
 
-.linkIcon {
-  color: var(--color-icon-brand);
-}
 
-.linkLabel {
-  flex: 1 1 0;
-  min-width: 0;
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-3);
-  letter-spacing: var(--font-letter-spacing-dense);
-  transition: color 120ms ease;
-}
 
 /* ── Nəqliyyat ─────────────────────────────────────────── */
 
@@ -202,12 +159,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 var(--space-sm);
-}
-
-@media (hover: hover) {
-  .link:hover .linkLabel {
-    color: var(--color-on-surface-quaternary);
-  }
 }
 
 @media (max-width: 1023px) {

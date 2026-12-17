@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
+import arrowLeft from '../../../assets/icons/arrow-left.svg'
 import chevronDown from '../../../assets/icons/chevron-down.svg'
 import { Breadcrumb } from '../../../components/Breadcrumb/Breadcrumb'
+import { IconButton } from '../../../components/IconButton/IconButton'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { cx } from '../../../lib/cx'
 import s from './PageParts.module.css'
@@ -29,12 +31,14 @@ export function Card({ id, title, action, children }: { children?: ReactNode } &
   )
 }
 
-/** Breadcrumb, then the page title with its status and main action. */
+/** Breadcrumb, then the back button (to the level above), the page title with its status and main action. */
 export function PageHeader({ links, title, status, action }: { links: { label: string; href: string }[]; title: string; status?: ReactNode; action?: ReactNode }) {
+  const parent = links[links.length - 1]
   return (
     <header className={s.pageHeader}>
       <Breadcrumb links={links} current={title} />
       <div className={s.titleRow}>
+        <IconButton icon={arrowLeft} label={`Geri: ${parent.label}`} href={parent.href} className={s.back} />
         <div className={s.titleText}>
           <h1 className={s.heading}>{title}</h1>
           {status}
