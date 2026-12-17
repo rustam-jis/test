@@ -17,7 +17,7 @@ export function CabinetLayout({
 }: {
   /** Id of the open item in `cabinetNavGroups`. */
   current: string
-  /** A second-level page (breadcrumb + back button in its header): no greeting and search panel on top. */
+  /** No greeting and search panel on top: second-level pages (breadcrumb + back button), and Bildirişlər / Tarixçəm with their own search. */
   inner?: boolean
   children: ReactNode
 }) {

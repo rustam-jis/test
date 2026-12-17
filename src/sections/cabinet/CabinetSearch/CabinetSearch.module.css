@@ -1,10 +1,10 @@
-/* 16 above and below, 4 at the sides; 40 to the page content (16 more than between its blocks) */
+/* 16 above and below, no side padding (Figma 501:7960); 40 to the page content (16 more than between its blocks) */
 .panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
   margin-bottom: var(--space-md);
-  padding: var(--space-md) var(--space-4xs);
+  padding: var(--space-md) 0;
 }
 
 .heading {

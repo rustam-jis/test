@@ -14,6 +14,7 @@ import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import { formatManat } from '../../../data/cabinet'
+import { historyHref } from '../../../data/history'
 import {
   bankCards,
   paymentCategories,
@@ -143,7 +144,15 @@ function PayTab() {
 function HistoryTab({ onOpen }: { onOpen: (payment: Payment) => void }) {
   const days = [...new Set(payments.map((item) => item.date))]
   return (
-    <Card id="tarixce" title="Ödəniş tarixçəsi">
+    <Card
+      id="tarixce"
+      title="Ödəniş tarixçəsi"
+      action={
+        <TextButton href={`${historyHref}#odenisler`} iconRight={chevronRight}>
+          Hamısı
+        </TextButton>
+      }
+    >
       {days.map((day) => (
         <section key={day} aria-label={day}>
           <h3 className={s.cardDay}>{day}</h3>

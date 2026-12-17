@@ -3,6 +3,7 @@ import chevronDown from '../../../assets/icons/chevron-down.svg'
 import { Dropdown } from '../../../components/Dropdown/Dropdown'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
+import { matches, SearchField } from '../../../components/SearchField/SearchField'
 import { formatManat } from '../../../data/cabinet'
 import {
   historyCategories,
@@ -56,18 +57,21 @@ function group(events: HistoryEvent[]): Year[] {
 /** Tarixçəm: every action of the citizen on one timeline — by year and month, filtered by category, payment kind and year. */
 export function HistoryView() {
   const [category, setCategory] = useState<HistoryCategory | 'all'>('all')
-  const [kind, setKind] = useState<Kind>('all')
+  // Ödənişlər → "Ödəniş tarixçəsi · Hamısı" opens here as `#odenisler`: all payments.
+  const [kind, setKind] = useState<Kind>(() => (window.location.hash === '#odenisler' ? 'payments' : 'all'))
   const [year, setYear] = useState('all')
+  const [query, setQuery] = useState('')
 
   const events = useMemo(
     () =>
       historyEvents.filter(
         (event) =>
+          matches(query, event.title, event.meta, historyCategories[event.category].label) &&
           (year === 'all' || event.date.startsWith(year)) &&
           (category === 'all' || event.category === category) &&
           (kind === 'all' || (event.payment && (kind === 'payments' || event.payment.kind === kind))),
       ),
-    [category, kind, year],
+    [category, kind, year, query],
   )
   const years = group(events)
   const total = events.reduce((sum, event) => sum + (event.payment?.amount ?? 0), 0)
@@ -76,6 +80,7 @@ export function HistoryView() {
     setCategory('all')
     setKind('all')
     setYear('all')
+    setQuery('')
   }
 
   return (
@@ -83,6 +88,7 @@ export function HistoryView() {
       <header className={s.header}>
         <h1 className={s.title}>Tarixçəm</h1>
         <p className={s.lead}>Portalda etdiyiniz bütün əməliyyatlar — sifarişlər, ödənişlər, icazələr və müraciətlər.</p>
+        <SearchField label="Əməliyyatlarda axtar" placeholder="Əməliyyatlarda axtar..." value={query} onChange={setQuery} className={s.search} />
         <div role="group" aria-label="Filtrlər" className={s.filters}>
           <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} surface="page" />
           <Dropdown label="Ödəniş növü" value={kind} options={kindOptions} onChange={setKind} surface="page" />

@@ -7,6 +7,7 @@ import { Checkbox } from '../../../components/Checkbox/Checkbox'
 import { IconBig } from '../../../components/IconBig/IconBig'
 import { IconButton } from '../../../components/IconButton/IconButton'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
+import { matches, SearchField } from '../../../components/SearchField/SearchField'
 import { Tabs } from '../../../components/Tabs/Tabs'
 import { notificationTabs, type CitizenNotification } from '../../../data/notifications'
 import { cx } from '../../../lib/cx'
@@ -22,8 +23,9 @@ export function NotificationsView() {
   const [selecting, setSelecting] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
   const [open, setOpen] = useState<Item | null>(null)
+  const [query, setQuery] = useState('')
 
-  const visible = items.filter((item) => tab === 'hamisi' || item.category === tab)
+  const visible = items.filter((item) => (tab === 'hamisi' || item.category === tab) && matches(query, item.title, item.text))
   const unreadOf = (id: string) => items.filter((item) => item.unread && (id === 'hamisi' || item.category === id)).length
   const days = [...new Set(visible.map((item) => item.date))]
   const allSelected = visible.length > 0 && visible.every((item) => selected.includes(item.id))
@@ -67,6 +69,8 @@ export function NotificationsView() {
         </div>
       </header>
 
+      <SearchField label="Bildirişlərdə axtar" placeholder="Bildirişlərdə axtar..." value={query} onChange={setQuery} />
+
       <section aria-label="Bildirişlər siyahısı" className={s.section}>
         <Tabs
           label="Bildiriş növləri"
@@ -105,7 +109,7 @@ export function NotificationsView() {
               <Checkbox label="Hamısını seç" checked={allSelected} onChange={(on) => setSelected(on ? visible.map((item) => item.id) : [])} />
             </div>
           )}
-          {visible.length === 0 && <p className={s.empty}>Bu bölmədə bildiriş yoxdur</p>}
+          {visible.length === 0 && <p className={s.empty}>{query.trim() ? `“${query.trim()}” üzrə bildiriş tapılmadı` : 'Bu bölmədə bildiriş yoxdur'}</p>}
           {days.map((day) => (
             <div key={day}>
               <h2 className={s.day}>{day}</h2>
