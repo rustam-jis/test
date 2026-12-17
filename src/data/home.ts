@@ -89,7 +89,7 @@ export const mainNav: NavItem[] = [
 
 export const portals: NavItem[] = [
   { label: 'Vətəndaşlar üçün', href: '#', current: true },
-  { label: 'Biznes subyektləri üçün', href: '#' },
+  { label: 'Biznes', href: '#' },
 ]
 
 /* ── Search ───────────────────────────────────────────── */

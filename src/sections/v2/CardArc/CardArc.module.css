@@ -96,8 +96,19 @@
   outline-offset: 3px;
 }
 
-.links .arc:has(.card:focus-visible) :is(.slot, .card) {
+.links .arc:is(:has(.card:focus-visible), [data-dragging]) :is(.slot, .card) {
   animation-play-state: paused;
+}
+
+/* Horizontal drags turn the arc; vertical swipes still scroll the page */
+.links .card {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.links .arc[data-dragging] .card {
+  cursor: grabbing;
 }
 
 @media (hover: hover) {
