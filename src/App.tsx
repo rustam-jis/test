@@ -13,14 +13,14 @@ import { CabinetHistoryPage } from './pages/Cabinet/CabinetHistoryPage'
 import { CabinetServicesPage } from './pages/Cabinet/CabinetServicesPage'
 import { CabinetWorkPage } from './pages/Cabinet/CabinetWorkPage'
 
-/** Home versions: `/v2` → V-2 (Figma Opsiya 7); `/v3` → V-3 (Figma Opsiya 4); `/v4`, `/v5` → V-1 with button-style / big service cards; `/v6` → V-2 with the V-5 catalog block; every other path → V-1. */
+/** Home versions: `/v1` → V-1; `/v2` → V-2 (Figma Opsiya 7); `/v3` → V-3 (Figma Opsiya 4); `/v4`, `/v5` → V-1 with button-style / big service cards; every other path (`/`, `/v6`) → V-6, V-2 with the V-5 catalog block. */
 function Home({ path }: { path: string }) {
+  if (path === '/v1') return <HomePage />
   if (path === '/v2') return <HomeV2Page />
   if (path === '/v3') return <HomeV3Page />
   if (path === '/v4') return <HomeV4Page />
   if (path === '/v5') return <HomeV5Page />
-  if (path === '/v6') return <HomeV6Page />
-  return <HomePage />
+  return <HomeV6Page />
 }
 
 /** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq and its workplaces; `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
