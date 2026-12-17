@@ -1,0 +1,18 @@
+/* Two cards side by side — equal halves, equal heights, 12 apart */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (max-width: 1023px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .pair {
+    gap: var(--space-lg);
+  }
+}

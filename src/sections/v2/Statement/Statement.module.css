@@ -1,0 +1,198 @@
+/* 56 above and below (space/5xl); lines 4 apart, tiles 14 from the words. */
+.section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-5xl) var(--space-md);
+}
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-display-2);
+  letter-spacing: var(--tracking-display-2);
+  text-align: center;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.muted {
+  color: var(--color-on-surface-tertiary);
+}
+
+.tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+}
+
+.brand {
+  background: var(--color-brand-primary);
+}
+
+.icon {
+  display: block;
+}
+
+/*
+ * Family clip, Figma `video · ailə` (431:1125): three stills pushing in slowly and
+ * dissolving into each other, 6s and seamless. Each still is cropped to a square in
+ * percentages, so the same framing holds at the 60px and the 36px tile.
+ */
+.family {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-primary);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  animation: 6s linear infinite;
+}
+
+.shot img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.baby {
+  animation-name: baby;
+}
+
+.baby img {
+  top: -6.627%;
+  left: -7.831%;
+  width: 115.663%;
+}
+
+.wedding {
+  opacity: 0;
+  animation-name: wedding;
+}
+
+.wedding img {
+  top: -15%;
+  left: -12.5%;
+  width: 120%;
+}
+
+.home {
+  opacity: 0;
+  animation-name: home;
+}
+
+.home img {
+  top: -16.667%;
+  left: -33.333%;
+  width: 160%;
+}
+
+/* The base still: its jump back to the start happens while the others cover it. */
+@keyframes baby {
+  0% {
+    transform: translate(-0.383%, -0.383%) scale(1.025);
+  }
+  40.8% {
+    transform: translate(-2.857%, -2.857%) scale(1.186);
+  }
+  50%,
+  92.5% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-0.383%, -0.383%) scale(1.025);
+  }
+}
+
+@keyframes wedding {
+  0%,
+  33.3% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  40.8% {
+    opacity: 1;
+    transform: translate(0, 0.712%) scale(1.033);
+  }
+  74.2% {
+    opacity: 1;
+    transform: translate(0, 4.545%) scale(1.212);
+  }
+  76.7% {
+    opacity: 1;
+    transform: translate(0, 4.545%) scale(1.212);
+  }
+  77.5%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 4.545%) scale(1.212);
+  }
+}
+
+@keyframes home {
+  0%,
+  66.7% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  74.2% {
+    opacity: 1;
+    transform: translate(0, 0.584%) scale(1.039);
+  }
+  92.5% {
+    opacity: 1;
+    transform: translate(0, 2.225%) scale(1.148);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 3%) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--space-3xl) var(--space-md) var(--space-4xl);
+  }
+
+  .statement {
+    font: var(--type-title-2);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-title-2);
+  }
+
+  .line {
+    gap: var(--space-2xs);
+  }
+
+  .tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}

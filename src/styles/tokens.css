@@ -1,0 +1,223 @@
+/*
+ * Design tokens — mygov Web UI Kit (Figma SKNN4bYUd3sduFs7bQT11i).
+ * Colour values come from the kit's `theme` collection (Light | Dark) and the
+ * Citizen file's local `Səhifə fonu` collection (Light | Dark). The comment on
+ * each colour names the `theme` variable it mirrors.
+ * The theme is set on <html data-theme="light|dark"> (see src/lib/theme.ts).
+ */
+:root {
+  color-scheme: light;
+
+  /* ── Colour · semantic ─────────────────────────────── */
+  --color-bg-primary: #edeff2;             /* background/background/primary */
+  --color-surface-primary: #ffffff;        /* background/surface/primary */
+  --color-surface-quaternary: #0a0b0d0a;   /* background/surface/secondary */
+  --color-surface-white-alpha: #fcfdff7a;  /* background/surface/white-alpha */
+  --color-surface-black: #000000;          /* background/surface/black (same in dark) */
+  --color-on-surface-primary: #1c1c1c;     /* text/primary */
+  --color-on-surface-secondary: #696969;   /* text/secondary */
+  --color-on-surface-tertiary: #b2b2b2;    /* text/tertiary */
+  --color-on-surface-quaternary: #2d7ffa;  /* text/brand/default */
+  --color-on-brand: #ffffff;               /* text/contrast */
+  --color-brand-primary: #2d7ffa;          /* background/brand/default */
+  --color-brand-pressed: #1b63ed;          /* background/brand/pressed — also used for hover (kit has no hover token) */
+  --color-brand-tint: #e3edfc;             /* background/brand/tint/default */
+  --color-brand-tint-pressed: #b4d0fa;     /* background/brand/tint/pressed */
+  --color-border-primary: #e3e3e3;         /* border/primary */
+  --color-border-primary-pressed: #cccccc; /* border/primary-pressed */
+  --color-icon-primary: #1c1c1c;           /* icon/primary */
+  --color-icon-secondary: #696969;         /* icon/secondary */
+  --color-icon-tertiary: #b2b2b2;          /* icon/tertiary */
+  --color-icon-brand: #2d7ffa;             /* icon/brand/default */
+  /* search / ai 'sahə' stroke: linear #0c59ff → #ff7980 at 16% opacity, inside (not themed) */
+  --color-search-stroke-from: rgb(12 89 255 / 0.16);
+  --color-search-stroke-to: rgb(255 121 128 / 0.16);
+  --color-store-badge: #111213;            /* store-badge (not themed) */
+  --color-store-badge-caption: #ffffffcc;
+
+  /* ── Colour · hero (Citizen local collection `Səhifə fonu`) ── */
+  --hero-fon-1: #ffffff;
+  --hero-fon-2: #c7ddff;
+  --hero-fon-3: #dce9fe;
+
+  /* ── Colour · Home V-2 (Opsiya 7) — palette values the design uses directly (not themed) ── */
+  --color-blue-200: #b4d0fa;               /* color/blue/200 — hero title accent */
+  --color-blue-900: #2c334a;               /* color/blue/900 — dark cards, rating pill */
+  --color-sky-scrim: #1761d9;              /* hero 'üst qat · oxunaqlıq' gradient */
+  --color-lozenge-neutral: #ebebeb;        /* lozenge type=neutral-gray fill */
+  --shadow-arc-card: 0 12px 28px 0 #0a337338;
+
+  /* ── Colour · Kabinet (Figma 280:62) — kit values not yet bound to variables ── */
+  --color-negative: #f72819;               /* counter / say badge fill */
+  --color-lozenge-warning: #f77518;        /* lozenge type=warning label */
+  --color-promo-purple: #5948d2;           /* card / promo color=purple */
+  --color-promo-dark: #142036;             /* card / promo color=dark */
+  --color-promo-blue: #125ef2;             /* card / promo color=blue */
+  --color-offer-cyan: #0296d0;             /* Sığortalarınız alert fill (mobile app) */
+
+  /* ── Colour · category tints (accent/*-tint) ───────── */
+  --palette-sirab-alpha: #e3edfc;          /* accent/blue/blue-tint */
+  --palette-orange-alpha: #faebe1;         /* accent/orange/orange-tint */
+  --palette-dodger-alpha: #def4fa;         /* accent/cyan/cyan-tint */
+  --palette-sapphire-alpha: #dcfaf3;       /* accent/teal/teal-tint */
+  --palette-purple-alpha: #f0e3fc;         /* accent/purple/purple-tint */
+  --palette-green-alpha: #def7da;          /* accent/green/green-tint */
+  --palette-rubby-red-alpha: #fce1f2;      /* accent/magenta/magneta-tint */
+  --palette-red-alpha: #ffebeb;            /* accent/red/red-tint */
+
+  /* ── Colour · accents (accent/*, outline category icons) ── */
+  --color-accent-red: #e22417;
+  --color-accent-orange: #e0671c;
+  --color-accent-green: #18a81d;
+  --color-accent-teal: #22a889;
+  --color-accent-cyan: #009ec6;
+  --color-accent-blue: #1b63ed;
+  --color-accent-purple: #9b39e5;
+  --color-accent-magenta: #df108c;
+
+  /* ── Space ─────────────────────────────────────────── */
+  --space-none: 0px;
+  --space-5xs: 2px;
+  --space-4xs: 4px;
+  --space-3xs: 6px;
+  --space-2xs: 8px;
+  --space-xs: 10px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 56px;
+  --space-6xl: 64px;
+  --space-8xl: 80px;
+
+  /* ── Radius / stroke ───────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --stroke-2xs: 0.5px;
+  --stroke-xs: 1px;
+  --stroke-lg: 3px;                        /* stroke/lg — avatar rings in stacks */
+
+  /* ── Typography primitives ─────────────────────────── */
+  --font-family-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-xs: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 15px;
+  --font-size-xl: 16px;
+  --font-size-3xl: 18px;
+  --font-size-4xl: 20px;
+  --font-size-5xl: 24px;
+  --font-size-6xl: 28px;
+  --font-size-7xl: 36px;
+  --font-size-8xl: 48px;
+  --font-size-9xl: 56px;
+  --font-size-10xl: 64px;
+  --font-line-height-sm: 16px;
+  --font-line-height-md: 20px;
+  --font-line-height-lg: 24px;
+  --font-line-height-xl: 28px;
+  --font-line-height-2xl: 30px;
+  --font-line-height-3xl: 32px;
+  --font-line-height-4xl: 40px;
+  --font-line-height-5xl: 56px;
+  --font-line-height-6xl: 64px;
+  --font-line-height-7xl: 72px;
+  --font-letter-spacing-dense: -0.2px;
+  --font-letter-spacing-denser: -0.4px;
+
+  /* ── Text styles (Figma text styles → font shorthand + tracking) ── */
+  --type-display-1: var(--font-weight-bold) var(--font-size-10xl) / var(--font-line-height-7xl) var(--font-family-sans);
+  --tracking-display-1: -1.28px;
+  --type-display-2: var(--font-weight-bold) var(--font-size-9xl) / var(--font-line-height-6xl) var(--font-family-sans);
+  --tracking-display-2: -1.12px;
+  --type-display-3: var(--font-weight-bold) var(--font-size-8xl) / var(--font-line-height-5xl) var(--font-family-sans);
+  --tracking-display-3: -0.48px;
+  --type-title-1: var(--font-weight-semibold) var(--font-size-7xl) / var(--font-line-height-4xl) var(--font-family-sans);
+  --tracking-title-1: -0.36px;
+  --type-title-2: var(--font-weight-semibold) var(--font-size-6xl) / var(--font-line-height-3xl) var(--font-family-sans);
+  --tracking-title-2: -0.28px;
+  --type-title-3: var(--font-weight-semibold) var(--font-size-5xl) / var(--font-line-height-2xl) var(--font-family-sans);
+  --type-heading-1: var(--font-weight-medium) var(--font-size-4xl) / var(--font-line-height-xl) var(--font-family-sans);
+  --type-heading-2: var(--font-weight-medium) var(--font-size-3xl) / var(--font-line-height-lg) var(--font-family-sans);
+  --type-body-1: var(--font-weight-regular) var(--font-size-xl) / var(--font-line-height-lg) var(--font-family-sans);
+  --type-body-1-bold: var(--font-weight-medium) var(--font-size-xl) / var(--font-line-height-lg) var(--font-family-sans);
+  --type-body-2: var(--font-weight-regular) var(--font-size-lg) / var(--font-line-height-lg) var(--font-family-sans);
+  --type-body-2-bold: var(--font-weight-medium) var(--font-size-lg) / var(--font-line-height-md) var(--font-family-sans);
+  --type-body-3: var(--font-weight-regular) var(--font-size-md) / var(--font-line-height-md) var(--font-family-sans);
+  --type-body-3-bold: var(--font-weight-medium) var(--font-size-md) / var(--font-line-height-md) var(--font-family-sans);
+  --type-caption-1: var(--font-weight-regular) var(--font-size-xs) / var(--font-line-height-sm) var(--font-family-sans);
+  --type-caption-1-bold: var(--font-weight-medium) var(--font-size-xs) / var(--font-line-height-sm) var(--font-family-sans);
+  --type-button-small: var(--font-weight-medium) var(--font-size-md) / var(--font-line-height-md) var(--font-family-sans);
+  --type-button-medium: var(--font-weight-medium) var(--font-size-lg) / var(--font-line-height-lg) var(--font-family-sans);
+  --type-button-large: var(--font-weight-medium) var(--font-size-xl) / var(--font-line-height-lg) var(--font-family-sans);
+
+  /* ── Effects ───────────────────────────────────────── */
+  --shadow-promo-card: 0 0 40px 0 #d7d6ff99;
+  --shadow-category-hover: 0 10px 30px 0 rgb(0 0 0 / 0.08);
+  --shadow-search-panel: 0 12px 32px 0 #0f172914; /* search / ai 'nəticə paneli' (not themed) */
+
+  /* ── Layout ────────────────────────────────────────── */
+  --layout-content: 1200px;  /* content frame */
+  --layout-inner: 1180px;    /* content frame minus 10px section padding */
+  --layout-gutter: 20px;     /* minimum side gap on narrower desktop windows */
+}
+
+/* ── Dark mode · kit `theme` = Dark, `Səhifə fonu` = Dark ── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-primary: #0d0d0d;
+  --color-surface-primary: #1c1c1c;
+  --color-surface-quaternary: #fcfdff0a;
+  --color-lozenge-neutral: #ffffff1f;      /* neutral lozenge on dark cards */
+  --color-surface-white-alpha: #fcfdff1f;
+  --color-on-surface-primary: #ffffff;
+  --color-on-surface-secondary: #cccccc;
+  --color-on-surface-tertiary: #828282;
+  --color-on-surface-quaternary: #5a9afa;
+  --color-on-brand: #ffffff;
+  --color-brand-primary: #5a9afa;
+  --color-brand-pressed: #2d7ffa;
+  --color-brand-tint: #1b63ed3d;
+  --color-brand-tint-pressed: #1b63ed52;
+  --color-border-primary: #363636;
+  --color-border-primary-pressed: #4f4f4f;
+  --color-icon-primary: #ffffff;
+  --color-icon-secondary: #cccccc;
+  --color-icon-tertiary: #828282;
+  --color-icon-brand: #5a9afa;
+
+  --hero-fon-1: #0d0d0d;
+  --hero-fon-2: #10295c;
+  --hero-fon-3: #0d0d0d;
+
+  --palette-sirab-alpha: #2c334a;
+  --palette-orange-alpha: #4a382c;
+  --palette-dodger-alpha: #2c444a;
+  --palette-sapphire-alpha: #2c4a43;
+  --palette-purple-alpha: #3e2c4a;
+  --palette-green-alpha: #2c4a2d;
+  --palette-rubby-red-alpha: #4a2c3e;
+  --palette-red-alpha: #4a2e2c;
+  --color-accent-red: #f72819;
+  --color-accent-orange: #f77518;
+  --color-accent-green: #18a81d;
+  --color-accent-teal: #17e2b3;
+  --color-accent-cyan: #4bd4fa;
+  --color-accent-blue: #2d7ffa;
+  --color-accent-purple: #c283fc;
+  --color-accent-magenta: #fc3fb6;
+}

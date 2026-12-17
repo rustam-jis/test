@@ -1,0 +1,97 @@
+/* Kit category / item — desktop: 120 wide, 72px tile; mobile (layout=mobile): 76 wide, 54px tile. */
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 120px;
+  max-width: 100%;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  transition: box-shadow 0.2s ease;
+}
+
+.logoTile {
+  background: var(--color-surface-quaternary);
+}
+
+/* logo type=government: 48px box (36px on mobile); image crops are relative to it */
+.logo {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Body/body-3-bold, max 2 lines (kit text truncation: ending) */
+.label {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .item:hover .tile {
+    box-shadow: var(--shadow-category-hover);
+  }
+
+  .item:hover .label {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+@media (max-width: 767px) {
+  .item {
+    gap: var(--space-2xs);
+    width: 76px;
+  }
+
+  .tile {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-2xl);
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Caption/caption-1-bold, max 3 lines */
+  .label {
+    font: var(--type-caption-1-bold);
+    letter-spacing: 0;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}

@@ -1,0 +1,78 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: var(--space-8xl);
+  overflow-x: clip;
+  background: var(--color-bg-primary);
+}
+
+/* background_gradients — sticky to the viewport top as in the Figma frame; at least 844px and never shorter than the window, so it always fills the screen. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backdropGradient {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: max(844px, 100vh);
+  height: max(844px, 100lvh);
+  /* hero/parıltı-1 → hero/parıltı-2 radial glow (SVG stops can't read CSS variables, so each theme has its own URL) */
+  --hero-glow: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 844' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.3'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(100.98 23.4 -41.214 26.482 771.69 339)'><stop stop-color='rgba(54,87,255,1)' offset='0'/><stop stop-color='rgba(79,108,255,1)' offset='0.125'/><stop stop-color='rgba(104,129,255,1)' offset='0.25'/><stop stop-color='rgba(154,171,255,1)' offset='0.5'/><stop stop-color='rgba(205,213,255,1)' offset='0.75'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
+  /* Warmth (V-1, V-3, V-4, V-5): an orange glow in the top-right corner, a yellow one beside it and
+     a faint peach one bottom-left, meshing with the blue. Not kit tokens — tune here. */
+  --warm-glow:
+    radial-gradient(36% 44% at 97% 3%, rgb(255 112 72 / 0.5) 0%, rgb(255 150 100 / 0.28) 40%, rgb(255 190 140 / 0) 72%),
+    radial-gradient(30% 34% at 76% -2%, rgb(255 204 112 / 0.42) 0%, rgb(255 220 150 / 0.18) 45%, rgb(255 230 170 / 0) 72%),
+    radial-gradient(34% 38% at 4% 82%, rgb(255 178 110 / 0.3) 0%, rgb(255 205 150 / 0.12) 45%, rgb(255 215 170 / 0) 72%);
+
+  background-image: var(--hero-glow), var(--warm-glow), linear-gradient(180deg, var(--hero-fon-1) 0%, var(--hero-fon-2) 71.999%, var(--hero-fon-3) 100%);
+  background-size: 100% 100%;
+}
+
+:global(:root[data-theme='dark']) .backdropGradient {
+  --warm-glow:
+    radial-gradient(36% 44% at 97% 3%, rgb(255 104 56 / 0.24) 0%, rgb(255 120 70 / 0.1) 40%, rgb(255 120 70 / 0) 72%),
+    radial-gradient(30% 34% at 76% -2%, rgb(255 184 72 / 0.16) 0%, rgb(255 184 72 / 0.06) 45%, rgb(255 184 72 / 0) 72%),
+    radial-gradient(34% 38% at 4% 82%, rgb(255 140 70 / 0.12) 0%, rgb(255 140 70 / 0.04) 45%, rgb(255 140 70 / 0) 72%);
+  --hero-glow: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 844' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.3'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(100.98 23.4 -41.214 26.482 771.69 339)'><stop stop-color='rgba(47,91,255,1)' offset='0'/><stop stop-color='rgba(43,81,225,1)' offset='0.125'/><stop stop-color='rgba(38,72,194,1)' offset='0.25'/><stop stop-color='rgba(30,52,134,1)' offset='0.5'/><stop stop-color='rgba(22,32,74,1)' offset='0.75'/><stop stop-color='rgba(13,13,13,1)' offset='1'/></radialGradient></defs></svg>");
+}
+
+.layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sticky header — above the page content and the search panel */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-bottom: var(--space-xl);
+  }
+
+  .backdropGradient {
+    height: max(795px, 100vh);
+    height: max(795px, 100lvh);
+    --hero-glow: url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 795' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.3'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(27.35 22.041 -11.162 24.944 209 319.32)'><stop stop-color='rgba(54,87,255,1)' offset='0'/><stop stop-color='rgba(79,108,255,1)' offset='0.125'/><stop stop-color='rgba(104,129,255,1)' offset='0.25'/><stop stop-color='rgba(154,171,255,1)' offset='0.5'/><stop stop-color='rgba(205,213,255,1)' offset='0.75'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>");
+  }
+
+  :global(:root[data-theme='dark']) .backdropGradient {
+    --hero-glow: url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 795' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.3'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(27.35 22.041 -11.162 24.944 209 319.32)'><stop stop-color='rgba(47,91,255,1)' offset='0'/><stop stop-color='rgba(43,81,225,1)' offset='0.125'/><stop stop-color='rgba(38,72,194,1)' offset='0.25'/><stop stop-color='rgba(30,52,134,1)' offset='0.5'/><stop stop-color='rgba(22,32,74,1)' offset='0.75'/><stop stop-color='rgba(13,13,13,1)' offset='1'/></radialGradient></defs></svg>");
+  }
+}

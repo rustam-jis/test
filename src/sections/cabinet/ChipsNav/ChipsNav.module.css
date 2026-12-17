@@ -1,0 +1,48 @@
+.nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Bleeds to the screen edges so chips scroll under the 16px page padding */
+  .nav {
+    display: block;
+    margin: 0 calc(-1 * var(--space-md));
+  }
+
+  .row {
+    display: flex;
+    gap: var(--space-2xs);
+    padding: 0 var(--space-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .row > li {
+    flex-shrink: 0;
+  }
+
+  /* chips · size=small · type=white · color=alpha */
+  .chip {
+    display: flex;
+    align-items: center;
+    padding: var(--space-3xs) var(--space-sm);
+    border: var(--stroke-2xs) solid var(--color-border-primary);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-quaternary);
+    color: var(--color-on-surface-primary);
+    font: var(--type-body-3);
+    letter-spacing: var(--font-letter-spacing-dense);
+    white-space: nowrap;
+  }
+
+  /* type=brand · color=solid */
+  .active {
+    border-color: #0a0b0d1f;
+    background: var(--color-brand-primary);
+    color: var(--color-on-brand);
+  }
+}

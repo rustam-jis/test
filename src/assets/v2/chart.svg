@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="144" height="88" viewBox="0 0 144 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="qrafik" clip-path="url(#clip0_0_199)">
+<path id="Vector" d="M0 70L18 62L36 66L54 48L72 52L90 34L108 38L126 18L144 8V88H0V70Z" fill="url(#paint0_linear_0_199)"/>
+<path id="Vector_2" d="M0 70L18 62L36 66L54 48L72 52L90 34L108 38L126 18L144 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#2D7FFA"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_199" x1="0" y1="8" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2D7FFA" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#2D7FFA" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_199">
+<rect width="144" height="88" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,29 @@
+.box {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.off {
+  color: var(--color-border-primary-pressed);
+}
+
+.on {
+  color: var(--color-brand-primary);
+}
+
+.box:has(.input:focus-visible) {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -2px;
+}

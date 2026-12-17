@@ -1,0 +1,258 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 792px;
+  max-width: 100%;
+  padding: var(--space-sm) var(--space-lg);
+}
+
+/* Field + dropdown panel; the panel overlays the content below instead of pushing it. */
+.combo {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.fieldWrap {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.glowColor,
+.glowWhite {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+}
+
+.glowColor {
+  background-image: linear-gradient(
+    168.48deg,
+    rgb(32 168 226 / 0.6) 5.38%,
+    rgb(181 210 255 / 0) 42.215%,
+    rgb(158 106 255 / 0.6) 85.634%
+  );
+  filter: blur(6px);
+}
+
+.glowWhite {
+  background: #fff;
+  filter: blur(10px);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-md);
+  overflow: hidden;
+  /* Figma gradientTransform → start ≈ (8%, 0), end ≈ (102%, 100%) of the field */
+  --search-stroke-angle: 95deg;
+  border: var(--stroke-xs) solid transparent;
+  border-radius: var(--radius-full);
+  /* Inside stroke drawn over the fill: fill (inner) · gradient ring · fill under the ring */
+  background:
+    linear-gradient(var(--color-surface-primary), var(--color-surface-primary)) padding-box,
+    linear-gradient(var(--search-stroke-angle), var(--color-search-stroke-from) 8%, var(--color-search-stroke-to) 102%) border-box,
+    linear-gradient(var(--color-surface-primary), var(--color-surface-primary)) border-box;
+}
+
+/* state=focus · typing · result: the gradient stroke becomes 2px (Figma) */
+.root:not([data-state='closed']) .field {
+  border-width: 2px;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--color-icon-tertiary);
+}
+
+.input {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface-primary);
+  font: var(--font-weight-regular) var(--font-size-lg) / var(--font-line-height-lg) var(--font-family-sans);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-on-surface-secondary);
+  opacity: 1;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.mic,
+.clear {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
+  transition: background-color 120ms ease;
+}
+
+.mic {
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-secondary);
+}
+
+.clear {
+  color: var(--color-icon-tertiary);
+}
+
+/* Same hover as kit `icon-button`: background/brand/tint/default */
+@media (hover: hover) {
+  .mic:hover,
+  .clear:hover {
+    background: var(--color-brand-tint);
+  }
+}
+
+/* 'nəticə paneli' — 8px below the field */
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2xs);
+  border: var(--stroke-xs) solid var(--color-border-primary);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-search-panel);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.chips {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-white-alpha);
+  box-shadow: inset 0 0 0 var(--stroke-2xs) var(--color-border-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.chipIcon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.chipBrand {
+  color: var(--color-on-surface-quaternary);
+}
+
+/* ── cabinet: fills the 852px column, chips on the left with a white rim ── */
+
+.cabinet {
+  align-items: stretch;
+  gap: var(--space-xl);
+  width: 100%;
+  padding: 0;
+}
+
+.cabinet .chips {
+  flex-wrap: wrap;
+  padding: 0 var(--space-4xs);
+}
+
+.cabinet .chip {
+  min-height: 40px;
+  box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-surface-primary);
+}
+
+.cabinet .chipBrand {
+  font: var(--type-body-3-bold);
+}
+
+/* Kit chips state=hover (white): extra surface/secondary layer + border/primary-pressed */
+@media (hover: hover) {
+  .chip:hover {
+    background:
+      linear-gradient(var(--color-surface-quaternary), var(--color-surface-quaternary)),
+      var(--color-surface-white-alpha);
+    box-shadow: inset 0 0 0 var(--stroke-2xs) var(--color-border-primary-pressed);
+  }
+}
+
+@media (max-width: 767px) {
+  .root {
+    gap: var(--space-sm);
+    width: 100%;
+    padding: 0;
+  }
+
+  .fieldWrap {
+    height: 56px;
+  }
+
+  .glowColor,
+  .glowWhite {
+    display: none;
+  }
+
+  .field {
+    --search-stroke-angle: 99deg;
+    padding-right: var(--space-sm);
+  }
+
+  .chips {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .chip {
+    padding: var(--space-3xs) var(--space-sm);
+    font: var(--type-body-3);
+  }
+
+  .cabinet {
+    gap: var(--space-md);
+  }
+
+  .cabinet .chips {
+    padding: 0;
+  }
+
+  .cabinet .chip {
+    min-height: 36px;
+  }
+}

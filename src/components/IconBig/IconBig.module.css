@@ -1,0 +1,8 @@
+.iconBig {
+  display: flex;
+  flex-shrink: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-tint);
+  color: var(--color-icon-brand);
+}

@@ -1,0 +1,53 @@
+.navTop {
+  width: 100%;
+  border-bottom: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-block: var(--space-xs);
+}
+
+/* Portallar fills the row so the info sits at the right edge */
+.portals {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* caption-1, text/secondary */
+.info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+  white-space: nowrap;
+}
+
+.gerb {
+  object-fit: contain;
+}
+
+/* layout=mobile: info centred above two equal portal pills; 12/16 padding, gap 16 */
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    gap: var(--space-md);
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .info {
+    order: -1;
+  }
+
+  .portals {
+    flex: none;
+    width: 100%;
+  }
+}

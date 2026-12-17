@@ -1,0 +1,199 @@
+/* Figma 352:8532 — 3 × 380, gap 20, 40 above and below; cards radius 32. */
+.section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: min(var(--layout-inner), 100% - 2 * var(--layout-gutter));
+  padding: var(--space-3xl) 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  border-radius: var(--radius-5xl);
+}
+
+/* display-1 — 64/72, −1.28 */
+.number {
+  font: var(--type-display-1);
+  letter-spacing: var(--tracking-display-1);
+  white-space: nowrap;
+}
+
+/* body-2-bold — 15/20 medium */
+.label {
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+/* body-1 — 16/24 */
+.statText {
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.spacer {
+  flex: 1 0 0;
+}
+
+.avatars {
+  display: flex;
+}
+
+/* 48px avatars overlap by 12 */
+.stacked + .stacked {
+  margin-left: -12px;
+}
+
+/* ── kart · 840+ xidmət ─────────────────────────────── */
+
+.photoCard {
+  height: 440px;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Kit icon-button bg=white, 40 — 20 from the top-right corner */
+.iconButton {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  display: block;
+  border-radius: var(--radius-full);
+}
+
+/* statistika: 16 from the card edges, padding 24, radius 20, gap 8 */
+.statBox {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-xl);
+  border-radius: var(--radius-3xl);
+  background: #ffffff; /* background/surface/white — stays white over the photo in both themes */
+}
+
+.statBox .number {
+  color: #1c1c1c;
+}
+
+.statBox .statText {
+  color: #696969;
+}
+
+/* ── kart · məmnuniyyət ─────────────────────────────── */
+
+/* background/primary, padding 28, gap 12 */
+.quoteCard {
+  gap: var(--space-sm);
+  height: 440px;
+  padding: 28px;
+  background: var(--color-bg-primary);
+}
+
+.quoteCard .label,
+.author {
+  color: var(--color-on-surface-secondary);
+}
+
+.quoteCard .number,
+.quote {
+  color: var(--color-on-surface-primary);
+}
+
+.quote {
+  margin: 0;
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* body-3 — 14/20 */
+.author {
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* ── sütun: istifadəçilər + qurumlar ────────────────── */
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* brand, 280 tall, padding 24, gap 8 */
+.usersCard {
+  gap: var(--space-2xs);
+  height: 280px;
+  padding: var(--space-xl);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+}
+
+/* blue/900, 140 tall, padding 24 */
+.agenciesCard {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 140px;
+  padding: var(--space-xl);
+  background: var(--color-blue-900);
+  color: var(--color-on-brand);
+}
+
+.agenciesText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Logo avatars on surface/primary */
+.avatars .agency {
+  background: var(--color-surface-primary);
+}
+
+@media (max-width: 767px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    width: 100%;
+    padding: 0 var(--space-md) var(--space-xl);
+  }
+
+  .number {
+    font: var(--type-display-3);
+    letter-spacing: var(--tracking-display-3);
+  }
+
+  .photoCard {
+    height: 420px;
+  }
+
+  .quoteCard {
+    height: auto;
+    min-height: 360px;
+    padding: var(--space-xl);
+  }
+
+  .usersCard {
+    height: auto;
+    min-height: 240px;
+  }
+
+  .column {
+    gap: var(--space-md);
+  }
+}

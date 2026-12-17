@@ -1,0 +1,24 @@
+.counter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: var(--space-5xs);
+  border-radius: var(--radius-full);
+  background: var(--color-negative);
+  color: #ffffff; /* source/white — not themed */
+  font: var(--font-weight-semibold) 10px / 12px var(--font-family-sans);
+  text-align: center;
+}
+
+.small {
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+}
+
+.warning {
+  background: var(--color-lozenge-warning);
+}

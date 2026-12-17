@@ -1,0 +1,115 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  color: var(--color-on-surface-primary);
+  background: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Kit icons whose instance colour differs from the exported SVG fill
+   are painted through a mask, so the SVG file stays untouched. */
+.mask-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll fade-in (Home V-2, V-5, V-6 — the page root opts in with `.scroll-fade`): cards rise
+   and fade in as they enter the viewport, then stay as they are while they scroll away.
+   Mark a card with `data-fade`, or a container whose children fade one by one with `data-fade-items`.
+   Scroll-driven CSS animation: browsers without `animation-timeline` simply show the cards. */
+@keyframes scroll-fade {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.96;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* `translate` / `scale` (not `transform`) so the cards' own hover transforms still apply */
+    .scroll-fade [data-fade],
+    .scroll-fade [data-fade-items] > * {
+      animation: scroll-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @media (max-width: 767px) {
+      /* News is a horizontal carousel on phones: the row fades as one */
+      .scroll-fade [data-fade-items] {
+        animation: scroll-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+
+      .scroll-fade [data-fade-items] > * {
+        animation: none;
+      }
+    }
+  }
+}

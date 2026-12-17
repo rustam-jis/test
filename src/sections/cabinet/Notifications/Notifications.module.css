@@ -1,0 +1,301 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  min-height: 40px;
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* kit regular/transparent · sentiment=brand, as a button */
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) var(--space-5xs);
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.card {
+  min-width: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.selectBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 var(--space-2xs);
+  padding: var(--space-sm) var(--space-2xs) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+.selectText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+/* kit regular/primary · sentiment=negative */
+.delete {
+  flex-shrink: 0;
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-negative);
+  color: var(--color-on-brand);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.delete:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.day {
+  padding: var(--space-md) var(--space-md) var(--space-4xs);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item + .item {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 72px;
+  padding-right: var(--space-md);
+  border-radius: var(--radius-2xl);
+}
+
+label.row {
+  cursor: pointer;
+}
+
+.open {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+}
+
+.summary {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.readIcon {
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.rowText {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.time {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.dotOn {
+  background: var(--color-brand-primary);
+}
+
+.empty {
+  padding: var(--space-2xl) var(--space-md);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-1);
+  text-align: center;
+}
+
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+}
+
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xs);
+}
+
+.dialogTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.dialogText {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-top: var(--space-sm);
+}
+
+.wide {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .textButton:hover {
+    color: var(--color-brand-pressed);
+  }
+
+  .open:hover .rowTitle,
+  label.row:hover .rowTitle {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font: var(--type-heading-2);
+  }
+
+  .card {
+    border-radius: var(--radius-3xl);
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    padding-right: var(--space-2xs);
+  }
+
+  .summary {
+    align-items: flex-start;
+    padding: var(--space-sm) var(--space-2xs);
+  }
+
+  .open {
+    flex-basis: 100%;
+  }
+
+  /* Button, time and dot go under the text, as in the app */
+  .trailing {
+    width: 100%;
+    padding: 0 0 var(--space-sm) calc(var(--space-2xs) + 40px + var(--space-sm));
+  }
+
+  .time {
+    margin-left: auto;
+  }
+
+  label.row {
+    flex-wrap: nowrap;
+  }
+
+  .selectBar {
+    margin: 0;
+  }
+
+  /* Delete stays at the bottom of the screen, as in the app */
+  .delete {
+    position: fixed;
+    right: var(--space-md);
+    bottom: var(--space-md);
+    left: var(--space-md);
+    z-index: 10;
+    padding: var(--space-sm);
+    font: var(--type-button-large);
+  }
+
+  .dialog {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+  }
+
+  .dialogBody {
+    padding: var(--space-lg) var(--space-md) var(--space-xl);
+  }
+}

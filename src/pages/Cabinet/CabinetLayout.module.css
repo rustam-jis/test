@@ -1,0 +1,65 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+.mobileTop {
+  display: none;
+}
+
+/* Figma 1440: sidebar at x120, work area at x460 (860 wide); 24 above, 66 below; blocks 24 apart */
+.shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  margin: 0 auto;
+  padding: var(--space-xl) 0 66px;
+}
+
+/* Stretches to the page height so the sidebar inside can stick; ends 24 above the page end, so the sidebar stays put there too */
+.sidebar {
+  flex-shrink: 0;
+  align-self: stretch;
+  margin-bottom: calc(var(--space-xl) - 66px);
+}
+
+.main {
+  display: flex;
+  flex: 1 1 860px;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+  max-width: 860px;
+}
+
+.copyright {
+  color: var(--color-on-surface-tertiary);
+  font: var(--type-caption-1);
+}
+
+@media (max-width: 1023px) {
+  .shell {
+    gap: var(--space-xl);
+  }
+}
+
+/* Mobile frame (280:465): 16px sides, 16 above, 40 below, 20 between blocks */
+@media (max-width: 767px) {
+  .mobileTop {
+    display: block;
+  }
+
+  .shell {
+    width: 100%;
+    padding: var(--space-md) var(--space-md) var(--space-3xl);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    gap: var(--space-lg);
+  }
+}

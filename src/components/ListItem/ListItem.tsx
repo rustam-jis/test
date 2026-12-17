@@ -1,0 +1,85 @@
+import type { ReactNode } from 'react'
+import chevronRight from '../../assets/icons/chevron-right.svg'
+import { cx } from '../../lib/cx'
+import { IconBig } from '../IconBig/IconBig'
+import { MaskIcon } from '../MaskIcon/MaskIcon'
+import s from './ListItem.module.css'
+
+type ListItemProps = {
+  /** A link row; leave it out and give `onClick` for a row that opens something on the page. */
+  href?: string
+  onClick?: () => void
+  /** Kit `.list_item_leading` type=icon-big, size=medium. */
+  icon?: string
+  /** Any other kit leading (avatar, bank-card) in place of `icon`. */
+  leading?: ReactNode
+  title: string
+  subtitle?: string
+  /** Kit `.list_item_trailing` · lozenge + chevron. On phones it moves under the text. */
+  status?: ReactNode
+  /** Kit `.list_item_trailing` · counter before the chevron. */
+  counter?: ReactNode
+  /** Kit `.list_item_trailing` · text (an amount, a value), kept on the right on phones too. */
+  value?: ReactNode
+  /** `false` — no chevron (a plain value row). */
+  chevron?: boolean
+}
+
+/** Kit `list_item` (leading + center + trailing, 72 high) as a link or a button. Put it in a `ListItems` list. */
+export function ListItem({ href, onClick, icon, leading, title, subtitle, status, counter, value, chevron = true }: ListItemProps) {
+  const parts = (
+    <>
+      {icon ? <IconBig src={icon} /> : leading}
+      <span className={s.content}>
+        <span className={s.center}>
+          <span className={s.title}>{title}</span>
+          {subtitle && <span className={s.subtitle}>{subtitle}</span>}
+        </span>
+        {status}
+      </span>
+      {value !== undefined && <span className={s.value}>{value}</span>}
+      {counter}
+      {chevron && <MaskIcon src={chevronRight} size={20} className={s.chevron} />}
+    </>
+  )
+  return (
+    <li className={s.item}>
+      {href ? (
+        <a href={href} className={cx(s.parts, s.link)}>
+          {parts}
+        </a>
+      ) : onClick ? (
+        <button type="button" className={cx(s.parts, s.link, s.button)} onClick={onClick}>
+          {parts}
+        </button>
+      ) : (
+        <div className={s.parts}>{parts}</div>
+      )}
+    </li>
+  )
+}
+
+/** Rows with the kit divider (0.5px) between them; `columns` puts them two in a row (one on phones). */
+export function ListItems({ children, label, columns }: { children: ReactNode; label?: string; columns?: boolean }) {
+  return (
+    <ul className={cx(s.list, columns && s.columns)} aria-label={label}>
+      {children}
+    </ul>
+  )
+}
+
+export type ListField = { label: string; value: string }
+
+/** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. */
+export function ListFields({ fields }: { fields: ListField[] }) {
+  return (
+    <dl className={s.fields}>
+      {fields.map((field) => (
+        <div key={field.label} className={s.field}>
+          <dt className={s.subtitle}>{field.label}</dt>
+          <dd className={s.value}>{field.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

@@ -1,0 +1,220 @@
+/* Same frame as the app banner below: 1200 wide, 20 above and below */
+.section {
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  padding: var(--space-lg) 0;
+}
+
+/* Kit `block / sign-in` (7228:2872): 328 tall, calm blue getting lighter towards the bottom right, the same in both
+   themes. Not kit tokens. */
+.panel {
+  --px: 0;
+  --py: 0;
+  --u: 1px; /* size unit of the two objects */
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6xl);
+  overflow: hidden;
+  border-radius: var(--radius-6xl);
+  background: linear-gradient(157.6deg, #0a66ee 8.4%, #0a70f0 33.5%, #3d95fb 77%);
+  isolation: isolate;
+}
+
+/* ── Text and action ─────────────────────────────────── */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  color: var(--color-on-brand);
+  font: var(--type-display-2);
+  letter-spacing: var(--tracking-display-2);
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-width: 406px;
+  margin: var(--space-md) 0 var(--space-xl);
+  color: var(--color-on-brand);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.cta {
+  padding-inline: var(--space-2xl) var(--space-xl);
+}
+
+/* The global brand-blue ring would vanish on the blue */
+.cta:focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+.cta > :last-child {
+  transition: translate 0.3s ease;
+}
+
+.cta:is(:hover, :focus-visible) > :last-child {
+  translate: 4px 0;
+}
+
+/* ── Two 3D objects, one in each opposite corner ─────── */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* `--w` image width (the PNGs have wide clear margins), `--tilt`, `--depth` pointer drift in px */
+.object {
+  position: absolute;
+  width: calc(var(--w) * var(--u));
+  transform: translate(calc(var(--px) * var(--depth) * 1px), calc(var(--py) * var(--depth) * 1px));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.object img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: var(--tilt);
+  filter: drop-shadow(0 20px 28px rgb(6 44 130 / 0.24));
+}
+
+.documents {
+  --w: 253;
+  --tilt: -8deg;
+  --depth: 10;
+
+  bottom: calc(-58 * var(--u));
+  left: calc(64 * var(--u));
+}
+
+/* The paper's top edge is frayed in the PNG: the banner's edge must always cut it off */
+.application {
+  --w: 215;
+  --tilt: 4deg;
+  --depth: 14;
+
+  top: calc(-49 * var(--u));
+  right: calc(40 * var(--u));
+}
+
+@keyframes sign-in-float {
+  from {
+    translate: 0 3px;
+  }
+
+  to {
+    translate: 0 -5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .object img {
+    animation: sign-in-float 6s ease-in-out infinite alternate;
+  }
+
+  .application img {
+    animation-duration: 7s;
+    animation-delay: -3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .object {
+    --px: 0;
+    --py: 0;
+
+    transition: none;
+  }
+}
+
+/* ── Narrower windows: smaller objects in the same places ── */
+@media (max-width: 1199px) {
+  .panel {
+    --u: 0.86px;
+  }
+
+  .documents {
+    left: calc(16 * var(--u));
+  }
+
+  .application {
+    right: 0;
+  }
+
+  .title {
+    font: var(--type-display-3);
+    letter-spacing: var(--tracking-display-3);
+  }
+}
+
+@media (max-width: 959px) {
+  .panel {
+    --u: 0.7px;
+  }
+
+  .documents {
+    left: calc(-16 * var(--u));
+  }
+
+  .application {
+    right: calc(-28 * var(--u));
+  }
+}
+
+/* Phones: text in the middle, the paper above it and the folder below. Here `--u` is 1px on a 390 screen
+   and shrinks with narrower ones. */
+@media (max-width: 767px) {
+  .section {
+    width: 100%;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .panel {
+    --u: min(1px, (100vw - 2 * var(--space-md)) / 358);
+
+    padding: 124px var(--space-lg) 136px;
+    border-radius: var(--radius-5xl);
+    background: linear-gradient(180deg, #0a66ee 0%, #0a70f0 68%, #3d95fb 100%);
+  }
+
+  .content {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .title {
+    font: var(--type-title-2);
+    letter-spacing: var(--tracking-title-2);
+  }
+
+  .subtitle {
+    margin: var(--space-2xs) 0 var(--space-lg);
+    font: var(--type-body-3);
+    text-wrap: balance;
+  }
+
+  .documents {
+    --w: 230;
+
+    bottom: calc(-78 * var(--u));
+    left: calc(-20 * var(--u));
+  }
+
+  .application {
+    --w: 210;
+
+    top: calc(-72 * var(--u));
+    right: calc(-4 * var(--u));
+  }
+}

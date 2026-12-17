@@ -1,0 +1,384 @@
+/*
+ * A card 16px from each edge, radius 24; nav / menu (88) overlays its top. Together with the strip
+ * above it (nav / top) it fills the first screen, so the logo ribbon only shows up on scroll.
+ * Figma draws it 880 tall: `--extra` is the difference, shared out above and below the content.
+ */
+.hero {
+  --hero-top: 50px; /* nav / top */
+  --hero-inset: var(--space-md);
+  --hero-radius: var(--radius-4xl);
+  --hero-height: clamp(740px, 100svh - var(--hero-top) - var(--hero-inset), 1400px);
+  --extra: calc(var(--hero-height) - 880px);
+
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 2 * var(--hero-inset));
+  height: var(--hero-height);
+  margin-inline: auto;
+}
+
+/* Always as wide as the page; the card shape is a clip, so growing it never re-lays-out
+   the hero or re-renders the clouds. */
+.backdrop {
+  position: absolute;
+  inset: 0 calc(-1 * var(--hero-inset));
+  z-index: -1;
+  clip-path: inset(0 var(--hero-inset) round var(--hero-radius));
+}
+
+/* On scroll the card grows to the screen's edges and loses its rounded corners. */
+@keyframes hero-expand {
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@keyframes arc-expand {
+  to {
+    clip-path: inset(-400px 0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .backdrop,
+    .arcSlot {
+      animation: hero-expand linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+
+    .arcSlot {
+      animation-name: arc-expand;
+    }
+  }
+}
+
+.sky {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* üst qat · oxunaqlıq: #1761d9 → transparent by the middle */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-sky-scrim) 0%, rgb(23 97 217 / 0) 50%);
+}
+
+/* At 880: title at 136, subtitle at 300 (gap 20), search at 380 (gap 32) */
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(136px + max(-32px, 0.5 * var(--extra))) var(--space-md) 0;
+  text-align: center;
+}
+
+.title {
+  color: var(--color-on-brand);
+  font: var(--type-display-1);
+  letter-spacing: var(--tracking-display-1);
+}
+
+.line,
+.accent {
+  display: block;
+}
+
+.accent {
+  color: var(--color-blue-200);
+}
+
+.subtitle {
+  width: min(600px, 100%);
+  margin: var(--space-lg) 0 var(--space-2xl);
+  color: rgb(255 255 255 / 0.88);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* Bulud dənizi: clear blue sky, procedural clouds banked low behind the cards */
+.clouds {
+  background: linear-gradient(180deg, #0f52d4 0%, #2f80f2 42%, #7fbaff 78%, #cfe5ff 100%);
+}
+
+/* Light purple over the clouds and the scrim, echoing the V-1 hero glow: one soft glow spreading from
+   behind the search field, two fainter ones in the clouds at the sides. Not kit tokens — tune here. */
+.clouds::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 52% at 54% 42%, rgb(124 92 255 / 0.44) 0%, rgb(132 104 255 / 0.28) 42%, rgb(140 116 255 / 0) 100%),
+    radial-gradient(42% 40% at 92% 74%, rgb(176 140 255 / 0.3) 0%, rgb(176 140 255 / 0) 100%),
+    radial-gradient(38% 36% at 6% 82%, rgb(176 140 255 / 0.26) 0%, rgb(176 140 255 / 0) 100%);
+  content: '';
+}
+
+/* Phones: the hero is tall and narrow, so the glows need more width to stay soft */
+@media (max-width: 767px) {
+  .clouds::after {
+    background:
+      radial-gradient(110% 46% at 54% 38%, rgb(124 92 255 / 0.44) 0%, rgb(132 104 255 / 0.28) 42%, rgb(140 116 255 / 0) 100%),
+      radial-gradient(90% 34% at 96% 78%, rgb(176 140 255 / 0.28) 0%, rgb(176 140 255 / 0) 100%);
+  }
+}
+
+.cloudLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.cloudsFar {
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 60%);
+  mask-image: linear-gradient(180deg, transparent 18%, #000 60%);
+}
+
+.cloudsNear {
+  -webkit-mask-image: linear-gradient(180deg, transparent 45%, #000 85%);
+  mask-image: linear-gradient(180deg, transparent 45%, #000 85%);
+}
+
+/* The arc scene is wider than narrow windows, so its slot clips it at the sides only
+   (in perspective the cards rise above the slot's top edge, as in Figma). */
+.arcSlot {
+  position: absolute;
+  top: calc(560px + max(0.4 * var(--extra), 0.5 * var(--extra))); /* moves up less on short screens */
+  right: calc(-1 * var(--hero-inset));
+  left: calc(-1 * var(--hero-inset));
+  z-index: 1;
+  height: 300px;
+  clip-path: inset(-400px var(--hero-inset));
+}
+
+/* reytinq — 28px from the bottom, centred */
+.rating {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2xs) 18px var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-blue-900);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--color-on-brand);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.score {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ── `question` copy (V-6): one-line title, heading-2 under it, two buttons instead of the rating ── */
+
+/* The title is one line shorter, so the hero can go down to 660 and keep the buttons on a 720 screen */
+.question {
+  --hero-height: clamp(660px, 100svh - var(--hero-top) - var(--hero-inset), 1400px);
+
+  z-index: 1; /* over the next sections: on scroll the buttons pass in front of them */
+}
+
+/* At 880: title at 192, subtitle at 276 (gap 12), search at 340 (gap 40) */
+.question .content {
+  padding-top: calc(192px + max(-72px, 0.5 * var(--extra)));
+}
+
+.question .title {
+  text-wrap: balance;
+}
+
+.question .subtitle {
+  width: auto;
+  margin: var(--space-sm) 0 var(--space-3xl);
+  text-wrap: balance;
+  color: var(--color-on-brand);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+/* 40px from the bottom, centred. On scroll the buttons drop off the bottom of the screen, in front of the page. */
+.actions {
+  --actions-bottom: var(--space-3xl);
+
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding-bottom: var(--actions-bottom);
+  pointer-events: none;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  justify-content: center;
+}
+
+.actionsRow > * {
+  pointer-events: auto;
+}
+
+.aboutSlot {
+  min-width: 169px;
+  height: 48px;
+}
+
+/* 160px of scroll lifts the hero by 160, so 270 is 110 down the screen: the buttons' height and the gap under them.
+   They stay solid on the way and only fade at the end; the shadow keeps the white one visible on the white page. */
+@keyframes actions-drop {
+  from {
+    filter: drop-shadow(0 0 0 rgb(16 40 96 / 0));
+  }
+
+  30% {
+    filter: drop-shadow(0 8px 16px rgb(16 40 96 / 0.2));
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  to {
+    visibility: hidden;
+    filter: drop-shadow(0 8px 16px rgb(16 40 96 / 0.2));
+    opacity: 0;
+    transform: translateY(270px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .actionsRow {
+      animation: actions-drop linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+  }
+}
+
+/* Short screens: a little closer to the edge, clear of the side cards */
+@media (min-width: 768px) and (max-height: 860px) {
+  .question .arcSlot {
+    top: calc(560px + 0.62 * var(--extra));
+  }
+
+  .actions {
+    --actions-bottom: var(--space-xl);
+  }
+}
+
+@media (max-width: 999px) {
+  .question .title {
+    font: var(--type-display-3);
+    letter-spacing: var(--tracking-display-3);
+  }
+}
+
+/* Portrait tablet: one step down, so each half of the title stays on one line */
+@media (min-width: 768px) and (max-width: 799px) {
+  .hero:not(.question) .title {
+    font: var(--type-display-2);
+    letter-spacing: var(--tracking-display-2);
+  }
+}
+
+/* Mobile (no Figma frame): stacked, the arc at half size, pill in the flow. */
+@media (max-width: 767px) {
+  .hero {
+    --hero-top: 88px;
+    --hero-inset: var(--space-2xs);
+    --hero-radius: var(--radius-3xl);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    min-height: calc(100svh - var(--hero-top) - var(--hero-inset));
+    padding-bottom: 88px; /* room for the floating "mygov nədir?" button under the pill */
+  }
+
+  .content {
+    margin-top: auto; /* spare height is split above the title and above the pill */
+    padding-top: 104px; /* 72 nav / menu + 32 */
+  }
+
+  .hero .title {
+    font: var(--type-title-2);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-title-2);
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    margin: var(--space-sm) 0 var(--space-lg);
+    font: var(--type-body-3);
+  }
+
+  .arcSlot {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--hero-inset));
+    height: 122px;
+    margin-block: 44px var(--space-md); /* the cards rise ~26px above the slot: 16–18 clear of the search field */
+  }
+
+  .rating {
+    position: static;
+    gap: var(--space-2xs);
+    max-width: calc(100% - 2 * var(--space-md));
+    margin-top: auto;
+    font: var(--type-caption-1);
+    white-space: normal;
+    transform: none;
+  }
+
+  .question {
+    padding-bottom: 0;
+  }
+
+  .question .content {
+    padding-top: 104px;
+  }
+
+  .question .subtitle {
+    margin: var(--space-2xs) 0 var(--space-lg);
+    font: var(--type-body-1);
+    letter-spacing: var(--font-letter-spacing-dense);
+  }
+
+  /* Cards at 0.8 instead of half size */
+  .question .arcSlot {
+    height: 152px;
+    margin-block: 72px var(--space-xl);
+  }
+
+  .actions {
+    --actions-bottom: var(--space-xl);
+
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: auto;
+    padding-inline: var(--space-sm);
+  }
+
+  .actionsRow {
+    gap: var(--space-2xs);
+  }
+}

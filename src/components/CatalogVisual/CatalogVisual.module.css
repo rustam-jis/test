@@ -1,0 +1,25 @@
+/* Layer positions are percentages, so the kit art scales with the box. */
+.visual {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--visual-size, 72px);
+  height: var(--visual-size, 72px);
+  overflow: hidden;
+}
+
+/* Outline life-event icons (drawn on a 32 grid), painted in the tile's accent colour */
+.icon {
+  width: var(--visual-icon, 32px);
+  height: var(--visual-icon, 32px);
+}
+
+/* logo type=government: two thirds of the tile, as in `category / item` (48 in 72) */
+.logo {
+  position: relative;
+  width: calc(var(--visual-size, 72px) * 2 / 3);
+  height: calc(var(--visual-size, 72px) * 2 / 3);
+  overflow: hidden;
+}

@@ -1,0 +1,40 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  color: var(--color-icon-primary);
+  transition: background-color 120ms ease;
+}
+
+.gray {
+  background: var(--color-surface-quaternary);
+}
+
+.small {
+  width: 32px;
+  height: 32px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Figma: counter at x28 y-4 on the 40px button */
+.counter {
+  position: absolute;
+  top: -4px;
+  left: 28px;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--color-brand-tint);
+  }
+}

@@ -1,0 +1,40 @@
+.pill {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  padding: var(--space-4xs);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-quaternary);
+}
+
+.option,
+.mobile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--color-icon-primary);
+}
+
+.option[aria-pressed='true'],
+.mobile {
+  background: var(--color-surface-primary);
+}
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .pill {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+  }
+}

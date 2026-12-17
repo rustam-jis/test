@@ -1,0 +1,492 @@
+/* Figma 3D kart qövsü — a fixed 1408 × 300 scene, centred in its slot. */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1408px;
+  height: 300px;
+  margin-left: -704px;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.arc {
+  --arc-duration: 60s; /* one card step (10.5°) every ~5.5s */
+
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-1050px) rotateX(6deg);
+  transform-style: preserve-3d;
+}
+
+.slot {
+  position: absolute;
+  top: 56px;
+  left: calc(50% - 86px);
+  width: 172px;
+  height: 188px;
+  transform: rotateY(var(--angle));
+  transform-style: preserve-3d;
+  animation: orbit var(--arc-duration) linear infinite;
+  animation-delay: calc(var(--phase) * var(--arc-duration) * -1);
+}
+
+/* Opacity sits on the card, not the slot: opacity on a preserve-3d parent would flatten it. */
+.slot > .card {
+  animation: orbit-fade var(--arc-duration) linear infinite;
+  animation-delay: inherit;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotateY(57.75deg);
+  }
+
+  to {
+    transform: rotateY(-57.75deg);
+  }
+}
+
+@keyframes orbit-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  4%,
+  96% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .slot > .card {
+    animation: none;
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-arc-card);
+  transform: translateZ(1050px);
+}
+
+.white,
+.dark,
+.brand {
+  padding: 14px;
+}
+
+/* ── Cards that open something (V-6) ────────────────── */
+
+.links .card {
+  display: block;
+  text-align: left;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.links .card:focus-visible {
+  outline: 3px solid var(--color-on-brand);
+  outline-offset: 3px;
+}
+
+.links .arc:has(.card:focus-visible) :is(.slot, .card) {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .links .arc:hover :is(.slot, .card) {
+    animation-play-state: paused;
+  }
+
+  .links .card:hover {
+    transform: translateZ(1095px);
+  }
+
+  .links .card:hover .go {
+    background: var(--color-brand-primary);
+    color: var(--color-on-brand);
+  }
+}
+
+.entryArt {
+  --visual-size: 64px;
+
+  border-radius: var(--radius-full);
+}
+
+/* Arrow of the catalog cards, smaller */
+.go {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-primary);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.entryName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.white {
+  background: var(--color-surface-primary);
+}
+
+.dark {
+  background: var(--color-blue-900);
+}
+
+.brand {
+  background: var(--color-brand-primary);
+}
+
+/* Entry cards on dark blue and blue: white text, the art on a white circle */
+.links :is(.dark, .brand) .entryArt {
+  background: var(--color-on-brand);
+}
+
+.links :is(.dark, .brand) .entryName {
+  color: var(--color-on-brand);
+}
+
+.links :is(.dark, .brand) :is(.caption, .captionMuted) {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.links :is(.dark, .brand) .go {
+  background: rgb(255 255 255 / 0.16);
+  color: var(--color-on-brand);
+}
+
+@media (hover: hover) {
+  .links :is(.dark, .brand):hover .go {
+    background: var(--color-on-brand);
+    color: var(--color-blue-900);
+  }
+}
+
+/* ── Layout helpers ─────────────────────────────────── */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.gap2 {
+  gap: 2px;
+}
+
+.gap6 {
+  gap: 6px;
+}
+
+.gap8 {
+  gap: 8px;
+}
+
+.gap10 {
+  gap: 10px;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.spacer {
+  flex: 1 0 0;
+}
+
+/* ── Text ───────────────────────────────────────────── */
+
+.caption,
+.captionMuted,
+.captionBold,
+.months,
+.lozenge,
+.miniSearch,
+.applyText {
+  font: var(--type-caption-1);
+  white-space: nowrap;
+}
+
+.caption {
+  color: var(--color-on-surface-secondary);
+}
+
+.captionMuted,
+.months {
+  color: var(--color-on-surface-tertiary);
+}
+
+.captionBold {
+  color: var(--color-on-surface-primary);
+  font: var(--type-caption-1-bold);
+}
+
+.brandText {
+  color: var(--color-on-surface-quaternary);
+}
+
+.heading {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.big {
+  color: var(--color-on-surface-primary);
+  font: var(--type-display-3);
+  letter-spacing: var(--tracking-display-3);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ── Photo cards ────────────────────────────────────── */
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shade {
+  position: absolute;
+  top: 98px;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, rgb(0 20 51 / 0) 0%, rgb(0 20 51 / 0.45) 100%);
+}
+
+/* Kit chips — color=solid, type=white, size=small */
+.chip {
+  position: absolute;
+  top: 146px;
+  left: 10px;
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.status {
+  position: absolute;
+  top: 114px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 156px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-primary);
+}
+
+/* Kit lozenge — color=alpha, radius=circle */
+.lozenge {
+  padding: var(--space-4xs) var(--space-2xs);
+  border-radius: var(--radius-full);
+}
+
+.lozengePositive {
+  background: var(--palette-green-alpha);
+  color: var(--color-accent-green);
+}
+
+.lozengeNeutral {
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  background: var(--color-lozenge-neutral);
+  color: var(--color-on-surface-primary);
+}
+
+.lozenges {
+  display: flex;
+  gap: var(--space-4xs);
+}
+
+/* ── Pensiya kalkulyatoru ───────────────────────────── */
+
+.bars {
+  display: flex;
+  flex: 1 0 0;
+  align-items: flex-end;
+  gap: 6px;
+  width: 100%;
+}
+
+.bar {
+  flex: 1 0 0;
+  border-radius: 4px;
+  background: var(--color-brand-tint);
+}
+
+.barActive {
+  background: var(--color-brand-primary);
+}
+
+/* ── Kommunal ödənişlər ─────────────────────────────── */
+
+.billRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.billName {
+  flex: 1 0 0;
+  min-width: 0;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border-primary);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* ── Onlayn müraciətlər ─────────────────────────────── */
+
+.chart {
+  display: block;
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* ── mygov AI ───────────────────────────────────────── */
+
+.aiTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-on-brand);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.aiIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--color-brand-primary);
+}
+
+.body {
+  color: var(--color-on-brand);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.miniSearch {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ── Müraciət et ────────────────────────────────────── */
+
+.plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 22px;
+  background: var(--color-on-brand); /* white in both themes — the plus icon is dark */
+}
+
+.applyTitle {
+  color: var(--color-on-brand);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.applyText {
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ── Vətəndaş məmnuniyyəti ──────────────────────────── */
+
+.progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-brand-tint);
+}
+
+.progressFill {
+  display: block;
+  width: 97.9%; /* 141 of 144 */
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-brand-primary);
+}
+
+/* Mobile: the same scene at half size. */
+@media (max-width: 767px) {
+  .scene {
+    transform: scale(0.5);
+    transform-origin: 50% 0;
+  }
+
+  /* Larger when the cards are links, so they can be read and tapped */
+  .links {
+    transform: scale(0.8);
+  }
+}

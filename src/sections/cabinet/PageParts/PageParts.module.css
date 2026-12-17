@@ -1,0 +1,94 @@
+/* White card, 8 around; the kit list items bring their own 16px padding */
+.card {
+  min-width: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 56px;
+  padding: var(--space-2xs) var(--space-md);
+}
+
+.heading {
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 40px;
+}
+
+.titleText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4xs) var(--space-sm);
+  min-width: 0;
+}
+
+.toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) 0;
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.toggleIcon {
+  transition: transform 0.2s ease;
+}
+
+.toggleOpen {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-brand-pressed);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleIcon {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    border-radius: var(--radius-3xl);
+  }
+
+  .heading {
+    font: var(--type-heading-2);
+  }
+
+  .cardHeader {
+    padding: var(--space-2xs);
+  }
+
+  .titleRow {
+    flex-wrap: wrap;
+  }
+}

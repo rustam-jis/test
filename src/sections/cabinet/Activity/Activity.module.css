@@ -1,0 +1,19 @@
+.amount {
+  flex-shrink: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.pay {
+  width: 100%;
+}
+
+/* Mobile frame (280:465): medium button */
+@media (max-width: 767px) {
+  .pay.pay {
+    padding: var(--space-2xs) var(--space-md);
+    font: var(--type-button-medium);
+  }
+}

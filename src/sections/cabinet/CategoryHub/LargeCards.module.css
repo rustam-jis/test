@@ -1,0 +1,86 @@
+/* The plate takes the free height, so the footers and lower blocks of neighbouring cards stay level */
+.fill {
+  flex: 1 0 auto;
+}
+
+/* The lower plate sits 8 below the panel, the card's own gap is 12 */
+.lower {
+  margin-top: calc(-1 * var(--space-4xs));
+}
+
+/* ── Ailə ──────────────────────────────────────────────── */
+
+.chevron {
+  color: var(--color-icon-secondary);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: calc(-1 * var(--space-2xs));
+}
+
+.links > li {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+}
+
+.linkIcon {
+  color: var(--color-accent-teal);
+}
+
+.linkLabel {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 120ms ease;
+}
+
+/* ── Kommunal ──────────────────────────────────────────── */
+
+.lastPayment.lastPayment {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.lastText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lastLabel {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.lastName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.lastAmount {
+  flex-shrink: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .link:hover .linkLabel {
+    color: var(--color-on-surface-quaternary);
+  }
+}

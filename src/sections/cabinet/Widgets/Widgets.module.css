@@ -1,0 +1,56 @@
+/* alert — life-insurance offer: cyan fill with a soft white glow at the top-left, r16, p16 */
+.offer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) calc(var(--space-md) + 64px) var(--space-md) var(--space-md);
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(289px 314px at -43px 7px, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0)),
+    var(--color-offer-cyan);
+}
+
+/* Body/body-1-bold, white */
+.offerText {
+  color: #ffffff; /* source/white */
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* image 10 — 64px, in the content box's bottom-right corner */
+.offerImage {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+}
+
+.offerImage img {
+  position: absolute;
+  max-width: none;
+}
+
+/* Fövqəladə nömrələr — kit list_item trailing "text + icon": the number, then a chevron */
+.phoneTrailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.number {
+  flex-shrink: 0;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.chevron {
+  color: var(--color-icon-secondary);
+}
+

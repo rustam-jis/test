@@ -1,0 +1,80 @@
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4xs);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+/* Selected tab is inverted: text/primary as the fill with surface/primary text, so it is near-black in
+   light mode and white in dark mode. The kit's segmented_control uses a surface/primary pill instead. */
+.selected {
+  background: var(--color-on-surface-primary);
+  color: var(--color-surface-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* variant=card — inside a white card: the kit's white pill on the grey track, equal tabs on the full width */
+.card {
+  display: flex;
+  flex-shrink: 1;
+}
+
+.card .item {
+  flex: 1 1 0;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding-inline: var(--space-2xs);
+}
+
+.card .selected {
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+}
+
+.alert {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-negative);
+}
+
+/* Kit state=hover: inactive tab gets a background/surface/secondary fill. */
+@media (hover: hover) {
+  .item:not(.selected):hover {
+    background: var(--color-surface-quaternary);
+  }
+}
+
+.mobileLabel {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .desktopLabel {
+    display: none;
+  }
+
+  .mobileLabel {
+    display: inline;
+  }
+}

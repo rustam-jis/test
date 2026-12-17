@@ -1,0 +1,228 @@
+/* Figma 360:36764: 40 top/bottom. Full width so the row can bleed right. */
+.section {
+  --edge: max(var(--layout-gutter), (100% - var(--layout-inner)) / 2);
+
+  width: 100%;
+  padding: var(--space-3xl) 0;
+}
+
+/* Full-width band the cards drift through */
+.viewport {
+  overflow: hidden;
+}
+
+/* `kartlar`: 300 wide, 16 apart, starting on the content edge (130 at 1440).
+   Two identical sets; moving by half the track lands the copy exactly where the first set began. */
+.track {
+  display: flex;
+  width: max-content;
+  margin-left: var(--edge);
+  animation: life-carousel 56s linear infinite;
+}
+
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+@keyframes life-carousel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.set {
+  display: flex;
+  gap: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.item {
+  flex-shrink: 0;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--radius-4xl);
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+/* `kölgə`: bottom 220px, #080f26 0 → 78% */
+.shade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 220px;
+  background: linear-gradient(180deg, rgb(8 15 38 / 0) 0%, rgb(8 15 38 / 0.78) 100%);
+}
+
+/* kit chips · small · white: icon 16 + Body/body-3 */
+.chip {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+/* `alt hissə`: text + 40px "aç", bottom-aligned, 12 apart */
+.bottom {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  left: var(--space-md);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.text {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+  color: #ffffff; /* semantic/source/white — always on the dark shade */
+}
+
+.title {
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.description {
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  opacity: 0.85;
+}
+
+.open {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  color: var(--color-icon-primary);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+
+  .card:hover .photo {
+    transform: scale(1.04);
+  }
+
+  .card:hover .open {
+    background: var(--color-brand-primary);
+    color: var(--color-on-brand);
+  }
+}
+
+
+@media (max-width: 767px) {
+  .section {
+    --edge: var(--space-md);
+
+    padding: var(--space-xl) 0;
+  }
+
+  .track {
+    animation-duration: 48s;
+  }
+
+  .set {
+    gap: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+
+  .card {
+    width: 264px;
+    height: 352px;
+    border-radius: var(--radius-3xl);
+  }
+
+  .shade {
+    height: 200px;
+  }
+
+  .chip {
+    top: var(--space-sm);
+    left: var(--space-sm);
+  }
+
+  .bottom {
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    left: var(--space-sm);
+  }
+
+  .title {
+    font: var(--type-body-1-bold);
+  }
+}
+
+/* No drifting: the first set becomes a row you scroll sideways yourself */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    margin-left: 0;
+    padding: 0 var(--edge);
+    animation: none;
+  }
+
+  .set {
+    padding-right: 0;
+  }
+
+  .set + .set {
+    display: none;
+  }
+
+  .item {
+    scroll-snap-align: start;
+  }
+
+  .photo {
+    transition: none;
+  }
+}

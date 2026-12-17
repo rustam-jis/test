@@ -1,0 +1,240 @@
+/* CabinetCard language: p24, r24 on surface/primary. The footer sticks to the bottom, so cards in a row line up. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-xl);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.art {
+  width: 56px;
+  height: 56px;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.subtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-sm);
+}
+
+.footer > :only-child {
+  margin-left: auto;
+}
+
+/* ── Panels of the selected object ─────────────────────── */
+
+.panels {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+
+.inactive {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+
+/* ── Notice ────────────────────────────────────────────── */
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+}
+
+.warning {
+  background: var(--palette-orange-alpha);
+}
+
+.negative {
+  background: var(--palette-red-alpha);
+}
+
+.noticeText {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* ── Plate ─────────────────────────────────────────────── */
+
+.plate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+.plateHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.plateText {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.plateTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.plateMeta {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  margin: 0;
+}
+
+.fact {
+  flex: 1 0 auto;
+}
+
+.factLabel {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.factValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xs);
+  margin: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.factRows {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin: 0 0 calc(-1 * var(--space-4xs));
+}
+
+.factRows .fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-2xs) 0;
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.factRows .factLabel {
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* 16px icon, 24px target; the negative margin keeps the 20px line */
+.copy {
+  position: relative;
+  display: inline-flex;
+  margin: calc(-1 * var(--space-4xs)) 0;
+  padding: var(--space-4xs);
+  border-radius: var(--radius-sm);
+  color: var(--color-icon-secondary);
+}
+
+.copied {
+  position: absolute;
+  bottom: calc(100% + var(--space-5xs));
+  left: 50%;
+  padding: var(--space-4xs) var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--color-on-surface-primary);
+  color: var(--color-surface-primary);
+  font: var(--type-caption-1);
+  letter-spacing: normal;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: var(--color-icon-brand);
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-md);
+    border-radius: var(--radius-3xl);
+  }
+
+  .art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .title {
+    font: var(--type-heading-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

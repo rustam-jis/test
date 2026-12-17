@@ -1,0 +1,90 @@
+.job {
+  min-width: 0;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.jobInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+
+.art {
+  width: 64px;
+  height: 64px;
+}
+
+.jobMain {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  min-width: 0;
+}
+
+.jobText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.jobTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.jobMeta {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.jobActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xl);
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: 0 var(--space-2xs) var(--space-2xs);
+}
+
+@media (max-width: 767px) {
+  .job {
+    border-radius: var(--radius-3xl);
+  }
+
+  .jobInfo {
+    align-items: flex-start;
+    padding: var(--space-md);
+  }
+
+  .jobMain {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .art {
+    width: 56px;
+    height: 56px;
+  }
+
+  .jobActions {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .notices {
+    padding: 0;
+  }
+}

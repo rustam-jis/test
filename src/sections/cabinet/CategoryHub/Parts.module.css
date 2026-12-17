@@ -1,0 +1,215 @@
+.chevron {
+  color: var(--color-icon-secondary);
+}
+
+/* ── Ailə üzvləri ──────────────────────────────────────── */
+
+.members {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2xs);
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-4xs);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  transition: background-color 120ms ease;
+}
+
+.membersPlate {
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+.memberPlain {
+  padding-block: 0;
+}
+
+.memberActive {
+  background: var(--color-brand-tint);
+}
+
+.face {
+  position: relative;
+  display: flex;
+  margin-bottom: var(--space-2xs);
+}
+
+.faceCounter {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+}
+
+.memberName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.memberRelation {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+/* ── DYP ───────────────────────────────────────────────── */
+
+.police {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+.policeHead,
+.points {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.policeTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 120ms ease;
+}
+
+.policeAmount {
+  margin-left: auto;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.policeHead .chevron {
+  margin-left: calc(-1 * var(--space-4xs));
+}
+
+.points {
+  gap: var(--space-sm);
+}
+
+.pointsLabel {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.pointsValue {
+  color: var(--color-on-surface-primary);
+  font: var(--type-caption-1-bold);
+}
+
+/* 20 ticks, 4 tall — the app's "Cərimə ballarım" scale */
+.meter {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--space-5xs);
+}
+
+.tick {
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-primary);
+}
+
+.tickOn {
+  background: var(--color-brand-primary);
+}
+
+/* ── Gizli məbləğ ──────────────────────────────────────── */
+
+.amountPlate.amountPlate {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.amountText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.amountLabel {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.amount {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  font-variant-numeric: tabular-nums;
+  transition: color 120ms ease;
+}
+
+/* ── Hesablar ──────────────────────────────────────────── */
+
+.bills {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.bill {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+}
+
+.bill + .bill {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.billText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.billName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.billMeta {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.billAmount {
+  flex-shrink: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .member:not(.memberActive):hover {
+    background: var(--color-surface-quaternary);
+  }
+
+  .police:hover .policeTitle,
+  .amountText:hover .amount {
+    color: var(--color-on-surface-quaternary);
+  }
+}

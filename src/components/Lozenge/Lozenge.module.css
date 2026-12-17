@@ -1,0 +1,54 @@
+.lozenge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4xs) var(--space-2xs);
+  border-radius: var(--radius-full);
+  font: var(--type-caption-1);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.positive {
+  background: var(--palette-green-alpha);
+  color: var(--color-accent-green);
+}
+
+.negative {
+  background: var(--palette-red-alpha);
+  color: var(--color-negative);
+}
+
+.warning {
+  background: var(--palette-orange-alpha);
+  color: var(--color-lozenge-warning);
+}
+
+.neutral-gray,
+.neutral-white {
+  /* Figma strokes sit inside: keep the 24px height */
+  padding: calc(var(--space-4xs) - var(--stroke-2xs)) calc(var(--space-2xs) - var(--stroke-2xs));
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.neutral-gray {
+  background: var(--color-lozenge-neutral);
+  color: var(--color-on-surface-primary);
+}
+
+.neutral-white {
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+}
+
+/* color=solid — white label on the accent fill */
+.positive-solid {
+  background: var(--color-accent-green);
+  color: #ffffff; /* source/white */
+}
+
+.warning-solid {
+  background: var(--color-lozenge-warning);
+  color: #ffffff;
+}

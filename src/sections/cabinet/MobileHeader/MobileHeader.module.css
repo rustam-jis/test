@@ -1,0 +1,22 @@
+.bar {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.avatarLink {
+  display: flex;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 767px) {
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

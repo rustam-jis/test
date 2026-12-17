@@ -1,0 +1,47 @@
+/* 16 above and below, 4 at the sides; 40 to the page content (16 more than between its blocks) */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md) var(--space-4xs);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.greeting {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-title-1);
+  letter-spacing: var(--tracking-title-1);
+}
+
+@media (max-width: 767px) {
+  .panel {
+    gap: var(--space-md);
+    margin-bottom: 0;
+    padding: var(--space-2xs) 0;
+  }
+
+  .heading {
+    gap: var(--space-4xs);
+  }
+
+  .greeting {
+    font: var(--type-body-1);
+  }
+
+  .title {
+    font: var(--type-title-2);
+    letter-spacing: var(--tracking-title-2);
+  }
+}

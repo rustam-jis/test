@@ -1,0 +1,138 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item + .item {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+@media (min-width: 768px) {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns > .item:nth-child(2) {
+    border-top: 0;
+  }
+
+  .columns .parts {
+    height: 100%;
+  }
+}
+
+.parts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 72px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+}
+
+.content {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.center {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.subtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.button {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parts > .value {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-secondary);
+}
+
+.fields {
+  display: grid;
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.field:nth-child(n + 3) {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.value {
+  margin: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .link:hover .title {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+@media (max-width: 767px) {
+  .content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3xs);
+  }
+
+  .center {
+    flex: none;
+  }
+
+  .parts {
+    padding: var(--space-sm) var(--space-2xs);
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field {
+    padding: var(--space-sm) var(--space-2xs);
+  }
+
+  .field:nth-child(n + 2) {
+    border-top: var(--stroke-2xs) solid var(--color-border-primary);
+  }
+}

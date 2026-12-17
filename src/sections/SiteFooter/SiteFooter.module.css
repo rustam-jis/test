@@ -1,0 +1,182 @@
+.footer {
+  width: min(var(--layout-inner), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-block: var(--space-lg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: var(--space-4xl) var(--space-4xl) var(--space-2xl);
+  border-radius: var(--radius-5xl);
+  background: var(--color-surface-primary);
+}
+
+.gray {
+  background: var(--color-surface-quaternary);
+}
+
+.links {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.column {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.heading {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1-bold);
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: -1px;
+  color: var(--color-border-primary);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.middle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app {
+  gap: 12px;
+}
+
+.label {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  border-radius: 100px;
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-primary);
+}
+
+.badges {
+  display: flex;
+  gap: 12px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoRinn,
+.logoIria {
+  object-fit: contain;
+}
+
+.copyright {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    width: 100%;
+    padding: var(--space-md);
+  }
+
+  .card {
+    gap: 28px;
+    padding: 28px 20px 24px;
+    border-radius: 24px;
+  }
+
+  /* Two columns; order follows the mobile frame. */
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .xidmetler { order: 1; }
+  .media { order: 2; }
+  .haqqimizda { order: 3; }
+  .odenisler { order: 4; }
+  .elaqe { order: 5; }
+
+  .middle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .group,
+  .app {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bottom {
+    flex-wrap: wrap;
+    row-gap: 28px;
+  }
+
+  .logoRinn {
+    order: 1;
+    width: 156.32px;
+    height: 46.449px;
+  }
+
+  .logoIria {
+    order: 2;
+    width: 147.388px;
+    height: 42.876px;
+  }
+
+  .copyright {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+}

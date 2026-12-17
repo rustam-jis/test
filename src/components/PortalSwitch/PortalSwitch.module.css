@@ -1,0 +1,42 @@
+.portals {
+  display: flex;
+  align-items: center;
+}
+
+.portal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xs) var(--space-md);
+  border: var(--stroke-2xs) solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1-bold); /* 12/16 medium */
+  white-space: nowrap;
+}
+
+/* Kit nav / top: surface/black pill with text/contrast, in both themes */
+.current {
+  background: var(--color-surface-black);
+  border-color: var(--color-border-primary);
+  color: var(--color-on-brand);
+}
+
+/* Same hover convention as the nav menu: background/surface/secondary fill. */
+@media (hover: hover) {
+  .portal:not(.current):hover {
+    background: var(--color-surface-quaternary);
+    color: var(--color-on-surface-primary);
+  }
+}
+
+@media (max-width: 767px) {
+  .portals {
+    width: 100%;
+  }
+
+  .portal {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+}

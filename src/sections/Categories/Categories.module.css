@@ -1,0 +1,96 @@
+/* Figma grid frame: 40px above and below, card 1200 wide. */
+.section {
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  padding: var(--space-3xl) 0;
+}
+
+/* Desktop: one white card holding the segmented control and the panel. */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5xl);
+  padding: var(--space-4xl) var(--space-3xl);
+  border-radius: var(--radius-6xl);
+  background: var(--color-surface-primary);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+  width: 100%;
+}
+
+/* 7 columns of 120, 16 apart (936 wide); fewer when the card is narrower */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 120px);
+  gap: var(--space-xl) var(--space-md);
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+  max-width: calc(7 * 120px + 6 * var(--space-md));
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .section {
+    width: 100%;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  /* Mobile: segmented control above a separate white card. */
+  .card {
+    align-items: stretch;
+    gap: var(--space-lg);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .card > .tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .tabs > [role='tab'] {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: var(--space-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .panel {
+    align-items: stretch;
+    gap: var(--space-md);
+    padding: var(--space-2xl) var(--space-md) var(--space-xl);
+    overflow: hidden;
+    border-radius: var(--radius-3xl);
+    background: var(--color-surface-primary);
+  }
+
+  /* Kit mobile: 4 columns of 76 that wrap, 16 between rows, 2 between columns, aligned left. */
+  .grid {
+    grid-template-columns: repeat(4, 76px);
+    gap: var(--space-md) 2px;
+    justify-content: start;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: grid;
+  }
+
+  .all {
+    width: 100%;
+  }
+}

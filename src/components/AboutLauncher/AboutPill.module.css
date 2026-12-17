@@ -1,0 +1,307 @@
+/* One pill, two jobs: "mygov nədir?" on the site and "Bağla" in the story. Same place, same size. */
+
+.pill {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xs);
+  height: 56px;
+  padding: var(--space-2xs) var(--space-xl) var(--space-2xs) var(--space-2xs);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eye {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+/* ── Launcher ─────────────────────────────────────────── */
+
+.launcher {
+  translate: var(--mx, 0px) var(--my, 0px); /* leans towards the pointer */
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    scale 0.25s;
+  animation: arrive 0.7s 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+  }
+}
+
+.launcher:active {
+  scale: 0.96;
+}
+
+.skin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--color-surface-primary);
+  box-shadow:
+    0 0 0 0.5px rgb(16 40 96 / 0.08),
+    0 10px 32px rgb(16 40 96 / 0.18);
+}
+
+/* The logo's dot: looks at the pointer, fills the pill on hover, opens into the page on click */
+.dot {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: #2d7ffa;
+  translate: var(--ex, 0px) var(--ey, 0px);
+  transition:
+    scale 0.55s cubic-bezier(0.3, 0.9, 0.3, 1),
+    translate 0.25s ease-out;
+}
+
+/* Once the blue has filled the pill, the dot itself stays on it in white */
+.launcher .eye::after {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-on-brand);
+  opacity: 0;
+  content: '';
+  translate: var(--ex, 0px) var(--ey, 0px);
+  transition:
+    opacity 0.2s,
+    translate 0.25s ease-out;
+}
+
+.text {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.25s;
+}
+
+/* 3D figures wait behind the pill */
+.peek {
+  position: absolute;
+  bottom: 100%;
+  left: 12px;
+  z-index: -1;
+  display: flex;
+  pointer-events: none;
+}
+
+.peek img {
+  width: 64px;
+  height: 64px;
+  margin-right: -12px;
+  opacity: 0;
+  transform: translateY(56px) scale(0.3) rotate(0deg);
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.2s 0.1s;
+}
+
+.launcher:focus-visible .dot {
+  scale: 20;
+}
+
+.launcher:focus-visible .text {
+  color: var(--color-on-brand);
+}
+
+.launcher:focus-visible .eye::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .launcher:hover .dot {
+    scale: 20;
+  }
+
+  .launcher:hover .text {
+    color: var(--color-on-brand);
+  }
+
+  .launcher:hover .eye::after {
+    opacity: 1;
+  }
+
+  .launcher:hover .peek img {
+    opacity: 1;
+    transform: translateY(var(--lift)) scale(1) rotate(var(--turn));
+    transition:
+      transform 0.6s var(--delay) cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 0.15s var(--delay);
+  }
+}
+
+/* In the page's own slot: the size of the kit's large button, no shadow, no entrance */
+.launcher.inSlot {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  z-index: auto;
+  gap: var(--space-2xs);
+  height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  animation: none;
+}
+
+.inSlot .skin {
+  box-shadow: none;
+}
+
+/* Dark pill on the dark page, once scrolling takes it off the hero */
+@media (prefers-color-scheme: dark) {
+  .inSlot .skin {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+}
+
+.inSlot .eye {
+  width: 20px;
+  height: 20px;
+}
+
+.inSlot .dot {
+  top: 14px;
+  left: 20px;
+}
+
+.inSlot .peek {
+  left: 16px;
+}
+
+/* ── Exit ─────────────────────────────────────────────── */
+
+.exit {
+  position: absolute;
+  z-index: 5;
+  background: var(--color-surface-primary);
+  box-shadow:
+    0 0 0 0.5px rgb(16 40 96 / 0.08),
+    0 10px 32px rgb(16 40 96 / 0.18);
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.exit .eye {
+  border-radius: var(--radius-full);
+  background: var(--color-bg-primary);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    rotate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.exit .labels {
+  margin-left: var(--space-2xs);
+}
+
+.exit:active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .exit:hover {
+    scale: 1.04;
+  }
+
+  .exit:hover .eye {
+    background: #1b63ed;
+    color: var(--color-on-brand);
+    rotate: 90deg;
+  }
+}
+
+/* "Bağla" ⇄ "Sayta qayıt": the columns trade widths */
+.labels {
+  display: grid;
+  grid-template-columns: 1fr 0fr;
+  transition: grid-template-columns 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.labels > span {
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.25s;
+}
+
+.last {
+  opacity: 0;
+}
+
+.exit[data-final] .labels {
+  grid-template-columns: 0fr 1fr;
+}
+
+.exit[data-final] .rest {
+  opacity: 0;
+}
+
+.exit[data-final] .last {
+  opacity: 1;
+}
+
+.exit[data-final] .eye {
+  background: #1b63ed;
+  color: var(--color-on-brand);
+}
+
+/* ── Phones ───────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .pill {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+  }
+
+  /* While reading down the page only the dot stays; scrolling up brings the words back */
+  .text {
+    max-width: 120px;
+    transition:
+      color 0.25s,
+      max-width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1),
+      opacity 0.25s;
+  }
+
+  .launcher {
+    transition:
+      translate 0.5s,
+      scale 0.25s,
+      padding 0.4s cubic-bezier(0.3, 0.9, 0.3, 1),
+      gap 0.4s;
+  }
+
+  .launcher[data-compact] {
+    gap: 0;
+    padding-right: var(--space-2xs);
+  }
+
+  .launcher[data-compact] .text {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .pill *,
+  .launcher .eye::after {
+    animation: none;
+    transition: none;
+  }
+}

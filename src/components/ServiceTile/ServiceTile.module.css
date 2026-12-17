@@ -1,0 +1,176 @@
+/* ~283 × 320 on desktop (4 per row in 1180); radius, chip and "aç" as on the V-3 life-event card */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  padding: var(--space-md);
+  overflow: hidden;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  isolation: isolate;
+}
+
+/* kit chips · small · white · alpha (grey on the white card) */
+.chip {
+  align-self: flex-start;
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+/* A fixed slot under the chip: every card's art sits at the same height, whatever the text below.
+   It gives way only when the text would not fit (three-line agency name on mobile). */
+.art {
+  --visual-size: 144px;
+  --visual-icon: 64px;
+
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: var(--visual-size);
+  min-height: 0;
+  margin: var(--space-sm) auto 0;
+  transition: transform 400ms ease;
+}
+
+.bottom {
+  display: flex;
+  margin-top: auto;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.text {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+/* Heading/heading-1, as the life-event card title */
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.open {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-primary);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.smallTitle .name {
+  font: var(--type-heading-2);
+}
+
+/* "Hamısı" on the gradient: translucent white card; chip and "aç" turn solid white to stay legible */
+.alpha {
+  background: var(--color-surface-white-alpha);
+}
+
+/* On a white page (V-6): background/primary cards, with white chip and "aç" */
+.bg {
+  background: var(--color-bg-primary);
+}
+
+/* "Hamısı" on a white page: white card with a border-primary hairline */
+.outline {
+  box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-border-primary);
+}
+
+.alpha .chip,
+.alpha .open,
+.bg .chip,
+.bg .open {
+  background: var(--color-surface-primary);
+}
+
+@media (hover: hover) {
+  .tile:hover .art {
+    transform: scale(1.06);
+  }
+
+  .tile:hover .open {
+    background: var(--color-brand-primary);
+    color: var(--color-on-brand);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .tile {
+    height: 232px;
+    padding: var(--space-sm);
+    border-radius: var(--radius-3xl);
+  }
+
+  .chip {
+    padding: var(--space-4xs) var(--space-2xs);
+    font: var(--type-caption-1);
+  }
+
+  .art {
+    --visual-size: 88px;
+    --visual-icon: 40px;
+  }
+
+  /* The whole card is the link; the "aç" button gives way to the text on narrow cards */
+  .open {
+    display: none;
+  }
+
+  .name {
+    font: var(--type-body-1-bold);
+    letter-spacing: var(--font-letter-spacing-dense);
+  }
+
+  /* Long agency names (ƏƏSMN) need a third line in the narrow 2-up cards */
+  .smallTitle .name {
+    font: var(--type-body-2-bold);
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .description {
+    font: var(--type-caption-1);
+  }
+}

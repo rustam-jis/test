@@ -1,0 +1,179 @@
+.navMenu {
+  margin-top: 4px;
+  border-bottom: var(--stroke-2xs) solid var(--color-border-primary);
+  transition: background-color 200ms ease;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  height: 88px;
+  margin-inline: auto;
+  transition: width 200ms ease;
+}
+
+/* tone=inverse sits flush on the hero: no top gap, no bottom line */
+.inverse {
+  margin-top: 0;
+  border-bottom-color: transparent;
+}
+
+/* Over the sky photo (Opsiya 7): white items, the current item stays white with dark text */
+.onImage .menuItem:not(.current) {
+  color: var(--color-on-brand);
+}
+
+@media (hover: hover) {
+  .onImage .menuItem:not(.current):hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+}
+
+.onImage .current {
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+/* "Daxil ol" is white over the photo in both themes; once the header sticks it is the usual brand blue */
+.login {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.onImage .login {
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+@media (hover: hover) {
+  .onImage .login:hover {
+    background: rgb(255 255 255 / 0.88);
+  }
+}
+
+/* Kit nav / menu state=scroll: white-alpha fill, background blur 40 (= CSS 20px), padding 40 */
+.scrolled {
+  background: var(--color-surface-white-alpha);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.scrolled .inner {
+  width: calc(100% - 2 * var(--space-3xl));
+}
+
+@media (max-width: 767px) {
+  .scrolled .inner {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navMenu,
+  .inner {
+    transition: none;
+  }
+}
+
+.start,
+.end {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  min-width: 0;
+}
+
+.end {
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.logo {
+  display: block;
+}
+
+/* Kit `.nav / menu`: the track has no fill, only the current item has a pill */
+.menu {
+  display: flex;
+  padding: var(--space-4xs);
+}
+
+.menuList {
+  display: flex;
+  align-items: center;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xs);
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-primary);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.current {
+  background: var(--color-surface-primary);
+}
+
+/* Kit `.nav / menu / button` state=hover: background/surface/secondary fill. */
+@media (hover: hover) {
+  .menuItem:not(.current):hover {
+    background: var(--color-surface-quaternary);
+  }
+}
+
+.more {
+  padding-right: var(--space-sm);
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .navMenu {
+    margin-top: 0;
+    border-bottom: 0;
+  }
+
+  /* Mobile state=scroll adds the 0.5px border/primary bottom line (inside stroke) */
+  .navMenu.scrolled {
+    box-shadow: inset 0 calc(-1 * var(--stroke-2xs)) 0 var(--color-border-primary);
+  }
+
+  .inner {
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    padding: var(--space-md);
+  }
+
+  .start,
+  .end {
+    flex: none;
+  }
+
+  .end {
+    gap: var(--space-2xs);
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    background: var(--color-surface-primary);
+    color: var(--color-icon-primary);
+  }
+}

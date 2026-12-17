@@ -1,0 +1,150 @@
+/* Kit card: p8, r24; the header and the kit list_item rows bring their own 16px inset */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 56px;
+  padding: var(--space-2xs) var(--space-md);
+}
+
+/* Title (+ badge) and an optional caption line, 4 apart */
+.heading {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.subtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+/* Linked to as `#kabinet-…`: keep the card's own top edge in view */
+.title {
+  scroll-margin-top: calc(2 * var(--space-xl));
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Kit list_item rows with the 0.5px kit divider between them */
+.list,
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.list > li + li,
+.stack > li + li {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+/* Kit list_item: 72 tall, 16 inset, leading – center – trailing 12 apart */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+  text-align: left;
+}
+
+/* stack: title-only rows (Fövqəladə nömrələr), 56 tall */
+.stack .row {
+  min-height: 56px;
+}
+
+.text {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+/* .list_item_center: Body/body-1-bold title, Caption/caption-1 subtitle */
+.rowTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.meta {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+/* message (Bildirişlər) keeps the same kit text pair */
+.messageText {
+  gap: var(--space-5xs);
+}
+
+.messageMeta {
+  font: var(--type-caption-1);
+}
+
+@media (hover: hover) {
+  .link:hover .rowTitle {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+.footer {
+  padding: var(--space-2xs) var(--space-md);
+}
+
+/* A banner footer runs edge to edge inside the card's 8px padding */
+.footerFlush {
+  padding: var(--space-2xs) 0 0;
+}
+
+/* Mobile frame (280:465): p16 / r20 cards, Healine/heading-2 titles */
+@media (max-width: 767px) {
+  .card {
+    border-radius: var(--radius-3xl);
+  }
+
+  .header,
+  .row,
+  .footer {
+    padding-right: var(--space-2xs);
+    padding-left: var(--space-2xs);
+  }
+
+  .title {
+    font: var(--type-heading-2);
+  }
+}

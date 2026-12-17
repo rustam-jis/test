@@ -1,0 +1,20 @@
+.badge {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+}
+
+.layer {
+  position: absolute;
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+}

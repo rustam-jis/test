@@ -1,0 +1,70 @@
+.avatar {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+/* type=logo: surface/secondary fill + 0.5px border/primary ring */
+.logo {
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  background: var(--color-surface-quaternary);
+}
+
+/* type=monogram: surface/secondary fill, initials at 5/14 of the size */
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-quaternary);
+  color: var(--color-on-surface-secondary);
+  font: var(--font-weight-medium) calc(var(--avatar-size) * 0.32) / 1 var(--font-family-sans);
+}
+
+/* The logo frame covers the ring too (Figma inset −0.5) */
+.logoBox {
+  position: absolute;
+  inset: calc(-1 * var(--stroke-2xs));
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+}
+
+.patch {
+  position: absolute;
+  background: #f7f7f7;
+}
+
+.grayscale .logoBox {
+  filter: grayscale(1);
+}
+
+.ring::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--stroke-lg) var(--avatar-ring);
+  content: '';
+}
+
+/* type=logo has a 0.5px border: reach the outer edge so the ring covers it */
+.logo.ring::after {
+  inset: calc(-1 * var(--stroke-2xs));
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,192 @@
+/*
+ * kabinet / sidebar — 280 wide and as tall as the window, 24px from its top and bottom.
+ * Short windows get tighter rows (end of the file), so the whole menu shows from 788px up; below that it scrolls.
+ */
+.sidebar {
+  position: sticky;
+  top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  width: 280px;
+  height: calc(100dvh - 2 * var(--space-xl));
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2xs) var(--space-2xs) var(--space-md);
+}
+
+.head a {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.rule {
+  flex-shrink: 0;
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-primary);
+}
+
+.nav {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.group,
+.items {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+}
+
+/* qrup adı — Caption/caption-1-bold, text/tertiary, upper case */
+.groupTitle {
+  padding: var(--space-md) var(--space-sm) var(--space-3xs);
+  color: var(--color-on-surface-tertiary);
+  font: var(--type-caption-1-bold);
+  text-transform: uppercase;
+}
+
+/* kabinet / menyu bəndi — state default · hover · active */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-xl);
+  color: var(--color-on-surface-primary);
+  transition: background-color 120ms ease;
+}
+
+.icon {
+  color: var(--color-icon-secondary);
+}
+
+.label {
+  flex: 1 0 0;
+  min-width: 0;
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* lozenge "Yeni" — 28 high in the menu, 24 elsewhere */
+.item .tag {
+  height: 28px;
+  padding-block: 0;
+}
+
+.active {
+  background: var(--color-brand-tint);
+  color: var(--color-on-surface-quaternary);
+}
+
+.active .icon {
+  color: var(--color-icon-brand);
+}
+
+.active .label {
+  font: var(--type-body-2-bold);
+}
+
+@media (hover: hover) {
+  .item:not(.active):hover {
+    background: var(--color-surface-quaternary);
+  }
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+}
+
+/* tema keçidi + 12px "boşluq" above the divider */
+.theme {
+  display: flex;
+  margin-bottom: calc(var(--space-sm) + var(--space-4xs));
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-4xs) 0;
+}
+
+.account {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  border-radius: var(--radius-xl);
+}
+
+.userText {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.userName {
+  overflow: hidden;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-overflow: ellipsis;
+}
+
+.userFin {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+@media (hover: hover) {
+  .account:hover .userName {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+@media (max-height: 919px) {
+  .item {
+    height: 40px;
+  }
+}
+
+@media (max-height: 871px) {
+  .sidebar {
+    padding-block: var(--space-md);
+  }
+
+  .groupTitle {
+    padding-block: var(--space-2xs) var(--space-4xs);
+  }
+
+  .item {
+    height: 36px;
+    padding-block: var(--space-2xs);
+  }
+
+  .theme {
+    margin-bottom: var(--space-2xs);
+  }
+}

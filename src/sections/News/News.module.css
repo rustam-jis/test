@@ -1,0 +1,65 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  padding: var(--space-8xl) var(--space-xs);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3xl) var(--space-lg);
+}
+
+.mobileAction {
+  display: none;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    gap: var(--space-md);
+    width: 100%;
+    padding: var(--space-xl) 0;
+  }
+
+  .header {
+    padding-inline: var(--space-md);
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  /* Horizontal carousel of 320px cards (the mobile frame shows three). */
+  .list {
+    display: flex;
+    gap: var(--space-lg);
+    padding-inline: var(--space-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-md);
+    scrollbar-width: none;
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+  }
+
+  .mobileAction {
+    display: flex;
+    padding: var(--space-md);
+    margin-top: calc(-1 * var(--space-md));
+  }
+}

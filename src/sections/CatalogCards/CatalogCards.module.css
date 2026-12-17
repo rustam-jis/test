@@ -1,0 +1,130 @@
+/* 1180 content, 64 above and below (24 on phones); segmented control → cards 48 apart (24 on phones) */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4xl);
+  width: min(var(--layout-inner), 100% - 2 * var(--layout-gutter));
+  padding: var(--space-6xl) 0;
+  scroll-margin-top: 48px; /* clear of the sticky nav / menu */
+  outline: none;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+  width: 100%;
+}
+
+/* 4 per row (283 wide at 1180), 16 apart; a short last row stays centred */
+.grid {
+  --columns: 4;
+  --gap: var(--space-md);
+
+  position: relative; /* offset parent for the scroll "gather" (useGather) */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: 100%;
+}
+
+.cell {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  min-width: 0;
+}
+
+/* "Hamısı" art: 2 × 2 tinted tiles, about the size of the other cards' art */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--space-2xs);
+}
+
+.mosaicTile {
+  --visual-size: 64px;
+  --visual-icon: 32px;
+
+  border-radius: var(--radius-2xl);
+}
+
+/* V-4: the four tiles fill the 64px app-icon slot */
+.compact {
+  flex-shrink: 0;
+  gap: var(--space-4xs);
+}
+
+.compact .mosaicTile {
+  --visual-size: 30px;
+  --visual-icon: 16px;
+
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    --columns: 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    align-items: stretch;
+    gap: var(--space-xl);
+    width: 100%;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  /* As on V-1 mobile: the segmented control spans the width, long labels ellipsize */
+  .section > .tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .tabs > [role='tab'] {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: var(--space-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .panel {
+    align-items: stretch;
+    gap: var(--space-lg);
+  }
+
+  /* Button cards stack in one column; big cards go two across */
+  .grid {
+    --columns: 1;
+    --gap: var(--space-2xs);
+  }
+
+  .tiles .grid {
+    --columns: 2;
+  }
+
+  .mosaic {
+    gap: var(--space-3xs);
+  }
+
+  .mosaicTile {
+    --visual-size: 40px;
+    --visual-icon: 20px;
+
+    border-radius: var(--radius-xl);
+  }
+
+  .compact {
+    gap: var(--space-4xs);
+  }
+
+  .compact .mosaicTile {
+    --visual-size: 22px;
+    --visual-icon: 12px;
+
+    border-radius: var(--radius-sm);
+  }
+}

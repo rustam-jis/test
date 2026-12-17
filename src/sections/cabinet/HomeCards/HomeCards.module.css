@@ -1,0 +1,238 @@
+/* başlıq — 12 above and below, 8 to the cards */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 56px;
+  margin-bottom: var(--space-2xs);
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* ── Rows: 64 tall, a 0.5px divider between them ───────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rows > li + li {
+  position: relative;
+}
+
+.rows > li + li::before,
+.more::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+  content: '';
+}
+
+.chevron {
+  color: var(--color-icon-secondary);
+}
+
+.toggle {
+  transition: rotate 0.2s ease;
+}
+
+.toggleOpen {
+  rotate: 180deg;
+}
+
+.amount {
+  flex-shrink: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+/* ── Ailə ──────────────────────────────────────────────── */
+
+.family {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.links {
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 0;
+}
+
+.linkIcon {
+  color: var(--color-icon-brand);
+}
+
+.linkLabel {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 120ms ease;
+}
+
+/* ── Nəqliyyat ─────────────────────────────────────────── */
+
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-sm) 0;
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-align: left;
+}
+
+.dates.dates {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.dates > dl > div {
+  flex: 1 1 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xl) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.emptyText {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+/* ── Məşğulluq ─────────────────────────────────────────── */
+
+.plates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+/* ── Əmlak və kommunal ─────────────────────────────────── */
+
+.bills {
+  padding: 0 var(--space-2xs) 0 var(--space-sm);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+}
+
+/* ── Gömrük ────────────────────────────────────────────── */
+
+/* The columns continue the two cards above: card padding + gap + card padding between them */
+.customs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(2 * var(--space-xl) + var(--space-sm));
+}
+
+.customsEmpty {
+  column-gap: var(--space-sm);
+}
+
+.limit {
+  justify-content: space-between;
+}
+
+.limitLabel,
+.limitNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.limitLeft {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.limitUse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.limitNote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-sm);
+}
+
+@media (hover: hover) {
+  .link:hover .linkLabel {
+    color: var(--color-on-surface-quaternary);
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid,
+  .customs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customs {
+    row-gap: var(--space-sm);
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    min-height: 40px;
+  }
+
+  .title {
+    font: var(--type-heading-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}

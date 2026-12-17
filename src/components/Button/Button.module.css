@@ -1,0 +1,70 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.small {
+  gap: var(--space-4xs);
+  padding: var(--space-3xs) var(--space-sm);
+  font: var(--type-button-small);
+}
+
+/* size=large: 48 tall, Button/large */
+.large {
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-lg);
+  font: var(--type-button-large);
+}
+
+/* regular/secondary · sentiment=brand: brand tint fill, brand text. */
+.secondary {
+  background: var(--color-brand-tint);
+  color: var(--color-on-surface-quaternary);
+}
+
+/* On a coloured banner: surface/primary fill, text/primary label */
+.contrast {
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+}
+
+/* On a coloured banner: surface/black fill, text/contrast label. The kit button has no such sentiment yet. */
+.black {
+  background: var(--color-surface-black);
+}
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Kit state=hover reuses the pressed fill (no separate hover token in the kit). */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-brand-pressed);
+  }
+
+  .secondary:hover {
+    background: var(--color-brand-tint-pressed);
+  }
+
+  .contrast:hover {
+    background: var(--color-brand-tint);
+  }
+
+  .black:hover {
+    background: color-mix(in srgb, var(--color-surface-black) 82%, white);
+  }
+}

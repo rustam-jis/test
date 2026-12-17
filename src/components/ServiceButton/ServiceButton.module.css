@@ -1,0 +1,125 @@
+/* 104 tall on desktop: 20 padding around a 64px tile */
+.button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 100%;
+  min-height: 104px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  transition: transform 160ms ease;
+}
+
+/* "Hamısına keç" on the gradient: translucent white, with a brand arrow in place of the removed "Hamısına bax" button */
+.alpha {
+  background: var(--color-surface-white-alpha);
+}
+
+/* On a white page: background/primary cards … */
+.bg {
+  background: var(--color-bg-primary);
+}
+
+/* … and a white, hairline-bordered "Hamısına keç" */
+.outline {
+  box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-border-primary);
+}
+
+.arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-icon-brand);
+  transition: transform 160ms ease;
+}
+
+.visual {
+  --visual-size: 64px;
+  --visual-icon: 32px;
+
+  border-radius: var(--radius-2xl);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+/* Heading/heading-2, at most 2 lines */
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  transition: color 120ms ease;
+}
+
+/* Agencies and life events: smaller, up to 3 lines (3 × 20 fits the 64px tile height, so no card grows) */
+.smallTitle .name {
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.subtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button:hover .name {
+    color: var(--color-icon-brand);
+  }
+
+  .button:hover .arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:hover .arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .button {
+    gap: var(--space-sm);
+    min-height: 72px;
+    padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
+    border-radius: var(--radius-3xl);
+  }
+
+  .visual {
+    --visual-size: 48px;
+    --visual-icon: 24px;
+
+    border-radius: var(--radius-xl);
+  }
+
+  .name {
+    font: var(--type-body-1-bold);
+    letter-spacing: var(--font-letter-spacing-dense);
+  }
+
+  .subtitle {
+    font: var(--type-caption-1);
+  }
+}

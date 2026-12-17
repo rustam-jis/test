@@ -1,0 +1,223 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.tabs {
+  width: 100%;
+  max-width: 480px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Şablonlarım — kit avatar 56, name and number centred, in one row */
+.templates {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-2xs) var(--space-2xs) var(--space-md);
+}
+
+.template {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-4xs);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+}
+
+.templateName {
+  max-width: 100%;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.templateNumber {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tarixçə — the day above its card */
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.dayTitle {
+  padding: 0 var(--space-md);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+/* Kit .list_item_leading type=bank-card, size=medium */
+.bankCard {
+  flex-shrink: 0;
+  width: 40px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 var(--stroke-2xs) rgb(0 0 0 / 0.08);
+}
+
+.addCard {
+  padding: var(--space-4xs) var(--space-md) var(--space-2xs);
+}
+
+.addLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs) 0;
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-button-medium);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+}
+
+.sheetClose {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.sheetTitle {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.sheetHeading {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.caption {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-top: calc(-1 * var(--space-md));
+}
+
+.receiptName {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-1);
+}
+
+.amount {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+/* RRN · Kart · Tarix in a bordered box, kit list rows without chevrons */
+.fields {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  border-radius: var(--radius-2xl);
+}
+
+/* Value rows: kit list_item compact=yes (title only, 56) */
+.fields > li > * {
+  min-height: 56px;
+}
+
+@media (hover: hover) {
+  .template:hover .templateName {
+    color: var(--color-on-surface-quaternary);
+  }
+
+  .addLink:hover {
+    color: var(--color-brand-pressed);
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    align-items: stretch;
+  }
+
+  .tabs {
+    max-width: none;
+  }
+
+  .templates {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .templates > li {
+    flex: 0 0 88px;
+  }
+
+  .addCard {
+    padding-right: var(--space-2xs);
+    padding-left: var(--space-2xs);
+  }
+
+  .dialog {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+  }
+
+  .dialogBody {
+    padding: var(--space-lg) var(--space-md) var(--space-xl);
+  }
+}

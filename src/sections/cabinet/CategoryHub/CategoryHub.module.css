@@ -1,0 +1,23 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* başlıq — 56 high, 8 to the tiles, as "Əsas məlumatlarım" on Ana səhifə */
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  margin-bottom: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+@media (max-width: 767px) {
+  .title {
+    min-height: 40px;
+    font: var(--type-heading-2);
+  }
+}

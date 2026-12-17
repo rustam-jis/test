@@ -1,0 +1,53 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  width: min(var(--layout-content), 100% - 2 * var(--layout-gutter));
+  /* Figma Frame 5: 80 top, 40 bottom (+ 40 above the catalogue card) */
+  padding: var(--space-8xl) var(--space-6xl) var(--space-3xl);
+}
+
+/* Title + subtitle, 8 apart (Figma 319:77784) */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: 100%;
+  text-align: center;
+}
+
+/* Display/display-2: 56/64 bold */
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-display-2);
+  letter-spacing: var(--tracking-display-2);
+}
+
+/* body-1, text/secondary */
+.subtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-1);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    gap: var(--space-lg);
+    width: 100%;
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .heading {
+    text-align: left;
+  }
+
+  .title {
+    font: var(--type-title-2);
+    letter-spacing: var(--tracking-title-2);
+  }
+
+  .subtitle {
+    font: var(--type-body-2);
+  }
+}
