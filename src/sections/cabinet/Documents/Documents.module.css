@@ -1,13 +1,15 @@
 /* ── Vəsiqələr ── */
 
-.ids {
+.ids,
+.order {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
   min-width: 0;
 }
 
-.idsHeader {
+.idsHeader,
+.orderHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -282,4 +284,13 @@
   .signature {
     margin: var(--space-2xs);
   }
+}
+
+.searchEmpty {
+  padding: var(--space-xl) var(--space-md);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-2);
+  text-align: center;
 }

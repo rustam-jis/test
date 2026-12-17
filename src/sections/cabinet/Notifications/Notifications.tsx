@@ -7,6 +7,7 @@ import { Checkbox } from '../../../components/Checkbox/Checkbox'
 import { IconBig } from '../../../components/IconBig/IconBig'
 import { IconButton } from '../../../components/IconButton/IconButton'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
+import { PageIntro } from '../PageParts/PageParts'
 import { matches, SearchField } from '../../../components/SearchField/SearchField'
 import { Tabs } from '../../../components/Tabs/Tabs'
 import { notificationTabs, type CitizenNotification } from '../../../data/notifications'
@@ -43,8 +44,9 @@ export function NotificationsView() {
 
   return (
     <>
-      <header className={s.header}>
-        <h1 className={s.title}>Bildirişlər</h1>
+      <PageIntro
+        title="Bildirişlər"
+        actions={
         <div className={s.actions}>
           {selecting ? (
             <button type="button" className={s.textButton} onClick={stopSelecting}>
@@ -67,9 +69,10 @@ export function NotificationsView() {
             </>
           )}
         </div>
-      </header>
-
-      <SearchField label="Bildirişlərdə axtar" placeholder="Bildirişlərdə axtar..." value={query} onChange={setQuery} />
+        }
+      >
+        <SearchField label="Bildirişlərdə axtar" placeholder="Bildirişlərdə axtar..." value={query} onChange={setQuery} />
+      </PageIntro>
 
       <section aria-label="Bildirişlər siyahısı" className={s.section}>
         <Tabs

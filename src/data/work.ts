@@ -69,11 +69,6 @@ export const jobs: Job[] = workplaces
 
 export const contractHref = (contract: CitizenDocument) => documentHref(contracts, contract)
 
-/** One line per contract that waits for a signature. */
-export const workNotices = allContracts
-  .filter((contract) => contract.state === 'pending')
-  .map((contract) => ({ id: contract.id, text: 'Yeni əmək müqaviləsi imzanızı gözləyir', action: { label: 'İmzala', href: contractHref(contract) } }))
-
 type Row = { title: string; subtitle?: string; icon: string; href: string; status?: { label: string; type: LozengeType } }
 
 export const workRequests: Row[] = [

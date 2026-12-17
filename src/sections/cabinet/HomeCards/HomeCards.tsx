@@ -74,6 +74,7 @@ function TransportCard() {
   return (
     <HubCard
       category={homeCards.transport}
+      className={hidden > 0 ? undefined : s.footStart}
       action={
         <Button href="#" variant="secondary">
           {homeVehicles.length ? 'Etibarnamə ver' : 'Avtomobil qeydiyyatı'}
@@ -210,7 +211,7 @@ function CustomsCard() {
         </Button>
       }
     >
-      <div className={cx(s.customs, parcels.length === 0 && s.customsEmpty)}>
+      <div className={s.customs}>
         <Plate className={s.limit}>
           <div>
             <p className={s.limitLabel}>Aylıq limitdən qalıb</p>

@@ -7,18 +7,15 @@ import { ChipsNav } from '../../sections/cabinet/ChipsNav/ChipsNav'
 import s from './CabinetLayout.module.css'
 
 /**
- * Cabinet frame: sticky sidebar (280) + work area (860), 60 apart; the same search panel tops every page. No footer / Rəy bildirin in the cabinet.
+ * Cabinet frame: sticky sidebar (280) + work area (860), 60 apart; the greeting and search panel tops Ana səhifə only. No footer / Rəy bildirin in the cabinet.
  * Mobile: the sidebar gives way to nav / top, a logo bar and the chips row (mobile frame 280:465).
  */
 export function CabinetLayout({
   current,
-  inner,
   children,
 }: {
   /** Id of the open item in `cabinetNavGroups`. */
   current: string
-  /** No greeting and search panel on top: second-level pages (breadcrumb + back button), and Bildirişlər / Tarixçəm with their own search. */
-  inner?: boolean
   children: ReactNode
 }) {
   return (
@@ -33,8 +30,8 @@ export function CabinetLayout({
         <main className={s.main}>
           <MobileHeader />
           <ChipsNav current={current} />
-          {/* Sənədlər, Ödənişlər, Bildirişlər and Tarixçəm keep the search without the chips under it; second-level pages drop it. */}
-          {!inner && <CabinetSearch chips={current === 'esas' || current === 'xidmetler'} />}
+          {/* Only Ana səhifə has the greeting and search panel; every other page has its own title and plain search, or a breadcrumb and back button. */}
+          {current === 'esas' && <CabinetSearch chips />}
           {children}
           <p className={s.copyright}>© 2026 mygov · Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi</p>
         </main>

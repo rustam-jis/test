@@ -17,6 +17,22 @@ export function PageTitle({ id, children }: { id: string; children: ReactNode })
   )
 }
 
+/**
+ * Top of a first-level page without the greeting panel (Figma: Xidmətlər, Sənədlərim, Ödənişlər, Bildirişlər):
+ * title-2, its actions on the right, the plain search 20 below; 32 to the content.
+ */
+export function PageIntro({ title, actions, children }: { title: string; actions?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className={s.intro}>
+      <header className={s.introHeader}>
+        <h1 className={s.introTitle}>{title}</h1>
+        {actions}
+      </header>
+      {children}
+    </div>
+  )
+}
+
 /** White card; with a title it becomes a named section. Kit list items inside bring their own 16px padding. */
 export function Card({ id, title, action, children }: { children?: ReactNode } & ({ id: string; title: string; action?: ReactNode } | { id?: never; title?: never; action?: never })) {
   if (!title) return <div className={s.card}>{children}</div>
@@ -31,11 +47,14 @@ export function Card({ id, title, action, children }: { children?: ReactNode } &
   )
 }
 
-/** Breadcrumb, then the back button (to the level above), the page title with its status and main action. */
-export function PageHeader({ links, title, status, action }: { links: { label: string; href: string }[]; title: string; status?: ReactNode; action?: ReactNode }) {
+/**
+ * Breadcrumb, then the back button (to the level above), the page title with its status and main action.
+ * `loose`: 32 to the content instead of 24 (Figma Məşğulluq, İş yeri, Şablonlar).
+ */
+export function PageHeader({ links, title, status, action, loose }: { links: { label: string; href: string }[]; title: string; status?: ReactNode; action?: ReactNode; loose?: boolean }) {
   const parent = links[links.length - 1]
   return (
-    <header className={s.pageHeader}>
+    <header className={cx(s.pageHeader, loose && s.loose)}>
       <Breadcrumb links={links} current={title} />
       <div className={s.titleRow}>
         <IconButton icon={arrowLeft} label={`Geri: ${parent.label}`} href={parent.href} className={s.back} />

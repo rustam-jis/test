@@ -7,8 +7,7 @@ import { TextButton } from '../../../components/TextButton/TextButton'
 import { workHref } from '../../../data/cabinetHome'
 import { catalogEntry } from '../../../data/categoryHub'
 import type { CitizenDocument } from '../../../data/documents'
-import { contractHref, iconContract, jobActions, jobs, servicesHref, workNotices, workRequests, workServices, type Job } from '../../../data/work'
-import { Notice } from '../CategoryHub/HubCard'
+import { contractHref, iconContract, jobActions, jobs, servicesHref, workRequests, workServices, type Job } from '../../../data/work'
 import { Card, ExpiredCard, PageHeader } from '../PageParts/PageParts'
 import s from './Work.module.css'
 
@@ -17,11 +16,11 @@ const services = { label: 'Məlumatlar və xidmətlər', href: servicesHref }
 
 const rowStatus = (status?: Job['status']) => status && <Lozenge type={status.type}>{status.label}</Lozenge>
 
-/** Məşğulluq: the workplace, what needs attention, requests in progress and every service of the category. */
+/** Məşğulluq (Figma 522:522): the workplace, requests in progress and every service of the category. */
 export function WorkView() {
   return (
     <>
-      <PageHeader links={[services]} title="Məşğulluq" />
+      <PageHeader links={[services]} title="Məşğulluq" loose />
       {jobs.map((job) => (
         <article key={job.id} aria-labelledby={`is-yeri-${job.id}`} className={s.job}>
           <div className={s.jobInfo}>
@@ -48,15 +47,6 @@ export function WorkView() {
           </div>
         </article>
       ))}
-      {workNotices.length > 0 && (
-        <Card id="mesgulluq-bildirisler" title="Bildirişlər">
-          <div className={s.notices}>
-            {workNotices.map((notice) => (
-              <Notice key={notice.id} tone="warning" text={notice.text} action={notice.action} />
-            ))}
-          </div>
-        </Card>
-      )}
       <Card id="mesgulluq-muracietler" title="Müraciətlərim">
         <ListItems>
           {workRequests.map(({ status, ...request }) => (
@@ -98,7 +88,7 @@ export function JobView({ job }: { job: Job }) {
   const expired = job.contracts.filter((contract) => contract.state === 'expired')
   return (
     <>
-      <PageHeader links={[services, { label: 'Məşğulluq', href: workHref }]} title={job.employer} status={rowStatus(job.status)} />
+      <PageHeader links={[services, { label: 'Məşğulluq', href: workHref }]} title={job.employer} status={rowStatus(job.status)} loose />
       <div className={s.job}>
         <div className={s.jobInfo}>
           <IllustrationBadge layers={layers} background={tint} className={s.art} />
@@ -109,7 +99,7 @@ export function JobView({ job }: { job: Job }) {
         </div>
       </div>
       <Card>
-        <ListItems columns label="Əməliyyatlar">
+        <ListItems label="Əməliyyatlar">
           {jobActions.map((action) => (
             <ListItem key={action.title} href={action.href} icon={action.icon} title={action.title} />
           ))}

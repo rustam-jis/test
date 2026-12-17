@@ -165,7 +165,8 @@ function Gap({ from, to }: { from: number; to: number }) {
 }
 
 function Event({ event }: { event: HistoryEvent }) {
-  const [open, setOpen] = useState(false)
+  // An order still in progress shows its stages open (Figma 536:1088), finished ones fold them away.
+  const [open, setOpen] = useState(() => event.steps?.some((step) => step.current) ?? false)
   const category = historyCategories[event.category]
   const done = event.steps?.filter((step) => step.date && !step.current).length ?? 0
   const stepsId = `${event.id}-merheleler`

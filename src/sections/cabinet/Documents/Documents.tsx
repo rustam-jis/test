@@ -30,7 +30,8 @@ import {
 } from '../../../data/documents'
 import { cx } from '../../../lib/cx'
 import { CopyButton } from '../CategoryHub/HubCard'
-import { Card, ExpiredCard, PageHeader, PageTitle } from '../PageParts/PageParts'
+import { matches, SearchField } from '../../../components/SearchField/SearchField'
+import { Card, ExpiredCard, PageHeader, PageIntro, PageTitle } from '../PageParts/PageParts'
 import s from './Documents.module.css'
 
 const lozengeOf: Record<CitizenDocument['state'], LozengeType> = { pending: 'warning', active: 'positive', expired: 'negative' }
@@ -122,50 +123,65 @@ function IdCards() {
   )
 }
 
-/** Vəsiqələr, Sənəd müraciətlərim and the seven document types. */
+/** Sənədlərim (Figma 512:1994): title and search, Vəsiqələr, Sənəd müraciətlərim and "Sənəd sifariş et" — the seven document types. */
 export function DocumentsHome() {
+  const [query, setQuery] = useState('')
+  const requests = documentRequests.filter((request) => matches(query, request.title, request.meta))
+  const types = documentTypes.filter((type) => matches(query, type.title, type.subtitle))
   return (
     <>
-      <h1 className="visually-hidden">Sənədlərim</h1>
-      <IdCards />
-      <Card id="sened-muracietler" title="Sənəd müraciətlərim">
-        <ListItems>
-          {documentRequests.map((request) => (
-            <ListItem
-              key={request.href}
-              href={request.href}
-              icon={request.icon}
-              title={request.title}
-              subtitle={request.meta}
-              status={<Lozenge type={request.done ? 'positive' : 'warning'}>{request.status}</Lozenge>}
-            />
-          ))}
-        </ListItems>
-      </Card>
-      <Card id="sened-novleri" title="Sənəd növləri">
-        <ListItems>
-          {documentTypes.map((type) => {
-            const count = pendingCount(type)
-            return (
+      <PageIntro title="Sənədlərim">
+        <SearchField label="Sənəd axtar" placeholder="Sənəd axtar..." value={query} onChange={setQuery} />
+      </PageIntro>
+      {!query && <IdCards />}
+      {requests.length > 0 && (
+        <Card id="sened-muracietler" title="Sənəd müraciətlərim">
+          <ListItems>
+            {requests.map((request) => (
               <ListItem
-                key={type.id}
-                href={typeHref(type)}
-                icon={type.icon}
-                title={type.title}
-                subtitle={type.subtitle}
-                counter={
-                  count > 0 && (
-                    <>
-                      <Counter value={count} sentiment="warning" />
-                      <span className="visually-hidden">{count} sənəd gözləyir</span>
-                    </>
-                  )
-                }
+                key={request.href}
+                href={request.href}
+                icon={request.icon}
+                title={request.title}
+                subtitle={request.meta}
+                status={<Lozenge type={request.done ? 'positive' : 'warning'}>{request.status}</Lozenge>}
               />
-            )
-          })}
-        </ListItems>
-      </Card>
+            ))}
+          </ListItems>
+        </Card>
+      )}
+      {types.length > 0 && (
+        <section aria-labelledby="sened-sifaris" className={s.order}>
+          <div className={s.orderHeader}>
+            <PageTitle id="sened-sifaris">Sənəd sifariş et</PageTitle>
+          </div>
+          <Card>
+            <ListItems>
+              {types.map((type) => {
+                const count = pendingCount(type)
+                return (
+                  <ListItem
+                    key={type.id}
+                    href={typeHref(type)}
+                    icon={type.icon}
+                    title={type.title}
+                    subtitle={type.subtitle}
+                    counter={
+                      count > 0 && (
+                        <>
+                          <Counter value={count} sentiment="warning" />
+                          <span className="visually-hidden">{count} sənəd gözləyir</span>
+                        </>
+                      )
+                    }
+                  />
+                )
+              })}
+            </ListItems>
+          </Card>
+        </section>
+      )}
+      {query && requests.length === 0 && types.length === 0 && <p className={s.searchEmpty}>“{query}” üzrə sənəd tapılmadı</p>}
     </>
   )
 }

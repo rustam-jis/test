@@ -36,7 +36,45 @@
 }
 
 .grid > article > div {
+  gap: var(--space-xs);
   padding: 0 var(--space-2xs);
+}
+
+/* Lists sit 8 from the card edge, gray plates 16, with 10 above and below them */
+.grid > article > div > a:last-child {
+  margin: auto var(--space-2xs) var(--space-xs);
+}
+
+/* Nəqliyyat with no "Daha N avtomobil": Ətraflı sits next to the button (Figma 486:8341) */
+.footStart > footer {
+  justify-content: flex-start;
+}
+
+.family > ul:first-child {
+  gap: 0;
+}
+
+.grid > article > div > .empty,
+.grid .dates {
+  margin: 0 var(--space-2xs);
+}
+
+.grid > article > div > .empty:first-child {
+  margin-top: var(--space-xs);
+}
+
+.family {
+  padding-top: var(--space-sm);
+}
+
+/* Figma 486:7858: members sit on the card itself, no gray plate */
+.family > :first-child {
+  padding: 0;
+  background: none;
+}
+
+.plates {
+  padding: var(--space-xs) var(--space-2xs);
 }
 
 /* ── Rows: 64 tall, a 0.5px divider between them ───────── */
@@ -65,7 +103,7 @@
 .family {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 
@@ -139,13 +177,11 @@
 /* The columns continue the two cards above: card padding + gap + card padding between them */
 .customs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: calc(2 * var(--space-2xs) + var(--space-sm));
+  grid-template-columns: 376px minmax(0, 1fr);
+  column-gap: 60px;
+  padding: var(--space-md) var(--space-2xs);
 }
 
-.customsEmpty {
-  column-gap: var(--space-sm);
-}
 
 .limit {
   justify-content: space-between;

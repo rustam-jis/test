@@ -28,7 +28,8 @@ import {
   type Payee,
   type Payment,
 } from '../../../data/cabinetPayments'
-import { Card, PageHeader } from '../PageParts/PageParts'
+import { matches, SearchField } from '../../../components/SearchField/SearchField'
+import { Card, PageHeader, PageIntro } from '../PageParts/PageParts'
 import s from './Payments.module.css'
 
 /** Kit avatar type=logo (or monogram) for a payee. */
@@ -40,18 +41,19 @@ function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 }) {
 export function PaymentsView() {
   const [payment, setPayment] = useState<Payment | null>(null)
   const [card, setCard] = useState<BankCard | null>(null)
+  const [query, setQuery] = useState('')
 
   return (
     <>
-      <header className={s.header}>
-        <h1 className={s.title}>Ödənişlər</h1>
-      </header>
+      <PageIntro title="Ödənişlər">
+        <SearchField label="Ödəniş axtar" placeholder="Ödəniş axtar..." value={query} onChange={setQuery} />
+      </PageIntro>
 
       {/* The mobile app's segmented control (Ödənişlər / Tarixçə / Kartlarım) is one long page on the web: all three open, one after another. */}
       <div className={s.panel}>
-        <PayTab />
-        <HistoryTab onOpen={setPayment} />
-        <CardsTab onOpen={setCard} />
+        <PayTab query={query} />
+        <HistoryTab query={query} onOpen={setPayment} />
+        {!query && <CardsTab onOpen={setCard} />}
       </div>
 
       <Sheet open={payment !== null} label="odenis-detal" onClose={() => setPayment(null)}>
@@ -106,9 +108,12 @@ export function PaymentsView() {
   )
 }
 
-function PayTab() {
+function PayTab({ query }: { query: string }) {
+  const shownTemplates = templates.filter((item) => matches(query, item.name, item.number))
+  const shownCategories = paymentCategories.filter((item) => matches(query, item.label))
   return (
     <>
+      {shownTemplates.length > 0 && (
       <Card
         id="sablonlarim"
         title="Şablonlarım"
@@ -119,7 +124,7 @@ function PayTab() {
         }
       >
         <ul className={s.templates}>
-          {templates.map((item) => (
+          {shownTemplates.map((item) => (
             <li key={item.id}>
               <a href="#" className={s.template}>
                 <PayeeMark payee={item} size={56} />
@@ -130,19 +135,27 @@ function PayTab() {
           ))}
         </ul>
       </Card>
-      <Card id="odenis-kateqoriyalar" title="Kateqoriyalar">
-        <ListItems columns label="Ödəniş kateqoriyaları">
-          {paymentCategories.map((item) => (
-            <ListItem key={item.id} href={item.href} icon={item.icon} title={item.label} />
-          ))}
-        </ListItems>
-      </Card>
+      )}
+      {shownCategories.length > 0 && (
+        <Card id="odenis-kateqoriyalar" title="Kateqoriyalar">
+          <ListItems columns label="Ödəniş kateqoriyaları">
+            {shownCategories.map((item) => (
+              <ListItem key={item.id} href={item.href} icon={item.icon} title={item.label} />
+            ))}
+          </ListItems>
+        </Card>
+      )}
     </>
   )
 }
 
-function HistoryTab({ onOpen }: { onOpen: (payment: Payment) => void }) {
-  const days = [...new Set(payments.map((item) => item.date))]
+/** The latest four payments (Figma 540:1655); "Hamısı" opens all of them in Tarixçəm. */
+const RECENT_PAYMENTS = 4
+
+function HistoryTab({ query, onOpen }: { query: string; onOpen: (payment: Payment) => void }) {
+  const recent = payments.filter((item) => matches(query, item.name)).slice(0, RECENT_PAYMENTS)
+  const days = [...new Set(recent.map((item) => item.date))]
+  if (recent.length === 0) return null
   return (
     <Card
       id="tarixce"
@@ -157,7 +170,7 @@ function HistoryTab({ onOpen }: { onOpen: (payment: Payment) => void }) {
         <section key={day} aria-label={day}>
           <h3 className={s.cardDay}>{day}</h3>
           <ListItems>
-              {payments
+              {recent
                 .filter((item) => item.date === day)
                 .map((item) => (
                   <ListItem
@@ -231,7 +244,7 @@ const services = [{ label: 'Ödənişlər', href: paymentsHref }]
 export function TemplatesView() {
   return (
     <>
-      <PageHeader links={services} title="Şablonlar" />
+      <PageHeader links={services} title="Şablonlar" loose />
       {templateGroups.map((group) => (
         <Card key={group} id={`sablon-${group.toLowerCase()}`} title={group}>
           <ListItems>

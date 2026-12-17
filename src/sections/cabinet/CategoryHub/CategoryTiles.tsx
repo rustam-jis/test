@@ -4,10 +4,10 @@ import { serviceCategories } from '../../../data/cabinetServices'
 import s from './CategoryTiles.module.css'
 
 /** Every category as a card that links to it. The id is the target of links such as `#neqliyyat` (search chips). */
-export function CategoryTiles() {
+export function CategoryTiles({ categories = serviceCategories }: { categories?: typeof serviceCategories }) {
   return (
     <ul className={s.grid}>
-      {serviceCategories.map((category) => (
+      {categories.map((category) => (
         <li key={category.id} id={category.id} className={s.item}>
           <a href={category.href} className={s.tile}>
             <IllustrationBadge layers={category.layers} background={category.tint} className={s.art} />
