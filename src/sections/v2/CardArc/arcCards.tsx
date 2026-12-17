@@ -278,7 +278,7 @@ const linked = (label: string, target: Pick<ArcCard, 'href'>): LinkCard => ({
 
 /**
  * V-6: every card opens something — a life event, a category, an agency or a service. The cards that
- * showed figures, bills or the AI assistant are categories, agencies and a service here.
+ * showed figures, bills, the AI assistant or "Müraciət et" are categories, agencies and a service here.
  * There are no detail pages yet, so `#kateqoriyalar`, `#heyat-hadiseleri` and `#qurumlar` open that tab of the
  * catalog below, and `#odenisler` leads to the payments block.
  * Colours alternate photo, dark blue, blue, white; no two neighbours match, the last and the first included.
@@ -290,7 +290,7 @@ export const linkCards: ArcCard[] = [
   agency('white', 'Daxili İşlər Nazirliyi'),
   linked('Övladım dünyaya gəldi', { href: '/kabinet' }),
   service('dark', 'Şəxsiyyət vəsiqəsi', 'Verilmə və dəyişdirmə', lifeEvent3d['Şəxsiyyət vəsiqəsi alıram']),
-  linked('Müraciət et', { href: '#kateqoriyalar' }),
+  category('brand', 'Məşğulluq'),
   linked('Avtomobil aldım', { href: '#heyat-hadiseleri' }),
   category('white', 'Sağlamlıq'),
   linked('Ailə qururam', { href: '#heyat-hadiseleri' }),

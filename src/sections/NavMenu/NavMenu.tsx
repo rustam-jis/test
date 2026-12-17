@@ -21,9 +21,9 @@ import s from './NavMenu.module.css'
  * switches to `state=scroll` (translucent white-alpha fill + 20px background blur;
  * desktop side padding 120 → 40).
  * `tone="inverse"` — over a photo (Home V-2 sky hero): white logo and menu text, white "Daxil ol"
- * until it sticks, then the usual state=scroll look.
+ * until it sticks, then the usual state=scroll look. `tone="flush"` — the same place on a light hero, usual colours.
  */
-export function NavMenu({ tone = 'default' }: { tone?: 'default' | 'inverse' }) {
+export function NavMenu({ tone = 'default' }: { tone?: 'default' | 'inverse' | 'flush' }) {
   // The logo wordmark is text/primary in Figma; the dark export keeps the brand-blue dot.
   const isDark = useTheme() === 'dark'
   const ref = useRef<HTMLDivElement>(null)
@@ -33,7 +33,7 @@ export function NavMenu({ tone = 'default' }: { tone?: 'default' | 'inverse' }) 
   return (
     <div
       ref={ref}
-      className={cx(s.navMenu, tone === 'inverse' && s.inverse, onImage && s.onImage, scrolled && s.scrolled)}
+      className={cx(s.navMenu, tone !== 'default' && s.inverse, onImage && s.onImage, scrolled && s.scrolled)}
       data-state={scrolled ? 'scroll' : 'default'}
     >
       <div className={s.inner}>

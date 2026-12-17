@@ -12,8 +12,9 @@ import s from './SkyHero.module.css'
  * Hero background options (both blue, both under the same #1761d9 scrim):
  * - sky    — Figma photo
  * - clouds — "Bulud dənizi": CSS sky gradient with procedural SVG clouds rising from the bottom (default)
+ * - glow   — the light V-1 background (white → light blue, purple glow, warm corners), dark text, no scrim
  */
-export const heroBackdrops = ['sky', 'clouds'] as const
+export const heroBackdrops = ['sky', 'clouds', 'glow'] as const
 export type HeroBackdrop = (typeof heroBackdrops)[number]
 
 /** Soft clouds from fractal noise: white, alpha from the noise, kept to the lower part by a mask. */
@@ -49,11 +50,11 @@ type SkyHeroProps = {
 export function SkyHero({ backdrop = 'clouds', copy = 'statement' }: SkyHeroProps) {
   const question = copy === 'question'
   return (
-    <section className={cx(s.hero, question && s.question)} aria-labelledby="v2-hero-title">
+    <section className={cx(s.hero, question && s.question, backdrop === 'glow' && s.onLight)} aria-labelledby="v2-hero-title">
       <div className={cx(s.backdrop, s[backdrop])} aria-hidden="true">
         {backdrop === 'sky' && <img src={sky} alt="" className={s.sky} />}
         {backdrop === 'clouds' && <CloudLayer />}
-        <span className={s.scrim} />
+        {backdrop !== 'glow' && <span className={s.scrim} />}
       </div>
 
       <div className={s.content}>

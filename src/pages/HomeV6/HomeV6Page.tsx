@@ -20,21 +20,22 @@ import s from '../HomeV2/HomeV2Page.module.css'
  * The hero asks "Sizə necə kömək edə bilərəm?" and has two buttons under the 3D cards (Figma 347:8224).
  * Between the cards and the app banner: the payments block (title + 14 providers) and the sign-in banner.
  */
-/** The hero shows the "Bulud dənizi" background; `/v6?bg=sky` brings back the Figma sky photo. */
+/** The hero shows the light V-1 background; `?bg=clouds` brings back "Bulud dənizi", `?bg=sky` the Figma sky photo. */
 function backdropFromUrl(): HeroBackdrop {
   const bg = new URLSearchParams(window.location.search).get('bg')
-  return heroBackdrops.find((b) => b === bg) ?? 'clouds'
+  return heroBackdrops.find((b) => b === bg) ?? 'glow'
 }
 
 export function HomeV6Page() {
+  const backdrop = backdropFromUrl()
   return (
     <div className={`${s.page} scroll-fade`}>
       <NavTop />
       <header className={s.header}>
-        <NavMenu tone="inverse" />
+        <NavMenu tone={backdrop === 'glow' ? 'flush' : 'inverse'} />
       </header>
       <main className={s.main}>
-        <SkyHero backdrop={backdropFromUrl()} copy="question" />
+        <SkyHero backdrop={backdrop} copy="question" />
         <AgencyRibbon />
         <Statement />
         <Stats />

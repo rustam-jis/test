@@ -101,6 +101,22 @@
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
+/* Figma `fon · V-1 gradient` (542:30597, the user's version): pale blue on white, a purple glow lower left and
+   a blue one behind the search field and the cards. The three fills as one SVG so the tilted ellipses match
+   exactly; stretched to the hero on every screen. Light only; the hero text is dark on it. */
+.glow {
+  background: #ffffff url("data:image/svg+xml;utf8,<svg viewBox='0 0 1408 880' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><defs><radialGradient id='a' gradientUnits='userSpaceOnUse' cx='0.5' cy='0.5' r='0.5' gradientTransform='matrix(1131.94 730.98 -434.32 672.53 160.66 -75.41)'><stop offset='0' stop-color='rgb(163,110,255)' stop-opacity='0.3'/><stop offset='1' stop-color='rgb(110,144,255)' stop-opacity='0.1'/></radialGradient><radialGradient id='b' gradientUnits='userSpaceOnUse' cx='0.5' cy='0.5' r='0.5' gradientTransform='matrix(1293.00 722.04 -458.09 820.38 440.99 -294.31)'><stop offset='0' stop-color='rgb(45,127,250)'/><stop offset='1' stop-color='rgb(255,255,255)' stop-opacity='0'/></radialGradient></defs><rect width='1408' height='880' fill='rgb(230,240,255)' fill-opacity='0.4'/><rect width='1408' height='880' fill='url(%23a)'/><rect width='1408' height='880' fill='url(%23b)' opacity='0.5'/></svg>") 0 0 / 100% 100% no-repeat;
+}
+
+.onLight .title {
+  color: var(--color-on-surface-primary);
+}
+
+.onLight .subtitle,
+.onLight.question .subtitle {
+  color: var(--color-on-surface-primary);
+}
+
 /* Bulud dənizi: clear blue sky, procedural clouds banked low behind the cards */
 .clouds {
   background: linear-gradient(180deg, #0f52d4 0%, #2f80f2 42%, #7fbaff 78%, #cfe5ff 100%);
