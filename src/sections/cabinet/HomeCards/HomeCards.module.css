@@ -53,7 +53,7 @@
   padding-bottom: var(--space-2xs);
 }
 
-/* Məşğulluq and Gömrük: "Ətraflı" right after the button */
+/* Gömrük: "Ətraflı" right after the button */
 .footStart > footer {
   justify-content: flex-start;
 }

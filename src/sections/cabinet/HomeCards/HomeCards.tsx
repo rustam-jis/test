@@ -127,7 +127,6 @@ function WorkCard() {
   return (
     <HubCard
       category={homeCards.work}
-      className={s.footStart}
       action={
         <Button href="#" variant="secondary">
           {employment.kind === 'worker' ? 'İş yeri arayışı al' : 'Pensiya arayışı al'}
