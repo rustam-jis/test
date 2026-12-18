@@ -123,33 +123,41 @@ export function PaymentsView() {
   )
 }
 
+/** Şablonlarım shows the first four; "Hamısı" opens the Şablonlar page. */
+const SHOWN_TEMPLATES = 4
+
 function PayTab({ query }: { query: string }) {
   const shownTemplates = templates.filter((item) => matches(query, item.name, item.number))
   const shownCategories = paymentCategories.filter((item) => matches(query, item.label, item.providers))
   return (
     <>
       {shownTemplates.length > 0 && (
-      <Card
-        id="sablonlarim"
-        title="Şablonlarım"
-        action={
-          <TextButton href={templatesHref} iconRight={chevronRight}>
-            Hamısı
-          </TextButton>
-        }
-      >
-        <ul className={s.templates}>
-          {shownTemplates.map((item) => (
-            <li key={item.id}>
-              <a href="#" className={s.template}>
-                <PayeeMark payee={item} size={56} />
-                <span className={s.templateName}>{item.name}</span>
-                <span className={s.templateNumber}>{item.number}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Card>
+        <section aria-labelledby="sablonlarim" className={s.categories}>
+          <div className={s.categoriesHeader}>
+            <PageTitle id="sablonlarim">Şablonlarım</PageTitle>
+            <TextButton href={templatesHref} iconRight={chevronRight}>
+              Hamısı
+            </TextButton>
+          </div>
+          <ul className={s.templateGrid}>
+            {shownTemplates.slice(0, SHOWN_TEMPLATES).map((item) => (
+              <li key={item.id}>
+                <a href="#" className={s.templateCard}>
+                  <Avatar size={48} logo={item.logo} initials={item.initials} className={item.logo ? s.bareLogo : undefined} />
+                  <span className={s.templateText}>
+                    <span className={s.templateName}>{item.name}</span>
+                    <span className={s.templateNumber}>{item.group === 'Kommunal' ? `Abonent: ${item.number}` : item.number}</span>
+                  </span>
+                  {item.debt ? (
+                    <Lozenge type="warning">{formatManat(item.debt)} borc</Lozenge>
+                  ) : (
+                    <Lozenge type="positive">Borc yoxdur</Lozenge>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {shownCategories.length > 0 && (
         <section aria-labelledby="odenis-kateqoriyalar" className={s.categories}>

@@ -6,7 +6,7 @@ import { ServiceButton } from '../../components/ServiceButton/ServiceButton'
 import { ServiceTile } from '../../components/ServiceTile/ServiceTile'
 import { catalogAgencies, catalogCategories, catalogLifeEvents } from '../../data/catalog'
 import { homeTabs, toneTints, type HomeTab, type Tone } from '../../data/home'
-import { lifeEvent3d } from '../../data/lifeEvents3d'
+import { lifeEvent3d, lifeEventArtBox } from '../../data/lifeEvents3d'
 import { cx } from '../../lib/cx'
 import { useHashSection } from '../../lib/useHashSection'
 import s from './CatalogCards.module.css'
@@ -22,7 +22,7 @@ type LifeEventArt = 'icon' | '3d'
 function lifeEventVisual(name: string, tone: Tone, icon: string, art: LifeEventArt): Visual {
   const src = art === '3d' ? lifeEvent3d[name] : undefined
   if (!src) return { kind: 'icon', tone, icon, size: 32 }
-  return { kind: 'illustration', tint: toneTints[tone], layers: [{ src, img: { inset: 0, width: '100%', height: '100%' } }] }
+  return { kind: 'illustration', tint: toneTints[tone], layers: [{ src, img: lifeEventArtBox }] }
 }
 
 function entriesFor(tab: HomeTab, lifeArt: LifeEventArt): Entry[] {

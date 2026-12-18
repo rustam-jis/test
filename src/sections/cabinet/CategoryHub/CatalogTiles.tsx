@@ -2,7 +2,7 @@ import { CatalogVisual } from '../../../components/CatalogVisual/CatalogVisual'
 import type { Visual } from '../../../components/CategoryItem/CategoryItem'
 import { catalogAgencies, catalogLifeEvents } from '../../../data/catalog'
 import { categories, toneTints } from '../../../data/home'
-import { lifeEvent3d } from '../../../data/lifeEvents3d'
+import { lifeEvent3d, lifeEventArtBox } from '../../../data/lifeEvents3d'
 import s from './CategoryTiles.module.css'
 
 /** A Həyat hadisələri or Qurumlar card: the same tile as a category, with the entry's own art. */
@@ -28,7 +28,7 @@ const social = categories.find((category) => category.name === 'Sosial müdafiə
 export const lifeEventTiles: CatalogTile[] = catalogLifeEvents.map(({ name, href, tone, icon, description, count }) => {
   const art = lifeEvent3d[name]
   const visual: Visual = art
-    ? { kind: 'illustration', tint: toneTints[tone], layers: [{ src: art, img: { inset: 0, width: '100%', height: '100%' } }] }
+    ? { kind: 'illustration', tint: toneTints[tone], layers: [{ src: art, img: lifeEventArtBox }] }
     : name === 'Sosial yardım alıram'
       ? { kind: 'illustration', tint: social.tint, layers: social.layers }
       : { kind: 'icon', tone, icon, size: 32 }

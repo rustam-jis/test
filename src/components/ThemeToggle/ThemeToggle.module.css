@@ -9,7 +9,8 @@
 }
 
 .option,
-.mobile {
+.mobile,
+.compact {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -27,6 +28,10 @@
 
 .mobile {
   display: none;
+}
+
+.compact {
+  background: var(--color-surface-quaternary);
 }
 
 @media (max-width: 767px) {

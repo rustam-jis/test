@@ -41,6 +41,8 @@
 .categoriesHeader {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
   min-height: 56px;
 }
 
@@ -129,39 +131,63 @@
 }
 
 /* Şablonlarım — kit avatar 56, name and number centred, in one row */
-.templates {
+/* Şablonlarım — four white cards: payee logo, name, subscriber number, what is owed */
+.templateGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-2xs);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
   margin: 0;
-  padding: var(--space-2xs) var(--space-2xs) var(--space-md);
+  padding: 0;
+  list-style: none;
 }
 
-.template {
+.templateCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2xs);
-  padding: var(--space-2xs) var(--space-4xs);
-  border-radius: var(--radius-2xl);
-  text-align: center;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The logo stands on the card itself, without the avatar's grey circle */
+.bareLogo.bareLogo {
+  border: 0;
+  background: none;
+}
+
+.templateText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+  max-width: 100%;
+  margin-top: var(--space-2xs);
 }
 
 .templateName {
-  max-width: 100%;
   color: var(--color-on-surface-primary);
-  font: var(--type-body-2-bold);
+  font: var(--type-body-1-bold);
   letter-spacing: var(--font-letter-spacing-dense);
   transition: color 0.2s ease;
 }
 
 .templateNumber {
-  max-width: 100%;
   overflow: hidden;
   color: var(--color-on-surface-secondary);
-  font: var(--type-caption-1);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.templateCard:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
 }
 
 /* Kit .list_item_leading type=bank-card, size=medium */
@@ -271,7 +297,7 @@
 }
 
 @media (hover: hover) {
-  .template:hover .templateName {
+  .templateCard:hover .templateName {
     color: var(--color-on-surface-quaternary);
   }
 
@@ -281,14 +307,21 @@
 }
 
 @media (max-width: 767px) {
-  .templates {
+  .templateGrid {
     display: flex;
+    gap: var(--space-2xs);
+    margin: 0 calc(-1 * var(--space-md));
+    padding: 0 var(--space-md);
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .templates > li {
-    flex: 0 0 88px;
+  .templateGrid > li {
+    flex: 0 0 168px;
+  }
+
+  .templateCard {
+    border-radius: var(--radius-3xl);
   }
 
   .addCard {

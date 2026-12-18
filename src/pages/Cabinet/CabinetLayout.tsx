@@ -4,6 +4,8 @@ import { Sidebar } from '../../sections/cabinet/Sidebar/Sidebar'
 import { MobileHeader } from '../../sections/cabinet/MobileHeader/MobileHeader'
 import { CabinetSearch } from '../../sections/cabinet/CabinetSearch/CabinetSearch'
 import { ChipsNav } from '../../sections/cabinet/ChipsNav/ChipsNav'
+import { cx } from '../../lib/cx'
+import { useSidebarCollapsed } from '../../lib/sidebar'
 import s from './CabinetLayout.module.css'
 
 /**
@@ -18,12 +20,13 @@ export function CabinetLayout({
   current: string
   children: ReactNode
 }) {
+  const collapsed = useSidebarCollapsed()
   return (
     <div className={s.page}>
       <div className={s.mobileTop}>
         <NavTop />
       </div>
-      <div className={s.shell}>
+      <div className={cx(s.shell, collapsed && s.wide)}>
         <div className={s.sidebar}>
           <Sidebar current={current} />
         </div>

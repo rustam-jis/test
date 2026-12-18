@@ -14,7 +14,7 @@ import type { Visual } from '../../../components/CategoryItem/CategoryItem'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { catalogAgencies, catalogCategories } from '../../../data/catalog'
 import { toneTints } from '../../../data/home'
-import { lifeEvent3d } from '../../../data/lifeEvents3d'
+import { lifeEvent3d, lifeEventArtBox } from '../../../data/lifeEvents3d'
 import { pensionBars, utilityBills } from '../../../data/homeV2'
 import { cx } from '../../../lib/cx'
 import s from './CardArc.module.css'
@@ -259,8 +259,7 @@ function service(tone: Tone, name: string, note: string, art: string): LinkCard 
   const visual: Visual = {
     kind: 'illustration',
     tint: toneTints.blue,
-    // 84%: the wide art stays clear of the circle's edge
-    layers: [{ src: art, img: { top: '8%', left: '8%', width: '84%', height: '84%' } }],
+    layers: [{ src: art, img: lifeEventArtBox }],
   }
   return {
     tone,

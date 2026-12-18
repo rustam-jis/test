@@ -8,9 +8,22 @@ import s from './ThemeToggle.module.css'
  * "tema keçidi" — desktop: sun/moon pill (the active option sits on a surface circle);
  * mobile: one icon button that shows the theme you switch to (moon in light, sun in dark).
  */
-export function ThemeToggle() {
+/** `compact`: only the one-icon button, at every width (the folded cabinet sidebar). */
+export function ThemeToggle({ compact }: { compact?: boolean } = {}) {
   const theme = useTheme()
   const isDark = theme === 'dark'
+
+  if (compact)
+    return (
+      <button
+        type="button"
+        aria-label={isDark ? 'Açıq temaya keç' : 'Tünd temaya keç'}
+        className={s.compact}
+        onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      >
+        <MaskIcon src={isDark ? sun : moon} size={20} />
+      </button>
+    )
 
   return (
     <>

@@ -83,7 +83,7 @@ export const cabinetNavGroups: CabinetNavGroup[] = [
     items: [
       { id: 'esas', label: 'Əsas', icon: iconHome, href: cabinetBase },
       { id: 'xidmetler', label: 'Məlumatlar və xidmətlər', icon: iconGrid, href: `${cabinetBase}/xidmetler` },
-      { id: 'senedlerim', label: 'Sənədlərim', icon: iconFile, href: `${cabinetBase}/senedler` },
+      { id: 'senedlerim', label: 'Sənədlər', icon: iconFile, href: `${cabinetBase}/senedler` },
       { id: 'odenisler', label: 'Ödənişlər', icon: iconWallet, href: `${cabinetBase}/odenisler` },
       { id: 'bildirisler', label: 'Bildirişlər', icon: iconBell, href: `${cabinetBase}/bildirisler`, count: 3 },
       { id: 'tarixcem', label: 'Tarixçəm', icon: iconHistory, href: `${cabinetBase}/tarixce`, tag: 'Yeni' },

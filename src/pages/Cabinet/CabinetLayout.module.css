@@ -33,6 +33,12 @@
   max-width: 860px;
 }
 
+/* Sidebar folded to 80: the work area takes the 200 it gave up */
+.wide .main {
+  flex-basis: 1060px;
+  max-width: 1060px;
+}
+
 .copyright {
   color: var(--color-on-surface-tertiary);
   font: var(--type-caption-1);

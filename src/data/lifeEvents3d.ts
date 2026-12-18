@@ -15,7 +15,8 @@ import yasayisYeri from '../assets/life-events-3d/yasayis-yerinin-deyismesi.png'
 
 /**
  * 3D life-event art (Home V-5, V-6), from the user's set "Heyat-hadiseleri-3D-ikonlar" (png-1024, resized
- * to 320px), matched to our events by meaning. Not in the Web UI Kit.
+ * to 320px), matched to our events by meaning. In the Web UI Kit as `.illustration / life events` (7187:1822)
+ * and `.illustration / life events no-bg` (7191:3342).
  * No 3D art: "Sosial yardım alıram" (keeps its outline icon). Unused from the set: "Biznesin açılması",
  * "Yaxınının itkisi". Shared art: stroller (Uşaq gözləyirəm / Uşağım dünyaya gəldi), moving box
  * (Kirayə ev tuturam / Azərbaycana köçürəm), ID card (Sürücülük / Şəxsiyyət vəsiqəsi).
@@ -39,3 +40,6 @@ export const lifeEvent3d: Record<string, string> = {
   'Şəxsiyyət vəsiqəsi alıram': sexsiyyetVesiqesi,
   'Hərbi xidmətə gedirəm': herbiXidmet,
 }
+
+/** Kit `.illustration / life events`: the art is 226 in a 256 box, 15 from every edge, fitted. */
+export const lifeEventArtBox = { top: '5.86%', left: '5.86%', width: '88.28%', height: '88.28%', objectFit: 'contain' } as const
