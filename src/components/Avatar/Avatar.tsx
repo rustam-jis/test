@@ -7,7 +7,7 @@ import s from './Avatar.module.css'
 export type LogoLayer = IllustrationLayer & { patch?: string }
 
 type AvatarProps = {
-  size: 24 | 32 | 40 | 48 | 56
+  size: 24 | 32 | 40 | 48 | 56 | 64 | 72
   /** type=logo — government logo on surface/secondary with a 0.5px ring. */
   logo?: LogoLayer
   /** type=image — photo, cover-cropped unless `photoCrop` gives the Figma image transform. */

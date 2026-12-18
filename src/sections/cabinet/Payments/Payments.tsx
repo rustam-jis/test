@@ -31,6 +31,7 @@ import {
 } from '../../../data/cabinetPayments'
 import { matches, SearchField } from '../../../components/SearchField/SearchField'
 import { Card, PageHeader, PageIntro, PageTitle } from '../PageParts/PageParts'
+import { cx } from '../../../lib/cx'
 import s from './Payments.module.css'
 
 /** Accent → its tint token (accent/*-tint in tokens.css). */
@@ -46,7 +47,7 @@ const tintOf: Record<PaymentCategory['accent'], string> = {
 }
 
 /** Kit avatar type=logo (or monogram) for a payee. */
-function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 }) {
+function PayeeMark({ payee, size = 40 }: { payee: Payee; size?: 40 | 56 | 72 }) {
   return <Avatar size={size} logo={payee.logo} initials={payee.initials} />
 }
 
@@ -71,14 +72,14 @@ export function PaymentsView() {
         </div>
       </div>
 
-      <Sheet open={payment !== null} label="odenis-detal" onClose={() => setPayment(null)}>
+      <Sheet open={payment !== null} label="odenis-detal" onClose={() => setPayment(null)} className={s.receiptBody}>
         {payment && (
           <>
             <div className={s.sheetClose}>
               <IconButton icon={closeIcon} label="Bağla" bg="gray" onClick={() => setPayment(null)} />
             </div>
             <div className={s.receipt}>
-              <PayeeMark payee={payment} size={56} />
+              <PayeeMark payee={payment} size={72} />
               <span className={s.receiptName}>{payment.name}</span>
               <h2 id="odenis-detal" className={s.amount}>
                 {formatManat(payment.amount)}
@@ -89,16 +90,18 @@ export function PaymentsView() {
               <ListItem title="Kart" value={payment.card} chevron={false} />
               <ListItem title="Ödəniş tarixi" value={`${payment.date}, ${payment.time}`} chevron={false} />
             </ul>
-            <ListItems label="Əməliyyatlar">
-              <ListItem href="#" icon={iconShare} title="Qəbzi paylaş" />
-              <ListItem href="#" icon={iconRepeat} title="Təkrar ödə" />
-              <ListItem href="#" icon={iconWarning} title="Xətanı bildir" />
-            </ListItems>
+            <div className={s.box}>
+              <ListItems label="Əməliyyatlar">
+                <ListItem href="#" icon={iconShare} title="Qəbzi paylaş" />
+                <ListItem href="#" icon={iconRepeat} title="Təkrar ödə" />
+                <ListItem href="#" icon={iconWarning} title="Xətanı bildir" />
+              </ListItems>
+            </div>
           </>
         )}
       </Sheet>
 
-      <Sheet open={card !== null} label="kart-parametrleri" onClose={() => setCard(null)}>
+      <Sheet open={card !== null} label="kart-parametrleri" onClose={() => setCard(null)} className={s.cardBody}>
         {card && (
           <>
             <div className={s.sheetHead}>
@@ -106,13 +109,13 @@ export function PaymentsView() {
                 <h2 id="kart-parametrleri" className={s.sheetHeading}>
                   Kart parametrləri
                 </h2>
-                <span className={s.caption}>
+                <span className={s.sheetCaption}>
                   {card.bank} **{card.last4}
                 </span>
               </div>
               <IconButton icon={closeIcon} label="Bağla" bg="gray" onClick={() => setCard(null)} />
             </div>
-            <ListItems label="Kart əməliyyatları">
+            <ListItems label="Kart əməliyyatları" framed>
               <ListItem href="#" icon={iconPencil} title="Kartın adını dəyiş" />
               <ListItem href="#" icon={iconTrash} title="Kartı sil" />
             </ListItems>
@@ -252,7 +255,7 @@ function CardsTab({ onOpen }: { onOpen: (card: BankCard) => void }) {
 }
 
 /** A dialog on desktop, a sheet from the bottom on phones. */
-function Sheet({ open, label, onClose, children }: { open: boolean; label: string; onClose: () => void; children: ReactNode }) {
+function Sheet({ open, label, onClose, className, children }: { open: boolean; label: string; onClose: () => void; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current
@@ -270,7 +273,7 @@ function Sheet({ open, label, onClose, children }: { open: boolean; label: strin
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className={s.dialogBody}>{children}</div>
+      <div className={cx(s.dialogBody, className)}>{children}</div>
     </dialog>
   )
 }
@@ -304,18 +307,24 @@ export function TemplatesView() {
   )
 }
 
-/** Kommunal — the utility providers to pay. */
+/** Kommunal — the utility providers to pay, as micro cards: the logo as a pictogram (rounded square), name and service. */
 export function UtilitiesView() {
   return (
     <>
       <PageHeader links={services} title="Kommunal" />
-      <Card>
-        <ListItems label="Kommunal xidmətlər">
-          {utilities.map((item) => (
-            <ListItem key={item.id} href="#" leading={<PayeeMark payee={item} />} title={item.name} />
-          ))}
-        </ListItems>
-      </Card>
+      <ul className={s.utilityGrid} aria-label="Kommunal xidmətlər">
+        {utilities.map((item) => (
+          <li key={item.id}>
+            <a href="#" className={s.utility}>
+              <Avatar size={72} logo={item.logo} initials={item.initials} className={s.pictogram} />
+              <span className={s.utilityText}>
+                <span className={s.utilityName}>{item.name}</span>
+                <span className={s.utilityKind}>{item.kind}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </>
   )
 }

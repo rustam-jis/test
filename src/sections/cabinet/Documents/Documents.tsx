@@ -334,15 +334,26 @@ export function IdCardDetails({ card }: { card: IdCard }) {
   return (
     <>
       <PageHeader links={[root]} title={card.title} />
-      <IdCardView card={card} details={false} />
-      <Card>
-        <ListFields fields={card.fields} />
-      </Card>
-      {card.id === 'sexsiyyet-vesiqesi' && (
-        <Card id="vesiqe-imza" title="Vəsiqə sahibinin imzası">
-          <div className={s.signature} />
-        </Card>
-      )}
+      {/* Vəsiqə detalı (Figma 513:2508): one white card — tinted header with the photo, every field in two columns, QR paylaş */}
+      <article className={s.idDetail} aria-labelledby="vesiqe-basliq">
+        <div className={cx(s.idDetailHead, s[card.color])}>
+          <span className={s.idDetailPhoto} aria-hidden="true">
+            <img src={cabinetUser.photo} alt="" style={cabinetUser.photoCrop} />
+          </span>
+          <div className={s.idText}>
+            <h2 id="vesiqe-basliq" className={s.idDetailTitle}>
+              {card.title}
+            </h2>
+            <p className={s.idValidity}>{card.validity}</p>
+          </div>
+        </div>
+        <ListFields fields={[...card.facts, ...card.fields]} className={s.idDetailFields} />
+        <div className={s.idDetailActions}>
+          <Button href="#" size="small" aria-label={`${card.title} — QR paylaş`}>
+            QR paylaş
+          </Button>
+        </div>
+      </article>
     </>
   )
 }

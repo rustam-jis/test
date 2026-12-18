@@ -67,11 +67,11 @@ export const paymentCategories: PaymentCategory[] = [
   { id: 'iane', label: 'İanə', providers: 'Fondlar və xeyriyyə', count: '7 fond', icon: iconHeart, accent: 'magenta', href: '#' },
 ]
 
-export const utilities: (Payee & { id: string; name: string })[] = [
-  { id: 'azerisiq', name: 'Azərişıq', ...isiq },
-  { id: 'azeriqaz', name: 'Azəriqaz İB', ...qaz },
-  { id: 'adsea', name: 'ADSEA (Su xidmətləri)', ...su },
-  { id: 'istilik', name: 'Azəristiliktəchizat', ...qaz },
+export const utilities: (Payee & { id: string; name: string; kind: string })[] = [
+  { id: 'azerisiq', name: 'Azərişıq', kind: 'Elektrik enerjisi', ...isiq },
+  { id: 'azeriqaz', name: 'Azəriqaz İB', kind: 'Təbii qaz', ...qaz },
+  { id: 'adsea', name: 'ADSEA', kind: 'Su və kanalizasiya', ...su },
+  { id: 'istilik', name: 'Azəristiliktəchizat', kind: 'İstilik', ...qaz },
 ]
 
 export type Payment = Payee & { id: string; name: string; date: string; time: string; amount: number; rrn: string; card: string }

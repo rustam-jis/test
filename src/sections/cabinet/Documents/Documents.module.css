@@ -45,6 +45,51 @@
   background: var(--color-surface-primary);
 }
 
+.idDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.idDetailHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-3xl);
+}
+
+.idDetailPhoto {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.idDetailPhoto img {
+  position: absolute;
+  max-width: none;
+}
+
+.idDetailTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.idDetailFields {
+  column-gap: var(--space-xl);
+}
+
+.idDetailActions {
+  display: flex;
+}
+
 .idPlate {
   border-radius: var(--radius-2xl);
 }
@@ -236,12 +281,6 @@
   background: var(--color-brand-primary);
 }
 
-.signature {
-  height: 72px;
-  margin: var(--space-2xs) var(--space-md) var(--space-md);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface-quaternary);
-}
 
 @media (hover: hover) {
   .chip:not(.chipActive):hover {
@@ -281,9 +320,6 @@
     width: 20px;
   }
 
-  .signature {
-    margin: var(--space-2xs);
-  }
 }
 
 .searchEmpty {

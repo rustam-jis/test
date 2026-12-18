@@ -91,9 +91,9 @@ export function ListItems({ children, label, columns, framed }: { children: Reac
 export type ListField = { label: string; value: string }
 
 /** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. */
-export function ListFields({ fields }: { fields: ListField[] }) {
+export function ListFields({ fields, className }: { fields: ListField[]; className?: string }) {
   return (
-    <dl className={s.fields}>
+    <dl className={cx(s.fields, className)}>
       {fields.map((field) => (
         <div key={field.label} className={s.field}>
           <dt className={s.subtitle}>{field.label}</dt>

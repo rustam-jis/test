@@ -190,6 +190,60 @@
   outline-offset: 2px;
 }
 
+/* Kommunal — micro cards, four in a row (two on phones) */
+.utilityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utility {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-xl) var(--space-md);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.utility:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* The payee logo as a pictogram: a rounded square instead of the avatar circle */
+.pictogram.pictogram {
+  border-radius: var(--radius-3xl);
+}
+
+.utilityText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.utilityName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.utilityKind {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
 /* Kit .list_item_leading type=bank-card, size=medium */
 .bankCard {
   flex-shrink: 0;
@@ -233,6 +287,23 @@
   padding: var(--space-xl);
 }
 
+/* Ödəniş detalı (Figma 533:4645): 24 / 32 below, 16 between blocks */
+.receiptBody {
+  gap: var(--space-md);
+  padding-bottom: var(--space-2xl);
+}
+
+/* Kart parametrləri (Figma 533:4774): header padding 24 + list padding 8 under the title */
+.cardBody {
+  gap: var(--space-2xl);
+}
+
+.sheetCaption {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
 .sheetClose {
   display: flex;
   justify-content: flex-end;
@@ -268,12 +339,12 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-2xs);
-  margin-top: calc(-1 * var(--space-md));
 }
 
 .receiptName {
   color: var(--color-on-surface-secondary);
-  font: var(--type-body-1);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
 }
 
 .amount {
@@ -287,8 +358,16 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  border: var(--stroke-2xs) solid var(--color-border-primary);
-  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: var(--stroke-xs) solid var(--color-border-primary);
+  border-radius: var(--radius-3xl);
+}
+
+/* Əməliyyatlar — the same 1px r20 box */
+.box {
+  overflow: hidden;
+  border: var(--stroke-xs) solid var(--color-border-primary);
+  border-radius: var(--radius-3xl);
 }
 
 /* Value rows: kit list_item compact=yes (title only, 56) */
@@ -297,6 +376,7 @@
 }
 
 @media (hover: hover) {
+  .utility:hover .utilityName,
   .templateCard:hover .templateName {
     color: var(--color-on-surface-quaternary);
   }
@@ -321,6 +401,16 @@
   }
 
   .templateCard {
+    border-radius: var(--radius-3xl);
+  }
+
+  .utilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xs);
+  }
+
+  .utility {
+    padding: var(--space-lg) var(--space-sm);
     border-radius: var(--radius-3xl);
   }
 
