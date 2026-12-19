@@ -31,6 +31,12 @@
   border-radius: var(--radius-full);
 }
 
+/* No circle: nothing to clip the art to */
+.bare {
+  overflow: visible;
+  border-radius: 0;
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -40,8 +46,13 @@
 
 .name {
   color: var(--color-on-surface-primary);
-  font: var(--type-heading-2);
+  font: var(--type-heading-1);
   letter-spacing: var(--font-letter-spacing-denser);
+}
+
+/* Life-event and agency names are longer: one step smaller, as on the landing (ServiceTile smallTitle) */
+.small {
+  font: var(--type-heading-2);
 }
 
 .status {
@@ -92,6 +103,15 @@
 
   .visual {
     --visual-size: 56px;
+  }
+
+  .name {
+    font: var(--type-body-1-bold);
+    letter-spacing: var(--font-letter-spacing-dense);
+  }
+
+  .small {
+    font: var(--type-body-2-bold);
   }
 
   .badge {
