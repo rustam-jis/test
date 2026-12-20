@@ -10,6 +10,7 @@ import { Avatar } from '../../../components/Avatar/Avatar'
 import { Button } from '../../../components/Button/Button'
 import { IconBig } from '../../../components/IconBig/IconBig'
 import { IllustrationBadge } from '../../../components/IllustrationBadge/IllustrationBadge'
+import { CategoryItem } from '../../../components/CategoryItem/CategoryItem'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
@@ -18,7 +19,7 @@ import { cabinetUser, formatManat } from '../../../data/cabinet'
 import { categories } from '../../../data/home'
 import { homeView, type HomeView } from '../../../data/cabinetHome'
 import { utilitiesHref } from '../../../data/cabinetPayments'
-import { familyMembers, largeCategories, type HubStatus } from '../../../data/categoryHub'
+import { familyMembers, largeCategories, smallCategories, type HubStatus } from '../../../data/categoryHub'
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
 import { useHomeState } from '../../../lib/homeState'
@@ -290,6 +291,45 @@ function UtilitiesCard({ view: { utilityDues, cards } }: CardProps) {
   )
 }
 
+/* ── Digər xidmətlər ──────────────────────────────────── */
+
+/** The categories without a card of their own here, by id, with the name used in this row where it differs. */
+const otherServices: Array<{ id: string; name?: string }> = [
+  { id: 'sexsi' },
+  { id: 'tehsil' },
+  { id: 'herbi' },
+  { id: 'miqrasiya' },
+  { id: 'notariat' },
+  { id: 'sosial', name: 'Sosial müdafiə' },
+  { id: 'saglamliq' },
+]
+
+/** Digər xidmətlər — the other categories as kit `card / service` tiles in one row (Figma 620:41328). */
+function OtherServices() {
+  return (
+    <section aria-labelledby="kabinet-diger-xidmetler" className={s.others}>
+      <header className={s.othersHeader}>
+        <h3 id="kabinet-diger-xidmetler" className={s.title}>
+          Digər xidmətlər
+        </h3>
+        <TextButton href={`${cabinetBase}/xidmetler`} iconRight={arrowRight}>
+          Hamısı<span className="visually-hidden">: xidmətlər</span>
+        </TextButton>
+      </header>
+      <ul className={s.othersRow}>
+        {otherServices.map(({ id, name }) => {
+          const category = smallCategories.find((item) => item.id === id)!
+          return (
+            <li key={id}>
+              <CategoryItem name={name ?? category.label} href={category.href} visual={{ kind: 'illustration', tint: category.tint, layers: category.layers }} />
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
 /** Əsas məlumatlarım — the citizen's own family, cars, work, homes and parcels on Ana səhifə (Figma 451:7386). */
 export function HomeCards() {
   const view = homeView(useHomeState())
@@ -311,6 +351,7 @@ export function HomeCards() {
         <CustomsCard view={view} />
         <UtilitiesCard view={view} />
       </div>
+      <OtherServices />
     </section>
   )
 }

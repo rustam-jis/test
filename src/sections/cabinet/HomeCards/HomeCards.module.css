@@ -175,13 +175,62 @@
   gap: 0 var(--space-sm);
 }
 
+/* ── Digər xidmətlər ───────────────────────────────────── */
+
+/* Figma 620:41328: 20 under the cards; başlıq p24/20/20, the row p12/24/32 with 12 between tiles */
+.others {
+  margin-top: var(--space-lg);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.othersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+.othersRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xl) var(--space-2xl);
+}
+
+.othersRow > li {
+  display: flex;
+  justify-content: center;
+}
+
 @media (max-width: 1023px) {
+  .othersRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--space-lg);
+  }
+
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 767px) {
+  .others {
+    margin-top: var(--space-sm);
+    border-radius: var(--radius-3xl);
+  }
+
+  .othersHeader {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .othersRow {
+    gap: var(--space-md) var(--space-2xs);
+    padding: var(--space-2xs) var(--space-2xs) var(--space-lg);
+  }
+
   .header {
     min-height: 40px;
   }
