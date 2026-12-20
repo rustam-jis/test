@@ -24,12 +24,12 @@ const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'A
 
 const ALL = { id: 'all' as const, label: 'Hamısı' }
 const typeOptions = [ALL, ...(Object.keys(historyTypes) as HistoryType[]).map((id) => ({ id, label: historyTypes[id] }))]
-/** Only the categories documents come in: payments and permissions are types of their own. */
+/** Only the categories documents come in: payments and permissions are types of their own, and "Sənədlər" would repeat the type. */
 const documentCategories = new Set(historyEvents.filter((event) => historyTypeOf(event) === 'senedler').map((event) => event.category))
 const categoryOptions = [
   ALL,
   ...(Object.keys(historyCategories) as HistoryCategory[])
-    .filter((id) => documentCategories.has(id))
+    .filter((id) => id !== 'senedler' && documentCategories.has(id))
     .map((id) => ({ id, label: historyCategories[id].label })),
 ]
 const kindOptions = [ALL, ...(Object.keys(paymentKinds) as PaymentKind[]).map((id) => ({ id, label: paymentKinds[id] }))]
