@@ -1,71 +1,71 @@
 import { useEffect, useState } from 'react'
 import { matches, SearchField } from '../../../components/SearchField/SearchField'
-import { Tabs } from '../../../components/Tabs/Tabs'
+import { SectionTabs } from '../../../components/Tabs/SectionTabs'
 import { serviceCategories } from '../../../data/cabinetServices'
 import { homeTabs, type HomeTab } from '../../../data/home'
+import { useSectionSpy } from '../../../lib/useSectionSpy'
 import { PageIntro } from '../PageParts/PageParts'
 import { agencyTiles, CatalogTiles, lifeEventTiles } from './CatalogTiles'
 import { CategoryTiles } from './CategoryTiles'
 import s from './CategoryHub.module.css'
 
-const PANEL_ID = 'xidmetler-panel'
-const isTab = (id: string): id is HomeTab => homeTabs.some((tab) => tab.id === id)
-
-/** `#heyat-hadiseleri` / `#qurumlar` open that tab, so each one has its own address. */
-function tabFromHash(): HomeTab {
-  const hash = window.location.hash.slice(1)
-  return isTab(hash) ? hash : 'kateqoriyalar'
-}
-
-const nouns: Record<HomeTab, string> = {
-  kateqoriyalar: 'kateqoriya',
-  'heyat-hadiseleri': 'həyat hadisəsi',
-  qurumlar: 'qurum',
-}
-
-/** Xidmətlər page (Figma 451:8287) — title, plain search, then Kateqoriyalar · Həyat hadisələri · Qurumlar, four cards in a row. */
+/**
+ * Xidmətlər page (Figma 451:8287) — title, plain search, then Kateqoriyalar, Həyat hadisələri and Qurumlar one under
+ * the other, four cards in a row. The tabs stay at the top of the window: they light up with the section being read
+ * and scroll to it on click. Search filters all three; a section with no match is left out, its tab too.
+ */
 export function CategoryHub() {
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState<HomeTab>(tabFromHash)
-
-  useEffect(() => {
-    const onHash = () => {
-      const hash = window.location.hash.slice(1)
-      if (isTab(hash)) setTab(hash)
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
-
-  const select = (id: string) => {
-    if (!isTab(id)) return
-    setTab(id)
-    window.history.replaceState(null, '', id === 'kateqoriyalar' ? window.location.pathname : `#${id}`)
-  }
 
   const categories = serviceCategories.filter((category) => matches(query, category.label))
-  const tiles = (tab === 'heyat-hadiseleri' ? lifeEventTiles : agencyTiles).filter((tile) => matches(query, tile.name, tile.description))
-  const count = tab === 'kateqoriyalar' ? categories.length : tiles.length
+  const lifeEvents = lifeEventTiles.filter((tile) => matches(query, tile.name, tile.description))
+  const agencies = agencyTiles.filter((tile) => matches(query, tile.name, tile.description))
+  const counts: Record<HomeTab, number> = {
+    kateqoriyalar: categories.length,
+    'heyat-hadiseleri': lifeEvents.length,
+    qurumlar: agencies.length,
+  }
+  const shown = homeTabs.filter((tab) => counts[tab.id] > 0)
+  const { current, goTo } = useSectionSpy(shown.map((tab) => tab.id))
+
+  // `#qurumlar` opens the page at that section, `#neqliyyat` at that card
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (homeTabs.some((tab) => tab.id === id)) goTo(id, false)
+    else if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  }, [goTo])
+
+  const select = (id: string) => {
+    goTo(id)
+    window.history.replaceState(null, '', id === 'kateqoriyalar' ? window.location.pathname : `#${id}`)
+  }
 
   return (
     <>
       <PageIntro title="Xidmətlər">
         <SearchField label="Xidmət axtar" placeholder="Xidmət axtar..." value={query} onChange={setQuery} />
       </PageIntro>
-      <section aria-label="Xidmətlər" className={s.section}>
-        <Tabs label="Xidmətlərin bölgüsü" items={homeTabs} value={tab} onChange={select} panelId={PANEL_ID} surface="page" />
-        <div id={PANEL_ID} role="tabpanel" aria-labelledby={`${PANEL_ID}-${tab}`}>
-          {count === 0 ? (
-            <p className={s.empty}>
-              “{query}” üzrə {nouns[tab]} tapılmadı
-            </p>
-          ) : tab === 'kateqoriyalar' ? (
-            <CategoryTiles categories={categories} />
-          ) : (
-            <CatalogTiles tiles={tiles} />
-          )}
+      {shown.length === 0 ? (
+        <p className={s.empty}>“{query}” üzrə heç nə tapılmadı</p>
+      ) : (
+        <div className={s.hub}>
+          <div className={s.bar}>
+            <SectionTabs label="Xidmətlərin bölmələri" items={shown} current={current} onSelect={select} />
+          </div>
+          {shown.map((tab) => (
+            <section key={tab.id} id={tab.id} aria-labelledby={`${tab.id}-basliq`} className={s.section}>
+              <h2 id={`${tab.id}-basliq`} className="visually-hidden">
+                {tab.label}
+              </h2>
+              {tab.id === 'kateqoriyalar' ? (
+                <CategoryTiles categories={categories} />
+              ) : (
+                <CatalogTiles tiles={tab.id === 'qurumlar' ? agencies : lifeEvents} />
+              )}
+            </section>
+          ))}
         </div>
-      </section>
+      )}
     </>
   )
 }

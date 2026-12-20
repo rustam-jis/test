@@ -2,8 +2,7 @@ import { CatalogVisual } from '../../../components/CatalogVisual/CatalogVisual'
 import type { Visual } from '../../../components/CategoryItem/CategoryItem'
 import { catalogAgencies, catalogLifeEvents } from '../../../data/catalog'
 import { categories, toneTints } from '../../../data/home'
-import { lifeEvent3d, lifeEventArtBox } from '../../../data/lifeEvents3d'
-import { cx } from '../../../lib/cx'
+import { lifeEvent3d, lifeEventArtBox, lifeEventKitTone } from '../../../data/lifeEvents3d'
 import s from './CategoryTiles.module.css'
 
 /** A Həyat hadisələri or Qurumlar card: the same tile as a category, with the entry's own art. */
@@ -14,8 +13,6 @@ export type CatalogTile = {
   count: number
   href: string
   visual: Visual
-  /** The art stands on the card itself, with no circle behind it. */
-  bare?: boolean
 }
 
 const slug = (name: string) =>
@@ -34,15 +31,15 @@ const slug = (name: string) =>
 /** "Sosial yardım alıram" has no 3D art of its own: it takes the Sosial category's shield. */
 const social = categories.find((category) => category.name === 'Sosial müdafiə və təminat')!
 
-/** Life events show their 3D art without a background (kit `.illustration / life events`, monochrome=yes). */
+/** Life events: 3D art on a tinted circle (kit `.illustration / life events`, monochrome=no). */
 export const lifeEventTiles: CatalogTile[] = catalogLifeEvents.map(({ name, href, tone, icon, description, count }) => {
   const art = lifeEvent3d[name]
   const visual: Visual = art
-    ? { kind: 'illustration', tint: toneTints[tone], layers: [{ src: art, img: lifeEventArtBox }] }
+    ? { kind: 'illustration', tint: toneTints[lifeEventKitTone[name] ?? tone], layers: [{ src: art, img: lifeEventArtBox }] }
     : name === 'Sosial yardım alıram'
       ? { kind: 'illustration', tint: social.tint, layers: social.layers }
       : { kind: 'icon', tone, icon, size: 32 }
-  return { id: `hadise-${slug(name)}`, name, href, description, count, visual, bare: true }
+  return { id: `hadise-${slug(name)}`, name, href, description, count, visual }
 })
 
 export const agencyTiles: CatalogTile[] = catalogAgencies.map(({ name, href, logo, bounds, description, count }) => ({
@@ -61,9 +58,9 @@ export function CatalogTiles({ tiles }: { tiles: CatalogTile[] }) {
       {tiles.map((tile) => (
         <li key={tile.id} id={tile.id} className={s.item}>
           <a href={tile.href} className={s.tile}>
-            <CatalogVisual visual={tile.visual} bare={tile.bare} className={cx(s.visual, tile.bare && s.bare)} />
+            <CatalogVisual visual={tile.visual} className={s.visual} />
             <span className={s.text}>
-              <span className={cx(s.name, s.small)}>{tile.name}</span>
+              <span className={s.name}>{tile.name}</span>
               <span className={s.status}>{tile.count} xidmət</span>
             </span>
           </a>

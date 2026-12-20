@@ -1,15 +1,42 @@
-/* Tabs, then the cards 20 below (Figma 568:14907) */
-.section {
+/* Tabs, the first cards 20 below, then the sections 56 apart (Figma 539:55971) */
+.hub {
+  --bar-top: var(--space-xl); /* in line with the sidebar, which sticks 24 from the top */
+  --bar-bottom: var(--space-sm);
+  --section-gap: var(--space-5xl);
+  --tabs-gap: var(--space-lg);
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--section-gap);
   min-width: 0;
   margin-top: var(--space-2xs);
 }
 
+/* Stays at the top of the window while the cards pass under it; the negative margins give its padding back */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-top: calc(-1 * var(--bar-top));
+  margin-bottom: calc(var(--tabs-gap) - var(--section-gap) - var(--bar-bottom));
+  padding: var(--bar-top) 0 var(--bar-bottom);
+  background: var(--color-bg-primary);
+}
+
+/* Tabs are 40 high: a section picked in them stops right below */
+.section {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: calc(var(--bar-top) + 40px + var(--tabs-gap));
+}
+
 @media (max-width: 767px) {
-  .section {
-    gap: var(--space-md);
+  .hub {
+    --bar-top: var(--space-sm);
+    --bar-bottom: var(--space-2xs);
+    --section-gap: var(--space-3xl);
+    --tabs-gap: var(--space-md);
+
     margin-top: 0;
   }
 }

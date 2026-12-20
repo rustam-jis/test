@@ -1,3 +1,4 @@
+import type { Tone } from './home'
 import aileQurma from '../assets/life-events-3d/aile-qurma.png'
 import aliTehsil from '../assets/life-events-3d/ali-tehsil.png'
 import avtomobilAlisi from '../assets/life-events-3d/avtomobil-alisi.png'
@@ -39,6 +40,15 @@ export const lifeEvent3d: Record<string, string> = {
   'Azərbaycana köçürəm': yasayisYeri,
   'Şəxsiyyət vəsiqəsi alıram': sexsiyyetVesiqesi,
   'Hərbi xidmətə gedirəm': herbiXidmet,
+}
+
+/** Circle colour of the kit's `.illustration / life events` (monochrome=no) where it differs from the event's own tone. */
+export const lifeEventKitTone: Record<string, Tone> = {
+  'Uşaq gözləyirəm': 'teal',
+  'Uşağım dünyaya gəldi': 'teal',
+  'Uşağım məktəbə gedir': 'blue',
+  'Azərbaycana köçürəm': 'green',
+  'Şəxsiyyət vəsiqəsi alıram': 'orange',
 }
 
 /** Kit `.illustration / life events`: the art is 226 in a 256 box, 15 from every edge, fitted. */
