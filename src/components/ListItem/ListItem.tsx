@@ -79,10 +79,10 @@ export function ListItem({ href, onClick, icon, leading, title, subtitle, status
   )
 }
 
-/** Rows with the kit divider (0.5px) between them; `columns` puts them two in a row (one on phones); `framed` boxes them in a 0.5px r16 frame. */
-export function ListItems({ children, label, columns, framed }: { children: ReactNode; label?: string; columns?: boolean; framed?: boolean }) {
+/** Rows with the kit divider (0.5px) between them; `columns` puts them two in a row (one on phones); `grid` — short cells two in a row on every screen, divided by hairlines; `framed` boxes them in a 0.5px r16 frame. */
+export function ListItems({ children, label, columns, grid, framed }: { children: ReactNode; label?: string; columns?: boolean; grid?: boolean; framed?: boolean }) {
   return (
-    <ul className={cx(s.list, columns && s.columns, framed && s.framed)} aria-label={label}>
+    <ul className={cx(s.list, columns && s.columns, grid && s.grid, framed && s.framed)} aria-label={label}>
       {children}
     </ul>
   )

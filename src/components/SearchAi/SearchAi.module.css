@@ -248,8 +248,18 @@
     gap: var(--space-md);
   }
 
+  /* One row that scrolls to the screen edge */
   .cabinet .chips {
-    padding: 0;
+    flex-wrap: nowrap;
+    width: auto;
+    margin: 0 calc(-1 * var(--space-md));
+    padding: 0 var(--space-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cabinet .chips > li {
+    flex-shrink: 0;
   }
 
   .cabinet .chip {

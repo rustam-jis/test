@@ -1,15 +1,12 @@
 import arrowRight from '../../../assets/icons/arrow-right.svg'
 import chevronRight from '../../../assets/icons/chevron-right.svg'
 import plus from '../../../assets/v2/plus.svg'
-import building from '../../../assets/cabinet/icons/building-24.svg'
-import car from '../../../assets/cabinet/icons/car-24.svg'
 import { Button } from '../../../components/Button/Button'
-import { IconBig } from '../../../components/IconBig/IconBig'
 import { IllustrationBadge } from '../../../components/IllustrationBadge/IllustrationBadge'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { TextButton } from '../../../components/TextButton/TextButton'
-import { accesses, emergencyNumbers, insuranceOffer, insurances, notifications } from '../../../data/cabinet'
+import { emergencyNumbers, insuranceOffer, insurances, notifications } from '../../../data/cabinet'
 import { CabinetCard, CardRow } from '../CabinetCard/CabinetCard'
 import { notificationsHref } from '../../../data/notifications'
 import s from './Widgets.module.css'
@@ -107,60 +104,6 @@ export function EmergencyNumbers() {
           }
         />
       ))}
-    </CabinetCard>
-  )
-}
-
-const accessIcons = { building, car }
-
-/**
- * İcazələr — who may read your data: a pending request gets a "Bax" button,
- * granted access shows an "Aktiv" lozenge and opens its details.
- */
-export function Accesses() {
-  const pending = accesses.filter((item) => item.status === 'pending').length
-  return (
-    <CabinetCard
-      id="kabinet-icazeler"
-      framed
-      title="İcazələr"
-      subtitle="Təşkilatların məlumatlarınıza müraciətləri"
-      badge={pending > 0 ? <Lozenge type="warning">{pending} yeni sorğu</Lozenge> : undefined}
-      action={
-        <TextButton href="#" iconRight={arrowRight}>
-          İdarə et
-        </TextButton>
-      }
-    >
-      {accesses.map((item) =>
-        item.status === 'pending' ? (
-          <CardRow
-            key={item.id}
-            leading={<IconBig src={accessIcons[item.icon]} />}
-            title={item.name}
-            meta={`${item.kind} · ${item.detail}`}
-            trailing={
-              <Button href={item.href} size="small">
-                Bax
-              </Button>
-            }
-          />
-        ) : (
-          <CardRow
-            key={item.id}
-            href={item.href}
-            leading={<IconBig src={accessIcons[item.icon]} />}
-            title={item.name}
-            meta={`${item.kind} · ${item.detail}`}
-            trailing={
-              <>
-                <Lozenge type="positive">Aktiv</Lozenge>
-                <MaskIcon src={chevronRight} size={20} className={s.chevron} />
-              </>
-            }
-          />
-        ),
-      )}
     </CabinetCard>
   )
 }

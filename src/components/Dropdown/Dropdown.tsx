@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import chevronDown from '../../assets/icons/chevron-down.svg'
 import { cx } from '../../lib/cx'
 import { MaskIcon } from '../MaskIcon/MaskIcon'
@@ -10,17 +10,23 @@ type DropdownProps<T extends string> = {
   value: T
   options: { id: T; label: string }[]
   onChange: (value: T) => void
+  /** Show only the value; the label is still read out. */
+  hideLabel?: boolean
+  /** Edge of the pill the list lines up with; `start` turns to `end` by itself when the list would leave the screen. */
+  align?: 'start' | 'end'
   /** `card` (default): gray pill inside a white card; `page`: white pill straight on the page background. */
   surface?: 'card' | 'page'
   className?: string
 }
 
 /** Filter pill (kit chip look, gray in a white card) that opens a list of options under it. */
-export function Dropdown<T extends string>({ label, value, options, onChange, surface = 'card', className }: DropdownProps<T>) {
+export function Dropdown<T extends string>({ label, value, options, onChange, hideLabel, align = 'start', surface = 'card', className }: DropdownProps<T>) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const [overflows, setOverflows] = useState(false)
   const id = useId()
   const current = options.find((option) => option.id === value) ?? options[0]
 
@@ -33,7 +39,12 @@ export function Dropdown<T extends string>({ label, value, options, onChange, su
     return () => document.removeEventListener('mousedown', close)
   }, [open])
 
+  useLayoutEffect(() => {
+    if (open && list.current) setOverflows(list.current.getBoundingClientRect().right > document.documentElement.clientWidth)
+  }, [open])
+
   const show = () => {
+    setOverflows(false)
     setActive(Math.max(0, options.findIndex((option) => option.id === value)))
     setOpen(true)
   }
@@ -71,12 +82,12 @@ export function Dropdown<T extends string>({ label, value, options, onChange, su
         className={cx(s.button, surface === 'page' && s.onPage, open && s.open)}
         onClick={() => (open ? setOpen(false) : show())}
       >
-        <span className={s.label}>{label}:</span>
+        <span className={hideLabel ? 'visually-hidden' : s.label}>{label}:</span>
         <span className={s.value}>{current.label}</span>
         <MaskIcon src={chevronDown} size={16} className={s.chevron} />
       </button>
       {open && (
-        <ul id={`${id}-list`} role="listbox" aria-label={label} className={s.list}>
+        <ul ref={list} id={`${id}-list`} role="listbox" aria-label={label} className={cx(s.list, (align === 'end' || overflows) && s.end)}>
           {options.map((option, i) => (
             <li
               key={option.id}

@@ -9,8 +9,13 @@ import { govLogos } from './homeV2'
 import iconBriefcase from '../assets/cabinet/icons/briefcase-business-24.svg'
 import iconCarFront from '../assets/cabinet/icons/car-front-24.svg'
 import iconFileCheck from '../assets/cabinet/icons/file-check-24.svg'
+import iconGraduationCap from '../assets/cabinet/icons/graduation-cap-24.svg'
 import iconGrip from '../assets/cabinet/icons/grip-24.svg'
+import iconIdCard from '../assets/cabinet/icons/id-card-24.svg'
+import iconLightbulb from '../assets/cabinet/icons/lightbulb-24.svg'
 import iconLockOpen from '../assets/cabinet/icons/lock-open-24.svg'
+import iconPillBottle from '../assets/cabinet/icons/pill-bottle-24.svg'
+import iconShieldAlert from '../assets/cabinet/icons/shield-alert-24.svg'
 import iconHome from '../assets/cabinet/icons/home.svg'
 import iconGrid from '../assets/cabinet/icons/layout-grid.svg'
 import iconFile from '../assets/cabinet/icons/file.svg'
@@ -21,7 +26,6 @@ import iconBookLock from '../assets/cabinet/icons/book-lock.svg'
 import iconFiles from '../assets/cabinet/icons/files.svg'
 import iconMail from '../assets/cabinet/icons/mail.svg'
 import iconShieldEllipsis from '../assets/cabinet/icons/shield-ellipsis.svg'
-import iconSettings from '../assets/cabinet/icons/settings.svg'
 import iconHeadphones from '../assets/cabinet/icons/headphones.svg'
 import userPhoto from '../assets/cabinet/user-photo.png'
 import promo1 from '../assets/cabinet/promo/promo-1.png'
@@ -52,12 +56,17 @@ export const cabinetUser = {
 
 /* ── Axtarış paneli ───────────────────────────────────── */
 
-/** Categories open on the Xidmətlər page (`#<category id>`), İcazələr is a block of Ana səhifə, the certificate is a search. */
+/** Categories open on the Xidmətlər page (`#<category id>`), the rest is a search. Two rows on desktop, one scrolling row on phones. */
 export const cabinetSearchChips: SearchChip[] = [
   { label: 'Nəqliyyat', icon: iconCarFront, color: 'var(--color-accent-teal)', href: `${cabinetBase}/xidmetler#neqliyyat` },
-  { label: 'İcazələr', icon: iconLockOpen, color: 'var(--color-accent-orange)', href: `${cabinetBase}#kabinet-icazeler` },
+  { label: 'İcazələr', icon: iconLockOpen, color: 'var(--color-accent-orange)' },
   { label: 'Məhkumluq arayışı', icon: iconFileCheck, color: 'var(--color-accent-purple)' },
   { label: 'Məşğulluq', icon: iconBriefcase, color: 'var(--color-accent-magenta)', href: `${cabinetBase}/xidmetler/mesgulluq` },
+  { label: 'Kommunal', icon: iconLightbulb, color: 'var(--color-accent-cyan)', href: `${cabinetBase}/odenisler/kommunal` },
+  { label: 'Sağlamlıq', icon: iconPillBottle, color: 'var(--color-accent-green)', href: `${cabinetBase}/xidmetler#saglamliq` },
+  { label: 'DYP cərimələri', icon: iconShieldAlert, color: 'var(--color-accent-red)' },
+  { label: 'Şəxsiyyət vəsiqəsi', icon: iconIdCard, color: 'var(--color-accent-blue)', href: `${cabinetBase}/senedler` },
+  { label: 'Təhsil', icon: iconGraduationCap, color: 'var(--color-accent-purple)', href: `${cabinetBase}/xidmetler#tehsil` },
   { label: 'Bütün xidmətlər', icon: iconGrip, color: 'var(--color-icon-brand)', href: `${cabinetBase}/xidmetler`, brand: true },
 ]
 
@@ -90,7 +99,7 @@ export const cabinetNavGroups: CabinetNavGroup[] = [
     ],
   },
   {
-    // The mobile app's "Daha çox" tab, every item listed (Hesab tənzimləmələri is the user row at the bottom)
+    // The mobile app's "Daha çox" tab, every item listed but Tənzimləmələr: settings are reached from the profile (the user row at the bottom)
     id: 'daha-cox',
     title: 'Daha çox',
     items: [
@@ -98,7 +107,6 @@ export const cabinetNavGroups: CabinetNavGroup[] = [
       { id: 'paylasdigim-melumatlar', label: 'Paylaşdığım məlumatlar', icon: iconFiles, href: '#' },
       { id: 'mektub', label: 'Dövlət qurumlarına məktub', icon: iconMail, href: '#' },
       { id: 'destek', label: 'Dəstək mərkəzi', icon: iconHeadphones, href: '#' },
-      { id: 'tenzimlemeler', label: 'Tənzimləmələr', icon: iconSettings, href: '#' },
     ],
   },
   {
@@ -275,26 +283,6 @@ export const insuranceOffer = {
   /** image 10 transform inside its 64px box */
   imageCrop: { left: '-9.11%', top: '-9.62%', width: '119.79%', height: '119.79%' } satisfies CSSProperties,
 }
-
-/* ── İcazələr (who may read the citizen's data; Figma 391:6023) ── */
-
-export type Access = {
-  id: string
-  name: string
-  /** Təşkilat (a company) or Sistem (a state information system). */
-  kind: 'Təşkilat' | 'Sistem'
-  icon: 'building' | 'car'
-  detail: string
-  /** pending — a new request waiting for the citizen; active — access already granted. */
-  status: 'pending' | 'active'
-  href: string
-}
-
-export const accesses: Access[] = [
-  { id: 'birbank', name: 'Birbank', kind: 'Təşkilat', icon: 'building', detail: '2 kateqoriyaya icazə istəyir', status: 'pending', href: '#' },
-  { id: 'rabitebank', name: 'Rabitəbank', kind: 'Təşkilat', icon: 'building', detail: '3 kateqoriyaya icazə verilib', status: 'active', href: '#' },
-  { id: 'azparking', name: 'Azparking', kind: 'Sistem', icon: 'car', detail: 'Son giriş: 05.10.2026', status: 'active', href: '#' },
-]
 
 /* ── Fövqəladə nömrələr (`.widgets / urgent phones`, 364:53292) ── */
 

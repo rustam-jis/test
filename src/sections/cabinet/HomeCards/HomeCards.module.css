@@ -20,15 +20,6 @@
   gap: var(--space-sm);
 }
 
-.wide {
-  grid-column: 1 / -1;
-}
-
-/* Gömrük stands apart from the 2×2 cards: 24 above it, like the other blocks on the page (Figma 425:29009) */
-.grid > .wide {
-  margin-top: var(--space-sm);
-}
-
 /* Home cards (Figma 485:7842): başlıq p24/20, footer p20, content p10/16; lists and plates sit in 0.5px r16 frames, 20 apart */
 .grid > article {
   gap: 0;
@@ -39,11 +30,25 @@
   padding: var(--space-xl) var(--space-lg) var(--space-lg);
 }
 
+/* Action line (Figma "əməliyyatlar"): fills the rest of the card, its buttons at the bottom, spread to both sides; a lone one starts on the left */
 .grid > article > footer {
+  flex: 1 0 auto;
+  align-content: flex-end;
+  align-items: flex-end;
   padding: var(--space-lg);
 }
 
+.grid > article > footer > :only-child {
+  margin-left: 0;
+}
+
+/* Əmlak və kommunal: its lone "Ətraflı" stays on the right */
+.grid > .footEnd > footer {
+  justify-content: flex-end;
+}
+
 .grid > article > div {
+  flex-grow: 0;
   gap: var(--space-lg);
   padding: var(--space-xs) var(--space-md);
 }
@@ -51,22 +56,6 @@
 .grid > .family > div {
   padding-top: var(--space-2xs);
   padding-bottom: var(--space-2xs);
-}
-
-/* Gömrük: "Ətraflı" right after the button */
-.footStart > footer {
-  justify-content: flex-start;
-}
-
-.footStart > footer > :only-child {
-  margin-left: 0;
-}
-
-/* The frame around the Nəqliyyat rows and "Daha N avtomobil" */
-.frame {
-  overflow: hidden;
-  border: var(--stroke-2xs) solid var(--color-border-primary);
-  border-radius: var(--radius-2xl);
 }
 
 /* Plates (DYP, iş yeri, əməkhaqqı, limit): white with the 0.5px frame, p16 */
@@ -80,12 +69,6 @@
   gap: var(--space-lg);
 }
 
-/* Əməkhaqqı / pensiya keeps its own p12/16, 64 tall */
-.grid .framedAmount {
-  border: var(--stroke-2xs) solid var(--color-border-primary);
-  background: none;
-}
-
 /* DYP: a 24 high title row (lozenge amount), a 20 high points row */
 .police > :first-child {
   min-height: 24px;
@@ -95,46 +78,7 @@
   min-height: 20px;
 }
 
-/* ── Rows: 64 tall, a 0.5px divider between them ───────── */
-
-.more::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  border-top: var(--stroke-2xs) solid var(--color-border-primary);
-  content: '';
-}
-
-
-.toggle {
-  transition: rotate 0.2s ease;
-}
-
-.toggleOpen {
-  rotate: 180deg;
-}
-
-
-
-
-
-
-
-/* ── Nəqliyyat ─────────────────────────────────────────── */
-
-.more {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-on-surface-quaternary);
-  font: var(--type-body-3-bold);
-  letter-spacing: var(--font-letter-spacing-dense);
-  text-align: left;
-}
+/* ── Boş vəziyyət ──────────────────────────────────────── */
 
 .empty {
   display: flex;
@@ -161,35 +105,45 @@
 
 /* ── Məşğulluq ─────────────────────────────────────────── */
 
+/* 16 · name + position · 16 · divider · 16 · one fact · 16 */
+.grid .workPlate.workPlate.workPlate {
+  gap: var(--space-md);
+}
+
+.workFact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.workValue {
+  color: var(--color-on-surface-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 16px icon, 32px target; the negative margin keeps the 20px line */
+.eye {
+  display: flex;
+  flex-shrink: 0;
+  margin: calc(-1 * var(--space-2xs));
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
+  color: var(--color-icon-primary);
+}
+
+/* ── Gömrük ────────────────────────────────────────────── */
+
 .plates {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
 }
-
-/* ── Əmlak və kommunal ─────────────────────────────────── */
-
-.bills {
-  margin: 0 var(--space-md) var(--space-2xs);
-  padding: 0 var(--space-2xs) 0 var(--space-sm);
-  border-radius: var(--radius-2xl);
-  background: var(--color-surface-quaternary);
-}
-
-/* ── Gömrük ────────────────────────────────────────────── */
-
-/* The columns continue the two cards above: card padding + gap + card padding between them */
-/* Gömrük: limit and parcels side by side, 16 apart, p16 (Figma 566:6041) */
-.grid > .wide > div {
-  padding: var(--space-md);
-}
-
-.customs {
-  display: grid;
-  grid-template-columns: minmax(0, 422fr) minmax(0, 390fr);
-  gap: var(--space-md);
-}
-
 
 .limit.limit {
   gap: var(--space-lg);
@@ -222,13 +176,8 @@
 }
 
 @media (max-width: 1023px) {
-  .grid,
-  .customs {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .customs {
-    row-gap: var(--space-md);
   }
 }
 
@@ -245,18 +194,11 @@
     padding: var(--space-md) var(--space-md) var(--space-sm);
   }
 
-  .grid > article > div,
-  .grid > .wide > div {
+  .grid > article > div {
     padding: var(--space-2xs);
   }
 
   .grid > article > footer {
     padding: var(--space-sm) var(--space-md) var(--space-md);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toggle {
-    transition: none;
   }
 }

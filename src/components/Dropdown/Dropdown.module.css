@@ -56,6 +56,11 @@
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 0 0 var(--stroke-2xs) var(--color-border-primary);
 }
 
+.end {
+  right: 0;
+  left: auto;
+}
+
 .option {
   display: flex;
   align-items: center;

@@ -14,6 +14,24 @@
   border-top: var(--stroke-2xs) solid var(--color-border-primary);
 }
 
+/* Two cells in a row; an odd last one takes the whole row */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid > .item:nth-child(2) {
+  border-top: 0;
+}
+
+.grid > .item:nth-child(even) {
+  border-left: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.grid > .item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 768px) {
   .columns {
     display: grid;

@@ -1,0 +1,170 @@
+/* Sits in the left margin and opens over the sidebar, so the cards it changes stay visible */
+.launcher,
+.panel {
+  position: fixed;
+  left: 24px;
+  z-index: 60;
+  background: var(--color-surface-primary);
+  box-shadow:
+    0 0 0 0.5px rgb(16 40 96 / 0.08),
+    0 10px 32px rgb(16 40 96 / 0.18);
+}
+
+.launcher {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  color: var(--color-icon-brand);
+  transition: background-color 120ms ease;
+}
+
+/* Something differs from the usual variation */
+.dot {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-negative);
+}
+
+.panel {
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 56px + var(--space-sm));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 340px;
+  max-height: calc(100dvh - 128px);
+  padding: var(--space-lg);
+  overflow-y: auto;
+  border-radius: var(--radius-4xl);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.setting {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  margin-bottom: var(--space-3xs);
+  padding: 0;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+/* Kit segmented_control: white pill on the grey track */
+.options {
+  display: flex;
+  padding: var(--space-4xs);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+}
+
+.option {
+  position: relative;
+  flex: 1 1 0;
+  padding: var(--space-3xs) var(--space-4xs);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.option:has(:checked) {
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-quaternary);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 1px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.reset {
+  padding: var(--space-2xs);
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-3-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .launcher:hover {
+    background: var(--color-brand-tint);
+  }
+}
+
+/* No free margin next to the sidebar: move to the other corner */
+@media (max-width: 1375px) {
+  .launcher,
+  .panel {
+    right: 24px;
+    left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .launcher {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  /* Half of the screen at most, so the card above it can be seen */
+  .panel {
+    right: 16px;
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px + var(--space-2xs));
+    left: 16px;
+    width: auto;
+    max-height: 50dvh;
+  }
+}

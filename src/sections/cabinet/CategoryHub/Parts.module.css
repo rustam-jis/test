@@ -86,9 +86,6 @@
 
 .policeAmount {
   margin-left: auto;
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-3-bold);
-  letter-spacing: var(--font-letter-spacing-dense);
 }
 
 .policeHead .chevron {

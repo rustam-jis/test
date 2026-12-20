@@ -5,6 +5,9 @@ import { govLogos } from './homeV2'
 
 import photoElgun from '../assets/cabinet/people/elgun.jpg'
 import photoGunay from '../assets/cabinet/people/gunay.jpg'
+import photoAylin from '../assets/cabinet/people/aylin.jpg'
+import photoNazile from '../assets/cabinet/people/nazile.jpg'
+import photoRauf from '../assets/cabinet/people/rauf.jpg'
 import iconBookHeart from '../assets/cabinet/icons/book-heart-24.svg'
 import iconFileText from '../assets/cabinet/icons/file-text-24.svg'
 import iconIdCard from '../assets/cabinet/icons/id-card-24.svg'
@@ -81,6 +84,7 @@ export const familyMembers: FamilyMember[] = [
     id: 'nazile',
     firstName: 'Nazilə',
     relation: 'Ana',
+    photo: photoNazile,
     initials: 'NM',
     facts: [
       { label: 'Doğum tarixi', value: '02.11.1958' },
@@ -88,6 +92,36 @@ export const familyMembers: FamilyMember[] = [
     ],
     links: [
       { label: 'Doğum haqqında şəhadətnamə', icon: iconIdCard, href: '#' },
+      { label: 'Ailə üzvləri haqqında arayış', icon: iconUsersRound, href: '#' },
+      { label: 'Adına etibarnamə ver', icon: iconFileText, href: '#' },
+    ],
+  },
+  {
+    id: 'aylin',
+    firstName: 'Aylin',
+    relation: 'Övlad',
+    photo: photoAylin,
+    initials: 'AM',
+    facts: [
+      { label: 'Doğum tarixi', value: '19.09.2014' },
+      { label: 'FİN', value: '6LP3W8D', copy: true },
+    ],
+    links: [
+      { label: 'Şəxsiyyət vəsiqəsi', icon: iconIdCard, href: '#' },
+      { label: 'Laborator analiz nəticələri', icon: iconPillBottle, href: '#' },
+    ],
+  },
+  {
+    id: 'rauf',
+    firstName: 'Rauf',
+    relation: 'Ata',
+    photo: photoRauf,
+    initials: 'RM',
+    facts: [
+      { label: 'Doğum tarixi', value: '05.07.1955' },
+      { label: 'FİN', value: '3XN7V5J', copy: true },
+    ],
+    links: [
       { label: 'Ailə üzvləri haqqında arayış', icon: iconUsersRound, href: '#' },
       { label: 'Adına etibarnamə ver', icon: iconFileText, href: '#' },
     ],

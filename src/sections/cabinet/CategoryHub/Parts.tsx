@@ -102,10 +102,10 @@ export function PoliceLink({ className }: { className?: string }) {
       <span className={s.policeHead}>
         <span className={s.policeTitle}>DYP cərimələrim</span>
         <Counter value={unpaidFines} />
-        <span className={s.policeAmount}>
+        <Lozenge type="negative" className={s.policeAmount}>
           <span className="visually-hidden">{unpaidFines} ödənilməmiş cərimə, </span>
           {formatManat(amount)}
-        </span>
+        </Lozenge>
         <MaskIcon src={chevronRight} size={20} className={s.chevron} />
       </span>
       <span className={s.points}>

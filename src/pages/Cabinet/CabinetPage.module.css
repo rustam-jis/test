@@ -5,6 +5,14 @@
   gap: var(--space-sm);
 }
 
+/* Block title: a 56 high row right above the cards (Figma 608:25964) */
+.title {
+  padding: 14px 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
 @media (max-width: 1023px) {
   .pair {
     grid-template-columns: minmax(0, 1fr);
@@ -12,6 +20,11 @@
 }
 
 @media (max-width: 767px) {
+  .title {
+    padding: var(--space-2xs) 0;
+    font: var(--type-heading-2);
+  }
+
   .pair {
     gap: var(--space-lg);
   }

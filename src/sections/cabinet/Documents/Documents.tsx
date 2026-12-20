@@ -123,7 +123,7 @@ function IdCards() {
   )
 }
 
-/** Sənədlərim (Figma 512:1994): title and search, Vəsiqələr, Sənəd müraciətlərim and "Sənəd sifariş et" — the seven document types. */
+/** Sənədlərim (Figma 512:1994): title and search, Vəsiqələr, Sənəd müraciətlərim and "Sənəd sifariş et" — the seven document types (plain rows, not links). */
 export function DocumentsHome() {
   const [query, setQuery] = useState('')
   const requests = documentRequests.filter((request) => matches(query, request.title, request.meta))
@@ -162,10 +162,10 @@ export function DocumentsHome() {
                 return (
                   <ListItem
                     key={type.id}
-                    href={typeHref(type)}
                     icon={type.icon}
                     title={type.title}
                     subtitle={type.subtitle}
+                    chevron={false}
                     counter={
                       count > 0 && (
                         <>

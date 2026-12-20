@@ -38,6 +38,18 @@ export const paymentKinds: Record<PaymentKind, string> = {
   mobil: 'Mobil',
 }
 
+/** "Növ" — the first filter: every action is a document, a payment or a data permission. */
+export type HistoryType = 'senedler' | 'odenisler' | 'icazeler'
+
+export const historyTypes: Record<HistoryType, string> = {
+  senedler: 'Sənədlər',
+  odenisler: 'Ödənişlər',
+  icazeler: 'İcazələr',
+}
+
+export const historyTypeOf = (event: HistoryEvent): HistoryType =>
+  event.payment ? 'odenisler' : event.category === 'icazeler' ? 'icazeler' : 'senedler'
+
 /** A stage of an order; without `date` it has not happened yet, `current` marks the one in progress. */
 export type HistoryStep = { label: string; date?: string; current?: boolean }
 
@@ -146,6 +158,24 @@ export const historyEvents: HistoryEvent[] = [
     ],
   },
   { id: 'h-cixaris', date: '2025-08-01', time: '15:15', category: 'emlak', title: 'Daşınmaz əmlak üzrə çıxarış alındı', meta: 'Əmlak Məsələləri Dövlət Xidməti · Reyestr № 0110-2241', status: { label: 'Elektron', type: 'neutral-gray' } },
+  {
+    id: 'h-rabitebank',
+    date: '2025-06-12',
+    time: '13:20',
+    category: 'icazeler',
+    title: 'Rabitəbank-a sorğu icazəsi verildi',
+    meta: 'Gəlir və əmlak məlumatları · 12 ay',
+    status: { label: 'Müddəti bitib', type: 'neutral-gray' },
+  },
+  {
+    id: 'h-azparking',
+    date: '2025-03-20',
+    time: '09:45',
+    category: 'icazeler',
+    title: 'Azparking-ə sorğu icazəsi verildi',
+    meta: 'Avtomobil məlumatları · 6 ay',
+    status: { label: 'Müddəti bitib', type: 'neutral-gray' },
+  },
   { id: 'h-surucu-rusum', date: '2025-02-15', time: '10:05', category: 'neqliyyat', title: 'Sürücülük vəsiqəsi üçün dövlət rüsumu', meta: 'Daxili İşlər Nazirliyi · B kateqoriyası', payment: { kind: 'rusum', amount: 30 } },
   {
     id: 'h-muqavile',

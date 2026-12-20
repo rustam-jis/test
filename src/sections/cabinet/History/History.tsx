@@ -8,10 +8,13 @@ import { formatManat } from '../../../data/cabinet'
 import {
   historyCategories,
   historyEvents,
+  historyTypeOf,
+  historyTypes,
   historyYears,
   paymentKinds,
   type HistoryCategory,
   type HistoryEvent,
+  type HistoryType,
   type PaymentKind,
 } from '../../../data/history'
 import { cx } from '../../../lib/cx'
@@ -19,16 +22,17 @@ import s from './History.module.css'
 
 const MONTHS = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr']
 
+const ALL = { id: 'all' as const, label: 'Hamısı' }
+const typeOptions = [ALL, ...(Object.keys(historyTypes) as HistoryType[]).map((id) => ({ id, label: historyTypes[id] }))]
+/** Only the categories documents come in: payments and permissions are types of their own. */
+const documentCategories = new Set(historyEvents.filter((event) => historyTypeOf(event) === 'senedler').map((event) => event.category))
 const categoryOptions = [
-  { id: 'all' as const, label: 'Hamısı' },
-  ...(Object.keys(historyCategories) as HistoryCategory[]).map((id) => ({ id, label: historyCategories[id].label })),
+  ALL,
+  ...(Object.keys(historyCategories) as HistoryCategory[])
+    .filter((id) => documentCategories.has(id))
+    .map((id) => ({ id, label: historyCategories[id].label })),
 ]
-type Kind = PaymentKind | 'all' | 'payments'
-const kindOptions: { id: Kind; label: string }[] = [
-  { id: 'all', label: 'Hamısı' },
-  { id: 'payments', label: 'Bütün ödənişlər' },
-  ...(Object.keys(paymentKinds) as PaymentKind[]).map((id) => ({ id, label: paymentKinds[id] })),
-]
+const kindOptions = [ALL, ...(Object.keys(paymentKinds) as PaymentKind[]).map((id) => ({ id, label: paymentKinds[id] }))]
 const yearOptions = [{ id: 'all', label: 'Bütün illər' }, ...historyYears.map((year) => ({ id: year, label: year }))]
 
 /** "2026-12" → months since year 0, to find the quiet months between two groups. */
@@ -54,11 +58,13 @@ function group(events: HistoryEvent[]): Year[] {
   return years
 }
 
-/** Tarixçəm: every action of the citizen on one timeline — by year and month, filtered by category, payment kind and year. */
+/** Tarixçəm: every action of the citizen on one timeline — by year and month, filtered by type, then by what that type has, and by year. */
 export function HistoryView() {
-  const [category, setCategory] = useState<HistoryCategory | 'all'>('all')
   // Ödənişlər → "Ödəniş tarixçəsi · Hamısı" opens here as `#odenisler`: all payments.
-  const [kind, setKind] = useState<Kind>(() => (window.location.hash === '#odenisler' ? 'payments' : 'all'))
+  const [type, setType] = useState<HistoryType | 'all'>(() => (window.location.hash === '#odenisler' ? 'odenisler' : 'all'))
+  // The second filter: Sənədlər have a category, Ödənişlər a kind, İcazələr nothing.
+  const [category, setCategory] = useState<HistoryCategory | 'all'>('all')
+  const [kind, setKind] = useState<PaymentKind | 'all'>('all')
   const [year, setYear] = useState('all')
   const [query, setQuery] = useState('')
 
@@ -68,17 +74,22 @@ export function HistoryView() {
         (event) =>
           matches(query, event.title, event.meta, historyCategories[event.category].label) &&
           (year === 'all' || event.date.startsWith(year)) &&
+          (type === 'all' || historyTypeOf(event) === type) &&
           (category === 'all' || event.category === category) &&
-          (kind === 'all' || (event.payment && (kind === 'payments' || event.payment.kind === kind))),
+          (kind === 'all' || event.payment?.kind === kind),
       ),
-    [category, kind, year, query],
+    [type, category, kind, year, query],
   )
   const years = group(events)
-  const total = events.reduce((sum, event) => sum + (event.payment?.amount ?? 0), 0)
 
-  const reset = () => {
+  const changeType = (next: HistoryType | 'all') => {
+    setType(next)
     setCategory('all')
     setKind('all')
+  }
+
+  const reset = () => {
+    changeType('all')
     setYear('all')
     setQuery('')
   }
@@ -89,17 +100,12 @@ export function HistoryView() {
         <h1 className={s.title}>Tarixçəm</h1>
         <SearchField label="Əməliyyatlarda axtar" placeholder="Əməliyyatlarda axtar..." value={query} onChange={setQuery} className={s.search} />
         <div role="group" aria-label="Filtrlər" className={s.filters}>
-          <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} surface="page" />
-          <Dropdown label="Ödəniş növü" value={kind} options={kindOptions} onChange={setKind} surface="page" />
-          <Dropdown label="İl" value={year} options={yearOptions} onChange={setYear} surface="page" />
-          <p className={s.summary} aria-live="polite">
+          <Dropdown label="Növ" value={type} options={typeOptions} onChange={changeType} surface="page" />
+          {type === 'senedler' && <Dropdown label="Kateqoriya" value={category} options={categoryOptions} onChange={setCategory} surface="page" />}
+          {type === 'odenisler' && <Dropdown label="Ödəniş növü" value={kind} options={kindOptions} onChange={setKind} surface="page" />}
+          <Dropdown label="İl" value={year} options={yearOptions} onChange={setYear} surface="page" align="end" className={s.yearFilter} />
+          <p className="visually-hidden" aria-live="polite">
             {events.length} əməliyyat
-            {kind !== 'all' && events.length > 0 && (
-              <>
-                {' · '}
-                <span className={s.total}>Cəmi {formatManat(total)}</span>
-              </>
-            )}
           </p>
         </div>
       </header>

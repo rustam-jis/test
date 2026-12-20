@@ -1,7 +1,8 @@
 import { HomeCards } from '../../sections/cabinet/HomeCards/HomeCards'
 import { PromoRow } from '../../sections/cabinet/PromoRow/PromoRow'
 import { PaymentDebts, RecentApplications } from '../../sections/cabinet/Activity/Activity'
-import { Accesses, EmergencyNumbers, Insurances, Notifications } from '../../sections/cabinet/Widgets/Widgets'
+import { EmergencyNumbers, Insurances, Notifications } from '../../sections/cabinet/Widgets/Widgets'
+import { StatePanel } from '../../sections/cabinet/StatePanel/StatePanel'
 import { CabinetLayout } from './CabinetLayout'
 import s from './CabinetPage.module.css'
 
@@ -19,12 +20,17 @@ export function CabinetPage({ categoryCards = true }: { categoryCards?: boolean 
         <PaymentDebts />
       </div>
       {categoryCards && <HomeCards />}
-      <Accesses />
-      <div className={s.pair}>
-        <Insurances />
-        <EmergencyNumbers />
-      </div>
+      <section aria-labelledby="kabinet-diger-melumatlar">
+        <h2 id="kabinet-diger-melumatlar" className={s.title}>
+          Digər məlumatlar
+        </h2>
+        <div className={s.pair}>
+          <Insurances />
+          <EmergencyNumbers />
+        </div>
+      </section>
       <PromoRow />
+      {categoryCards && <StatePanel />}
     </CabinetLayout>
   )
 }
