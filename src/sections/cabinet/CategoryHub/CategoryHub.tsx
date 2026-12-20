@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { matches, SearchField } from '../../../components/SearchField/SearchField'
 import { SectionTabs } from '../../../components/Tabs/SectionTabs'
 import { serviceCategories } from '../../../data/cabinetServices'
 import { homeTabs, type HomeTab } from '../../../data/home'
+import { cx } from '../../../lib/cx'
 import { useSectionSpy } from '../../../lib/useSectionSpy'
 import { PageIntro } from '../PageParts/PageParts'
 import { agencyTiles, CatalogTiles, lifeEventTiles } from './CatalogTiles'
@@ -28,6 +29,17 @@ export function CategoryHub() {
   const shown = homeTabs.filter((tab) => counts[tab.id] > 0)
   const { current, goTo } = useSectionSpy(shown.map((tab) => tab.id))
 
+  // The bar is over the cards once its resting place has left the top of the window
+  const edge = useRef<HTMLSpanElement>(null)
+  const [stuck, setStuck] = useState(false)
+  const empty = shown.length === 0
+  useEffect(() => {
+    if (!edge.current) return
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0))
+    observer.observe(edge.current)
+    return () => observer.disconnect()
+  }, [empty])
+
   // `#qurumlar` opens the page at that section, `#neqliyyat` at that card
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
@@ -45,11 +57,12 @@ export function CategoryHub() {
       <PageIntro title="Xidmətlər">
         <SearchField label="Xidmət axtar" placeholder="Xidmət axtar..." value={query} onChange={setQuery} />
       </PageIntro>
-      {shown.length === 0 ? (
+      {empty ? (
         <p className={s.empty}>“{query}” üzrə heç nə tapılmadı</p>
       ) : (
         <div className={s.hub}>
-          <div className={s.bar}>
+          <span ref={edge} className={s.edge} aria-hidden="true" />
+          <div className={cx(s.bar, stuck && s.stuck)}>
             <SectionTabs label="Xidmətlərin bölmələri" items={shown} current={current} onSelect={select} />
           </div>
           {shown.map((tab) => (

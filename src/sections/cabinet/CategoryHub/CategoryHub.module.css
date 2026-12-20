@@ -1,5 +1,6 @@
 /* Tabs, the first cards 20 below, then the sections 56 apart (Figma 539:55971) */
 .hub {
+  position: relative;
   --bar-top: var(--space-xl); /* in line with the sidebar, which sticks 24 from the top */
   --bar-bottom: var(--space-sm);
   --section-gap: var(--space-5xl);
@@ -20,7 +21,22 @@
   margin-top: calc(-1 * var(--bar-top));
   margin-bottom: calc(var(--tabs-gap) - var(--section-gap) - var(--bar-bottom));
   padding: var(--bar-top) 0 var(--bar-bottom);
-  background: var(--color-bg-primary);
+}
+
+/* Over the cards: frosted page colour. At rest the bar is clear, so the page's glow shows through */
+.stuck {
+  background: color-mix(in srgb, var(--color-bg-primary) 60%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Where the bar starts to stick */
+.edge {
+  position: absolute;
+  top: calc(-1 * var(--bar-top));
+  height: 1px;
+  width: 1px;
+  pointer-events: none;
 }
 
 /* Tabs are 40 high: a section picked in them stops right below */
