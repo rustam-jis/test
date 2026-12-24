@@ -291,7 +291,7 @@ function UtilitiesCard({ view: { utilityDues, cards } }: CardProps) {
   )
 }
 
-/* ── Digər xidmətlər ──────────────────────────────────── */
+/* ── Digər kateqoriyalar ──────────────────────────────────── */
 
 /** The categories without a card of their own here, by id, with the name used in this row where it differs. */
 const otherServices: Array<{ id: string; name?: string }> = [
@@ -304,16 +304,16 @@ const otherServices: Array<{ id: string; name?: string }> = [
   { id: 'saglamliq' },
 ]
 
-/** Digər xidmətlər — the other categories as kit `card / service` tiles in one row (Figma 620:41328). */
+/** Digər kateqoriyalar — the other categories as kit `card / service` tiles in one row (Figma 620:41328). */
 function OtherServices() {
   return (
-    <section aria-labelledby="kabinet-diger-xidmetler" className={s.others}>
+    <section aria-labelledby="kabinet-diger-kateqoriyalar" className={s.others}>
       <header className={s.othersHeader}>
-        <h3 id="kabinet-diger-xidmetler" className={s.title}>
-          Digər xidmətlər
+        <h3 id="kabinet-diger-kateqoriyalar" className={s.title}>
+          Digər kateqoriyalar
         </h3>
         <TextButton href={`${cabinetBase}/xidmetler`} iconRight={arrowRight}>
-          Hamısı<span className="visually-hidden">: xidmətlər</span>
+          Hamısı<span className="visually-hidden">: kateqoriyalar</span>
         </TextButton>
       </header>
       <ul className={s.othersRow}>
