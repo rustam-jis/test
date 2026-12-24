@@ -12,6 +12,7 @@ import { News } from '../../sections/News/News'
 import { SiteFooter } from '../../sections/SiteFooter/SiteFooter'
 /* Same white page shell as V-2 */
 import s from '../HomeV2/HomeV2Page.module.css'
+import v6 from './HomeV6Page.module.css'
 
 /**
  * Citizen Website · Əsas səhifə V-6 — a copy of V-2 with the V-5 catalog block (big cards,
@@ -39,8 +40,11 @@ export function HomeV6Page() {
         <AgencyRibbon />
         <Statement />
         <Stats />
+        <div className={v6.more} aria-hidden="true" />
         <CatalogCards card="tile" rows={2} page="white" gather lifeEventArt="3d" search />
+        <div className={v6.more} aria-hidden="true" />
         <Payments />
+        <div className={v6.more} aria-hidden="true" />
         <SignInPromo />
         <AppPromo surface="secondary" />
         <News />

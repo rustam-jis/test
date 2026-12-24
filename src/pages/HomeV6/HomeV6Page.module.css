@@ -1,0 +1,12 @@
+/* 40 more between Stats → catalog, catalog → payments, payments → sign-in banner (on top of the blocks' own padding).
+   The blocks are shared with V-4/V-5, so the extra room lives here. Phones get 24: their sections are tighter */
+.more {
+  flex: none;
+  height: var(--space-3xl);
+}
+
+@media (max-width: 767px) {
+  .more {
+    height: var(--space-xl);
+  }
+}
