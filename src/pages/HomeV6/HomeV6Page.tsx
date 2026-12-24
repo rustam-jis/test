@@ -39,7 +39,7 @@ export function HomeV6Page() {
         <AgencyRibbon />
         <Statement />
         <Stats />
-        <CatalogCards card="tile" rows={2} page="white" gather lifeEventArt="3d" />
+        <CatalogCards card="tile" rows={2} page="white" gather lifeEventArt="3d" search />
         <Payments />
         <SignInPromo />
         <AppPromo surface="secondary" />

@@ -18,6 +18,73 @@
   width: 100%;
 }
 
+/* Tabs over the cards: centred, or (V-6) tabs left and the search right */
+.header {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.split {
+  --columns: 4;
+
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Exactly the last column: both edges line up with the cards under it. Grey, like the tabs, on the white page */
+.split > .search {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--space-md)) / var(--columns));
+  min-width: 0;
+  background: var(--color-surface-quaternary);
+}
+
+/* Results start on the left, in the columns of the full grid */
+.searching .grid {
+  justify-content: flex-start;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4xs);
+  padding: var(--space-4xl) 0 0;
+  text-align: center;
+}
+
+.emptyTitle {
+  font: var(--type-body-1-bold);
+}
+
+.emptyText {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-2);
+}
+
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs);
+}
+
+.elsewhereItem {
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-tint);
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+@media (hover: hover) {
+  .elsewhereItem:hover {
+    background: var(--color-brand-tint-pressed);
+  }
+}
+
 /* 4 per row (283 wide at 1180), 16 apart; a short last row stays centred */
 .grid {
   --columns: 4;
@@ -64,7 +131,8 @@
 }
 
 @media (max-width: 1100px) {
-  .grid {
+  .grid,
+  .split {
     --columns: 3;
   }
 }
@@ -78,7 +146,17 @@
   }
 
   /* As on V-1 mobile: the segmented control spans the width, long labels ellipsize */
-  .section > .tabs {
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .split > .search {
+    flex: none;
+  }
+
+  .header > .tabs {
     display: flex;
     width: 100%;
   }

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { CatalogVisual } from '../../components/CatalogVisual/CatalogVisual'
 import type { Visual } from '../../components/CategoryItem/CategoryItem'
+import { matches, SearchField } from '../../components/SearchField/SearchField'
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl'
 import { ServiceButton } from '../../components/ServiceButton/ServiceButton'
 import { ServiceTile } from '../../components/ServiceTile/ServiceTile'
@@ -108,6 +109,8 @@ type CatalogCardsProps = {
   gather?: boolean
   /** Life-event art: kit outline icons, or the 3D set (V-5, V-6). */
   lifeEventArt?: LifeEventArt
+  /** Tabs on the left and a small search on the right, as wide as the last column of cards (V-6). */
+  search?: boolean
 }
 
 /**
@@ -121,20 +124,33 @@ export function CatalogCards({
   page = 'gradient',
   gather = false,
   lifeEventArt = 'icon',
+  search = false,
 }: CatalogCardsProps) {
   const [tab, setTab] = useState<HomeTab>('kateqoriyalar')
+  const [query, setQuery] = useState('')
   const section = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLUListElement>(null)
   // `#qurumlar` and the other tab ids open that tab (cards of the V-6 hero)
   useHashSection(section, (hash) => {
     const target = homeTabs.find((item) => item.id === hash)
-    if (target) setTab(target.id)
+    if (target) {
+      setTab(target.id)
+      setQuery('')
+    }
     return target !== undefined
   })
-  useGather(gridRef, gather, [tab, card, rows])
+  const searching = query.trim() !== ''
+  // While searching the cards stay still: results should not fly in on every letter
+  useGather(gridRef, gather && !searching, [tab, card, rows])
   const id = `catalog-${card}`
-  const entries = entriesFor(tab, lifeEventArt)
-  const limit = rows * COLUMNS - 1
+  const found = (id: HomeTab) =>
+    entriesFor(id, lifeEventArt).filter(({ name, description }) => matches(query, name, description))
+  const entries = searching ? found(tab) : entriesFor(tab, lifeEventArt)
+  const limit = searching ? entries.length : rows * COLUMNS - 1
+  /* The other tabs that have a match, offered under the results of this one */
+  const elsewhere = searching
+    ? homeTabs.filter((item) => item.id !== tab).map((item) => ({ ...item, count: found(item.id).length })).filter((item) => item.count > 0)
+    : []
   const surface = page === 'white' ? 'bg' : 'white'
   const closingSurface = page === 'white' ? 'outline' : 'alpha'
   /* Category names are short; agency and life-event names get the smaller title for balance. */
@@ -144,12 +160,29 @@ export function CatalogCards({
     <section
       ref={section}
       tabIndex={-1}
-      className={cx(s.section, card === 'tile' && s.tiles)}
+      className={cx(s.section, card === 'tile' && s.tiles, searching && s.searching)}
       aria-label="Xidmət kataloqu"
     >
-      <SegmentedControl items={homeTabs} value={tab} onChange={setTab} label="Kataloq" idPrefix={id} className={s.tabs} />
+      <div className={cx(s.header, search && s.split)}>
+        <SegmentedControl items={homeTabs} value={tab} onChange={setTab} label="Kataloq" idPrefix={id} className={s.tabs} />
+        {search && (
+          <SearchField label="Kataloqda axtar" placeholder="Kataloqda axtar..." value={query} onChange={setQuery} className={s.search} />
+        )}
+      </div>
       <div role="tabpanel" id={`${id}-panel-${tab}`} aria-labelledby={`${id}-tab-${tab}`} className={s.panel}>
-        {card === 'button' ? (
+        {search && (
+          <p className="visually-hidden" aria-live="polite">
+            {searching ? `${entries.length} nəticə` : ''}
+          </p>
+        )}
+        {searching && entries.length === 0 ? (
+          <div className={s.empty}>
+            <p className={s.emptyTitle}>Bu bölmədə nəticə tapılmadı</p>
+            <p className={s.emptyText}>
+              {elsewhere.length ? 'Digər bölmələrdə uyğun nəticə var' : 'Başqa sözlə axtarın və ya yazılışı yoxlayın'}
+            </p>
+          </div>
+        ) : card === 'button' ? (
           <ul ref={gridRef} className={s.grid}>
             {entries.slice(0, limit).map(({ name, href, visual, count }) => (
               <li key={name} className={s.cell}>
@@ -163,16 +196,18 @@ export function CatalogCards({
                 />
               </li>
             ))}
-            <li className={s.cell}>
-              <ServiceButton
-                name="Hamısına keç"
-                href="#"
-                art={<Mosaic entries={entries} from={limit} compact />}
-                subtitle={allCard[tab].subtitle}
-                surface={closingSurface}
-                arrow
-              />
-            </li>
+            {!searching && (
+              <li className={s.cell}>
+                <ServiceButton
+                  name="Hamısına keç"
+                  href="#"
+                  art={<Mosaic entries={entries} from={limit} compact />}
+                  subtitle={allCard[tab].subtitle}
+                  surface={closingSurface}
+                  arrow
+                />
+              </li>
+            )}
           </ul>
         ) : (
           <ul ref={gridRef} className={s.grid}>
@@ -189,17 +224,30 @@ export function CatalogCards({
                 />
               </li>
             ))}
-            <li className={s.cell}>
-              <ServiceTile
-                name="Hamısı"
-                href="#"
-                art={<Mosaic entries={entries} from={limit} />}
-                description={allCard[tab].description}
-                chip={allCard[tab].chip}
-                titleSize={titleSize}
-                surface={closingSurface}
-              />
-            </li>
+            {!searching && (
+              <li className={s.cell}>
+                <ServiceTile
+                  name="Hamısı"
+                  href="#"
+                  art={<Mosaic entries={entries} from={limit} />}
+                  description={allCard[tab].description}
+                  chip={allCard[tab].chip}
+                  titleSize={titleSize}
+                  surface={closingSurface}
+                />
+              </li>
+            )}
+          </ul>
+        )}
+        {elsewhere.length > 0 && (
+          <ul className={s.elsewhere} aria-label="Digər bölmələrdəki nəticələr">
+            {elsewhere.map((item) => (
+              <li key={item.id}>
+                <button type="button" className={s.elsewhereItem} onClick={() => setTab(item.id)}>
+                  {item.label}: {item.count} nəticə
+                </button>
+              </li>
+            ))}
           </ul>
         )}
       </div>
