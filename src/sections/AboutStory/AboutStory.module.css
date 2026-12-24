@@ -391,6 +391,12 @@
   display: none;
 }
 
+/* As tall as the exit pill next to it */
+.signIn {
+  height: 56px;
+  padding: 0 var(--space-xl);
+}
+
 /* ═══ Live stage ═══════════════════════════════════════ */
 
 .live .track {
@@ -736,11 +742,41 @@
   color: rgb(255 255 255 / 0.92);
 }
 
+.live .finaleActions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* The size of the exit pill once it says "Sayta qayıt" */
 .live .exitSlot {
   display: block;
-  width: 180px;
-  height: 64px;
-  margin-top: var(--space-md);
+  width: 172px;
+  height: 56px;
+}
+
+/* Appears as the exit pill lands; not focusable or clickable before that */
+.live .signIn {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    background-color 120ms ease,
+    opacity 0.3s,
+    translate 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
+    visibility 0s 0.3s;
+}
+
+.live .signIn[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 @media (max-width: 767px) {

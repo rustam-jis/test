@@ -26,7 +26,7 @@ type Options = {
   scroller: HTMLElement
   stage: HTMLElement
   canvas: HTMLCanvasElement
-  /** The only button: rests bottom left, moves under the last line in the finale. */
+  /** The leave button: rests bottom left, moves under the last line in the finale. */
   exit: HTMLElement
 }
 
@@ -74,6 +74,7 @@ export function startStage({ scroller, stage, canvas, exit }: Options) {
   const typingEl = one('[data-typing]')
   const answerEl = one('[data-answer]')
   const avatarIcon = one('[data-avatar-icon]')
+  const signIn = one('[data-sign-in]')
 
   /* ── Size-dependent layout ───────────────────────────── */
 
@@ -739,6 +740,7 @@ export function startStage({ scroller, stage, canvas, exit }: Options) {
   function moveExit(T: number) {
     const k = inOut(range(T, finale.exit[0], finale.exit[1]))
     exit.toggleAttribute('data-final', k > 0.45)
+    signIn.toggleAttribute('data-shown', k > 0.75)
     if (k <= 0) {
       exit.style.transform = ''
       return

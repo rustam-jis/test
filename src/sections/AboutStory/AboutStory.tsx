@@ -1,8 +1,10 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import close from '../../assets/icons/close.svg'
+import logIn from '../../assets/icons/log-in.svg'
 import sparkles from '../../assets/icons/sparkles-18.svg'
 import wordmark from '../../assets/logos/mygov-wordmark.svg'
 import pill from '../../components/AboutLauncher/AboutPill.module.css'
+import { Button } from '../../components/Button/Button'
 import { MaskIcon } from '../../components/MaskIcon/MaskIcon'
 import {
   actions,
@@ -50,7 +52,8 @@ const cards = { search: SearchCard, apply: ApplyCard, pay: PayCard, track: Track
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * "mygov nədir?" — a full-screen story told by scrolling. Nothing in it can be clicked except one button that leaves.
+ * "mygov nədir?" — a full-screen story told by scrolling. Nothing in it can be clicked except the button that
+ * leaves and, once the last scene is reached, "Daxil ol" beside it.
  * The blue dot of the logo carries the whole story (see `stage.ts`); scene times are in `timeline.ts`,
  * copy in `data/aboutStory.ts`. With reduced motion the same content is a plain, still page.
  */
@@ -321,7 +324,13 @@ export function AboutStory({ origin, closing, home, onExit, onClosed }: AboutSto
                 <p {...during([text.finale[0] + 0.1, text.finale[1]])} className={s.finaleText}>
                   Bütün dövlət xidmətləri bir nöqtədə sizi gözləyir.
                 </p>
-                <span data-anchor="exit" aria-hidden="true" className={s.exitSlot} />
+                {/* The slot is where the exit button lands; "Daxil ol" stands beside it */}
+                <div className={s.finaleActions}>
+                  <span data-anchor="exit" aria-hidden="true" className={s.exitSlot} />
+                  <Button href="/kabinet" size="large" variant="black" iconLeft={logIn} data-sign-in className={s.signIn}>
+                    Daxil ol
+                  </Button>
+                </div>
               </section>
             </div>
           </div>
