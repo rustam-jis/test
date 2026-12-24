@@ -9,6 +9,11 @@
   background: var(--color-surface-primary);
 }
 
+/* Takes the focus when its "Yenilə" button goes away */
+.card:focus {
+  outline: none;
+}
+
 .body {
   display: flex;
   flex-direction: column;
@@ -55,6 +60,28 @@
 .action {
   display: flex;
   flex-shrink: 0;
+}
+
+/* As tall as the button it stands for, so the header keeps its height */
+.actionSlot {
+  display: flex;
+  align-items: center;
+  height: 40px;
+}
+
+/* The error fills the card under the title */
+.failed .body {
+  flex: 1 0 auto;
+}
+
+.error {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.framed .error {
+  padding: 0 var(--space-md) var(--space-md);
 }
 
 /* Kit list_item rows with the 0.5px kit divider between them */

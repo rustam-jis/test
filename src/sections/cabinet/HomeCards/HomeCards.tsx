@@ -14,6 +14,7 @@ import { CategoryItem } from '../../../components/CategoryItem/CategoryItem'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
+import { Bar, SkeletonRows } from '../../../components/Skeleton/Skeleton'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import { cabinetUser, formatManat } from '../../../data/cabinet'
 import { categories } from '../../../data/home'
@@ -23,6 +24,7 @@ import { familyMembers, largeCategories, smallCategories, type HubStatus } from 
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
 import { useHomeState } from '../../../lib/homeState'
+import { useCardLoad } from '../../../lib/useCardLoad'
 import { HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
 import { Meter, PoliceLink } from '../CategoryHub/Parts'
 import s from './HomeCards.module.css'
@@ -53,13 +55,34 @@ function Empty({ icon, title, text }: { icon: string; title: string; text: strin
   )
 }
 
+/** Two lines on the left and a lozenge on the right, then one more line: DYP, the workplace. */
+function SkeletonPlate({ work }: { work?: boolean }) {
+  return (
+    <Plate className={cx(s.framedPlate, work && s.workPlate)}>
+      <div aria-hidden="true" className={s.skeletonLine}>
+        <div>
+          <Bar width={132} height={12} line={work ? 20 : 24} />
+          {work && <Bar width={180} line={20} />}
+        </div>
+        <Bar width={64} height={24} />
+      </div>
+      <div aria-hidden="true" className={work ? s.workFact : s.skeletonLine}>
+        <Bar width="60%" line={20} />
+      </div>
+    </Plate>
+  )
+}
+
 /* ── Ailə ─────────────────────────────────────────────── */
 
 /** The relatives and the citizen, two in a row (Figma 486:7850; the family services are hidden on Ana səhifə). */
 function FamilyCard() {
   const { id, name, subtitle, href } = largeCategories.find((category) => category.id === 'aile')!
+  const load = useCardLoad(id)
   return (
     <HubCard
+      load={load}
+      skeleton={<SkeletonRows rows={familyMembers.length + 1} framed grid />}
       category={{ id, name, subtitle, href }}
       className={s.family}
       action={
@@ -95,8 +118,16 @@ function FamilyCard() {
 
 /** 0 cars — an invitation, otherwise all of them; only a car that needs attention has a lozenge. DYP under it. */
 function TransportCard({ view: { cars, cards } }: CardProps) {
+  const load = useCardLoad(cards.transport.id)
   return (
     <HubCard
+      load={load}
+      skeleton={
+        <>
+          <SkeletonRows rows={Math.max(cars.length, 1)} framed />
+          <SkeletonPlate />
+        </>
+      }
       category={cards.transport}
       action={
         <Button href="#" variant="secondary">
@@ -155,8 +186,11 @@ function PensionAmount({ amount }: { amount: number }) {
 /** Workplaces for someone who works, the pension for a pensioner, an empty state without a job. */
 function WorkCard({ view: { employment, cards } }: CardProps) {
   const jobless = employment.kind === 'worker' && employment.places.length === 0
+  const load = useCardLoad(cards.work.id)
   return (
     <HubCard
+      load={load}
+      skeleton={<SkeletonPlate work />}
       category={cards.work}
       action={
         !jobless && (
@@ -189,8 +223,14 @@ function WorkCard({ view: { employment, cards } }: CardProps) {
 
 /** The homes and how many bills wait there; the sums and the payment are on the Kommunal card (Figma 487:8599). */
 function PropertyCard({ view: { homes, cards } }: CardProps) {
+  const load = useCardLoad(cards.property.id)
   return (
-    <HubCard category={cards.property} className={s.footEnd}>
+    <HubCard
+      load={load}
+      skeleton={<SkeletonRows rows={Math.max(homes.length, 1)} framed />}
+      category={cards.property}
+      className={s.footEnd}
+    >
       {homes.length ? (
         <ListItems framed label="Ünvanlar">
           {homes.map((home) => (
@@ -215,8 +255,25 @@ function PropertyCard({ view: { homes, cards } }: CardProps) {
 /** What is left of the monthly duty-free limit, and the parcels on their way. */
 function CustomsCard({ view: { customs, cards } }: CardProps) {
   const { limit, used, renewsOn, parcels } = customs
+  const load = useCardLoad(cards.customs.id)
   return (
     <HubCard
+      load={load}
+      skeleton={
+        <div aria-hidden="true" className={s.plates}>
+          <Plate className={cx(s.framedPlate, s.limit)}>
+            <div>
+              <Bar width={106} line={16} />
+              <Bar width={56} height={14} line={24} />
+            </div>
+            <div className={s.limitUse}>
+              <Bar width="100%" height={4} />
+              <Bar width="70%" line={16} />
+            </div>
+          </Plate>
+          <SkeletonRows rows={Math.max(parcels.length, 1)} framed />
+        </div>
+      }
       category={cards.customs}
       action={
         <Button href="#" variant="secondary">
@@ -265,8 +322,11 @@ function CustomsCard({ view: { customs, cards } }: CardProps) {
 
 /** Every provider with what is due to it, all homes together. */
 function UtilitiesCard({ view: { utilityDues, cards } }: CardProps) {
+  const load = useCardLoad(cards.utilities.id)
   return (
     <HubCard
+      load={load}
+      skeleton={<SkeletonRows rows={utilityDues.length} framed />}
       category={cards.utilities}
       action={
         <Button href={utilitiesHref} variant="secondary">

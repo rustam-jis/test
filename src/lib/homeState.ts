@@ -6,6 +6,8 @@ import { useSyncExternalStore } from 'react'
  */
 
 export type HomeState = {
+  /** How the cards load: as usual, stuck loading, all failed, or some of each. */
+  load: 'adi' | 'yuklenir' | 'xeta' | 'qarisiq'
   cars: '0' | '1' | '2' | '3' | '4'
   /** The first car is under arrest ("Həbsdədir"). */
   arrest: 'yox' | 'var'
@@ -29,6 +31,18 @@ type Setting<K extends keyof HomeState = keyof HomeState> = {
 const count = <T extends string>(...values: T[]) => values.map((value) => ({ value, label: value }))
 
 export const homeSettings: Setting[] = [
+  {
+    key: 'load',
+    label: 'Məlumatın yüklənməsi',
+    param: 'yuklenme',
+    card: 'kabinet-aile',
+    options: [
+      { value: 'adi', label: 'Adi' },
+      { value: 'yuklenir', label: 'Yüklənir' },
+      { value: 'xeta', label: 'Xəta' },
+      { value: 'qarisiq', label: 'Qarışıq' },
+    ],
+  },
   { key: 'cars', label: 'Avtomobil sayı', param: 'avtomobil', card: 'kabinet-neqliyyat', options: count('0', '1', '2', '3', '4') },
   {
     key: 'arrest',
@@ -65,7 +79,7 @@ export const homeSettings: Setting[] = [
   { key: 'parcels', label: 'Bağlama sayı', param: 'baglama', card: 'kabinet-gomruk', options: count('0', '1', '2', '3', '4') },
 ]
 
-export const defaultHomeState: HomeState = { cars: '2', arrest: 'yox', homes: '2', debts: 'var', work: 'isleyen', parcels: '2' }
+export const defaultHomeState: HomeState = { load: 'adi', cars: '2', arrest: 'yox', homes: '2', debts: 'var', work: 'isleyen', parcels: '2' }
 
 function read(): HomeState {
   const params = new URLSearchParams(window.location.search)

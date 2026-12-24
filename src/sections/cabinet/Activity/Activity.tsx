@@ -7,6 +7,7 @@ import { IconBig } from '../../../components/IconBig/IconBig'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { formatManat, paymentDebts, recentApplications } from '../../../data/cabinet'
 import { historyCategories, historyEvents, historyTypeOf, historyTypes, paymentKinds, type HistoryType } from '../../../data/history'
+import { useCardLoad } from '../../../lib/useCardLoad'
 import { CabinetCard, CardRow } from '../CabinetCard/CabinetCard'
 import s from './Activity.module.css'
 
@@ -19,8 +20,11 @@ const latest = (type: HistoryType) => historyEvents.filter((event) => historyTyp
 /** Son müraciətlər — the latest documents, payments or permissions, chosen with the pill in the header (the types of Tarixçəm). */
 export function RecentApplications() {
   const [type, setType] = useState<HistoryType>('senedler')
+  const load = useCardLoad('muracietler')
   return (
     <CabinetCard
+      load={load}
+      skeletonRows={3}
       id="kabinet-muracietler"
       title="Son müraciətlər"
       action={<Dropdown label="Növ" hideLabel align="end" value={type} options={typeOptions} onChange={setType} />}
@@ -59,8 +63,11 @@ export function RecentApplications() {
 /** Ödəniş borcları — provider logo, title + meta, amount; "Hamısını ödə" at the bottom. */
 export function PaymentDebts() {
   const total = paymentDebts.reduce((sum, debt) => sum + debt.amount, 0)
+  const load = useCardLoad('borclar')
   return (
     <CabinetCard
+      load={load}
+      skeletonRows={paymentDebts.length}
       id="kabinet-borclar"
       title="Ödəniş borcları"
       footer={

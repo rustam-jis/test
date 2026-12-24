@@ -3,12 +3,15 @@ import arrowRight from '../../../assets/icons/arrow-right.svg'
 import copyIcon from '../../../assets/cabinet/icons/copy-24.svg'
 import { Button } from '../../../components/Button/Button'
 import { IllustrationBadge } from '../../../components/IllustrationBadge/IllustrationBadge'
+import { LoadError } from '../../../components/LoadError/LoadError'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
+import { Bar } from '../../../components/Skeleton/Skeleton'
 import { TextButton } from '../../../components/TextButton/TextButton'
 import type { HubFact, HubNotice, HubStatus } from '../../../data/categoryHub'
 import type { IllustrationLayer } from '../../../data/home'
 import { cx } from '../../../lib/cx'
+import { useHeldHeight, type CardLoad } from '../../../lib/useCardLoad'
 import s from './HubCard.module.css'
 
 type HubCardProps = {
@@ -25,29 +28,61 @@ type HubCardProps = {
   /** The category's main action, bottom left; without it "Ətraflı" stays alone on the right. */
   action?: ReactNode
   className?: string
+  /** The card waits for its agency: `skeleton` while loading, an error with "Yenilə" when it fails. The name always shows. */
+  load?: CardLoad
+  skeleton?: ReactNode
 }
 
 /** Large category card: name (with an illustration on Xidmətlər), the category's own content, main action + "Ətraflı". */
-export function HubCard({ category, children, action, className }: HubCardProps) {
+export function HubCard({ category, children, action, className, load, skeleton }: HubCardProps) {
   const titleId = `kabinet-${category.id}`
+  const status = load?.status ?? 'ready'
+  const held = useHeldHeight(status)
   return (
-    <article aria-labelledby={titleId} className={cx(s.card, className)}>
+    <article
+      {...held}
+      aria-labelledby={titleId}
+      aria-busy={status === 'loading' || undefined}
+      data-load-card={load && ''}
+      tabIndex={load && -1}
+      className={cx(s.card, className)}
+    >
       <header className={s.header}>
         {category.layers && <IllustrationBadge layers={category.layers} background={category.tint} className={s.art} />}
         <div className={s.heading}>
           <h3 id={titleId} className={s.title}>
             {category.name}
           </h3>
-          <p className={s.subtitle}>{category.subtitle}</p>
+          {status === 'ready' && <p className={s.subtitle}>{category.subtitle}</p>}
+          {status === 'loading' && <Bar width={110} line={20} />}
         </div>
       </header>
-      <div className={s.content}>{children}</div>
-      <footer className={s.footer}>
-        {action}
-        <TextButton href={category.href} iconRight={arrowRight}>
-          Ətraflı<span className="visually-hidden">: {category.name}</span>
-        </TextButton>
-      </footer>
+      {load && (
+        <p role="status" className="visually-hidden">
+          {load.message}
+        </p>
+      )}
+      {status === 'error' && load ? (
+        <div data-error className={s.content}>
+          <LoadError subject={category.name} onRetry={load.retry} />
+        </div>
+      ) : (
+        <div className={s.content}>{status === 'loading' ? skeleton : children}</div>
+      )}
+      {status === 'ready' && (
+        <footer className={s.footer}>
+          {action}
+          <TextButton href={category.href} iconRight={arrowRight}>
+            Ətraflı<span className="visually-hidden">: {category.name}</span>
+          </TextButton>
+        </footer>
+      )}
+      {status === 'loading' && (
+        <footer aria-hidden="true" className={s.footer}>
+          {action && <Bar width={124} height={40} />}
+          <Bar width={56} height={12} line={40} />
+        </footer>
+      )}
     </article>
   )
 }

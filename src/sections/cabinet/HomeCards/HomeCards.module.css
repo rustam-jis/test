@@ -58,6 +58,19 @@
   padding-bottom: var(--space-2xs);
 }
 
+/* The error takes the rest of the card, 16 from its edges */
+.grid > article > [data-error] {
+  flex-grow: 1;
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.skeletonLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
 /* Plates (DYP, iş yeri, əməkhaqqı, limit): white with the 0.5px frame, p16 */
 .grid .framedPlate {
   padding: var(--space-md);

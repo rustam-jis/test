@@ -9,6 +9,7 @@ import { TextButton } from '../../../components/TextButton/TextButton'
 import { emergencyNumbers, insuranceOffer, insurances, notifications } from '../../../data/cabinet'
 import { CabinetCard, CardRow } from '../CabinetCard/CabinetCard'
 import { notificationsHref } from '../../../data/notifications'
+import { useCardLoad } from '../../../lib/useCardLoad'
 import s from './Widgets.module.css'
 
 /*
@@ -18,8 +19,12 @@ import s from './Widgets.module.css'
 
 /** Bildirişlər — `.notifications`: dialog illustration, message, optional action button. */
 export function Notifications() {
+  const load = useCardLoad('bildirisler')
   return (
     <CabinetCard
+      load={load}
+      skeletonRows={notifications.length}
+      wide
       id="kabinet-bildirisler"
       title="Bildirişlər"
       action={
@@ -50,8 +55,11 @@ export function Notifications() {
 
 /** Sığortalarınız — `.widgets / inshurance`: policies with a solid status lozenge, life-insurance offer at the bottom. */
 export function Insurances() {
+  const load = useCardLoad('sigortalar')
   return (
     <CabinetCard
+      load={load}
+      skeletonRows={insurances.length}
       id="kabinet-sigortalar"
       framed
       title="Sığortalarınız"

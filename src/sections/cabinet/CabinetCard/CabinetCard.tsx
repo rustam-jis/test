@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import { LoadError } from '../../../components/LoadError/LoadError'
+import { Bar, SkeletonRows } from '../../../components/Skeleton/Skeleton'
 import { cx } from '../../../lib/cx'
+import { useHeldHeight, type CardLoad } from '../../../lib/useCardLoad'
 import s from './CabinetCard.module.css'
 
 type CabinetCardProps = {
@@ -21,12 +24,34 @@ type CabinetCardProps = {
   className?: string
   /** Figma 391:6023: card p0, başlıq p24/20, rows in a 0.5px frame 16 from the card edge. */
   framed?: boolean
+  /** The card waits for its agency: grey rows while loading, an error with "Yenilə" when it fails. The title always shows. */
+  load?: CardLoad
+  /** Rows shown while loading. */
+  skeletonRows?: number
+  /** Full-width card: the error runs in one line. */
+  wide?: boolean
 }
 
 /** Kabinet white card — p8, r24, a 56px header with a 16px inset and kit list_item rows (mobile: r20, 8px insets, heading-2). */
-export function CabinetCard({ id, title, subtitle, badge, action, list = 'list', children, footer, footerFlush, className, framed }: CabinetCardProps) {
+export function CabinetCard({ id, title, subtitle, badge, action, list = 'list', children, footer, footerFlush, className, framed, load, skeletonRows = 2, wide }: CabinetCardProps) {
+  const status = load?.status ?? 'ready'
+  const held = useHeldHeight(status)
+  // While loading a banner stays (it does not wait for data) and a button is a grey bar; an error takes the whole card
+  const shownFooter = status === 'ready' || (status === 'loading' && footerFlush) ? footer : status === 'loading' && footer && <Bar width="100%" height={48} />
   return (
-    <section aria-labelledby={id} className={cx(s.card, framed && s.framed, className)}>
+    <section
+      {...held}
+      aria-labelledby={id}
+      aria-busy={status === 'loading' || undefined}
+      data-load-card={load && ''}
+      tabIndex={load && -1}
+      className={cx(s.card, framed && s.framed, status === 'error' && s.failed, className)}
+    >
+      {load && (
+        <p role="status" className="visually-hidden">
+          {load.message}
+        </p>
+      )}
       <div className={s.body}>
         <div className={s.header}>
           <div className={s.heading}>
@@ -38,11 +63,25 @@ export function CabinetCard({ id, title, subtitle, badge, action, list = 'list',
             </div>
             {subtitle && <p className={s.subtitle}>{subtitle}</p>}
           </div>
-          {action && <div className={s.action}>{action}</div>}
+          {action && (
+            <div className={s.action}>
+              {status === 'ready' ? action : <span className={s.actionSlot}>{status === 'loading' && <Bar width={76} height={12} />}</span>}
+            </div>
+          )}
         </div>
-        <ul className={list === 'stack' ? s.stack : s.list}>{children}</ul>
+        {status === 'ready' && <ul className={list === 'stack' ? s.stack : s.list}>{children}</ul>}
+        {status === 'loading' && (
+          <div className={s.list}>
+            <SkeletonRows rows={skeletonRows} />
+          </div>
+        )}
+        {status === 'error' && load && (
+          <div className={s.error}>
+            <LoadError subject={title} onRetry={load.retry} layout={wide ? 'wide' : 'stack'} />
+          </div>
+        )}
       </div>
-      {footer && <div className={footerFlush ? s.footerFlush : s.footer}>{footer}</div>}
+      {shownFooter && <div className={footerFlush ? s.footerFlush : s.footer}>{shownFooter}</div>}
     </section>
   )
 }

@@ -9,6 +9,11 @@
   background: var(--color-surface-primary);
 }
 
+/* Takes the focus when its "Yenilə" button goes away */
+.card:focus {
+  outline: none;
+}
+
 .header {
   display: flex;
   align-items: center;
