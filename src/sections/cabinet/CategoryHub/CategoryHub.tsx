@@ -5,7 +5,7 @@ import { serviceCategories } from '../../../data/cabinetServices'
 import { homeTabs, type HomeTab } from '../../../data/home'
 import { cx } from '../../../lib/cx'
 import { useSectionSpy } from '../../../lib/useSectionSpy'
-import { PageIntro } from '../PageParts/PageParts'
+import { PageIntro, PageTitle } from '../PageParts/PageParts'
 import { agencyTiles, CatalogTiles, lifeEventTiles } from './CatalogTiles'
 import { CategoryTiles } from './CategoryTiles'
 import s from './CategoryHub.module.css'
@@ -67,9 +67,7 @@ export function CategoryHub() {
           </div>
           {shown.map((tab) => (
             <section key={tab.id} id={tab.id} aria-labelledby={`${tab.id}-basliq`} className={s.section}>
-              <h2 id={`${tab.id}-basliq`} className="visually-hidden">
-                {tab.label}
-              </h2>
+              <PageTitle id={`${tab.id}-basliq`}>{tab.label}</PageTitle>
               {tab.id === 'kateqoriyalar' ? (
                 <CategoryTiles categories={categories} />
               ) : (

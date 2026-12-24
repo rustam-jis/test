@@ -39,9 +39,12 @@
   pointer-events: none;
 }
 
-/* Tabs are 40 high: a section picked in them stops right below */
+/* Title (heading-1, as on Ödənişlər) 16 above the cards. Tabs are 40 high: a section picked in them stops right below */
 .section {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
   min-width: 0;
   scroll-margin-top: calc(var(--bar-top) + 40px + var(--tabs-gap));
 }
