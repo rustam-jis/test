@@ -1,10 +1,8 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import close from '../../assets/icons/close.svg'
-import logIn from '../../assets/icons/log-in.svg'
 import sparkles from '../../assets/icons/sparkles-18.svg'
 import wordmark from '../../assets/logos/mygov-wordmark.svg'
 import pill from '../../components/AboutLauncher/AboutPill.module.css'
-import { Button } from '../../components/Button/Button'
 import { MaskIcon } from '../../components/MaskIcon/MaskIcon'
 import {
   actions,
@@ -21,6 +19,16 @@ import s from './AboutStory.module.css'
 import { ApplyCard, PayCard, SearchCard, TrackCard } from './ActionCards'
 import { startStage } from './stage'
 import { chat, DURATION, text } from './timeline'
+
+/** Kit icon `log-in` in two parts, so the arrow can walk through the door. */
+function LogInIcon() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+      <path d="M16.6667 15.8333V4.16667C16.6667 3.94565 16.5788 3.73375 16.4225 3.57747C16.2662 3.42119 16.0543 3.33333 15.8333 3.33333H12.5C12.0398 3.33333 11.6667 2.96024 11.6667 2.5C11.6667 2.03976 12.0398 1.66667 12.5 1.66667H15.8333C16.4964 1.66667 17.1321 1.93025 17.6009 2.39909C18.0698 2.86793 18.3333 3.50363 18.3333 4.16667V15.8333C18.3333 16.4964 18.0698 17.1321 17.6009 17.6009C17.1321 18.0698 16.4964 18.3333 15.8333 18.3333H12.5C12.0398 18.3333 11.6667 17.9602 11.6667 17.5C11.6667 17.0398 12.0398 16.6667 12.5 16.6667H15.8333C16.0543 16.6667 16.2662 16.5788 16.4225 16.4225C16.5788 16.2662 16.6667 16.0543 16.6667 15.8333Z" />
+      <path className={s.signInArrow} d="M7.74414 5.24414C8.06958 4.9187 8.59709 4.9187 8.92253 5.24414L13.0892 9.41081C13.4146 9.73624 13.4146 10.2638 13.0892 10.5892L8.92253 14.7559C8.59709 15.0813 8.06958 15.0813 7.74414 14.7559C7.4187 14.4304 7.4187 13.9029 7.74414 13.5775L10.4883 10.8333H2.5C2.03976 10.8333 1.66667 10.4602 1.66667 10C1.66667 9.53976 2.03976 9.16667 2.5 9.16667H10.4883L7.74414 6.42253C7.4187 6.09709 7.4187 5.56958 7.74414 5.24414Z" />
+    </svg>
+  )
+}
 
 type Point = { x: number; y: number }
 
@@ -327,9 +335,12 @@ export function AboutStory({ origin, closing, home, onExit, onClosed }: AboutSto
                 {/* The slot is where the exit button lands; "Daxil ol" stands beside it */}
                 <div className={s.finaleActions}>
                   <span data-anchor="exit" aria-hidden="true" className={s.exitSlot} />
-                  <Button href="/kabinet" size="large" variant="black" iconLeft={logIn} data-sign-in className={s.signIn}>
+                  <a href="/kabinet" data-sign-in className={s.signIn}>
+                    <span className={s.signInEye}>
+                      <LogInIcon />
+                    </span>
                     Daxil ol
-                  </Button>
+                  </a>
                 </div>
               </section>
             </div>

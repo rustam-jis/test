@@ -742,12 +742,13 @@ export function startStage({ scroller, stage, canvas, exit }: Options) {
     exit.toggleAttribute('data-final', k > 0.45)
     signIn.toggleAttribute('data-shown', k > 0.75)
     if (k <= 0) {
-      exit.style.transform = ''
+      exit.style.translate = ''
       return
     }
     const x = (exitGoal.x - exitHome.x - exit.offsetWidth / 2) * k
     const y = (exitGoal.y - exitHome.y) * k - Math.sin(k * Math.PI) * H * 0.05
-    exit.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    // Not `transform`: the hover `scale` would multiply the distance and push the pill off its place
+    exit.style.translate = `${x}px ${y}px`
   }
 
   /* ── Loop ────────────────────────────────────────────── */
