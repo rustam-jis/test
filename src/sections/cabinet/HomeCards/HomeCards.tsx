@@ -20,12 +20,12 @@ import { cabinetUser, formatManat } from '../../../data/cabinet'
 import { categories } from '../../../data/home'
 import { homeView, type HomeView } from '../../../data/cabinetHome'
 import { utilitiesHref } from '../../../data/cabinetPayments'
-import { familyMembers, largeCategories, smallCategories, type HubStatus } from '../../../data/categoryHub'
+import { largeCategories, smallCategories, type HubStatus } from '../../../data/categoryHub'
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
 import { useHomeState } from '../../../lib/homeState'
 import { useCardLoad } from '../../../lib/useCardLoad'
-import { HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
+import { CopyButton, Facts, HubCard, Plate, PlateTitle } from '../CategoryHub/HubCard'
 import { Meter, PoliceLink } from '../CategoryHub/Parts'
 import s from './HomeCards.module.css'
 
@@ -75,15 +75,16 @@ function SkeletonPlate({ work }: { work?: boolean }) {
 
 /* ── Ailə ─────────────────────────────────────────────── */
 
-/** The relatives and the citizen, two in a row (Figma 486:7850; the family services are hidden on Ana səhifə). */
-function FamilyCard() {
-  const { id, name, subtitle, href } = largeCategories.find((category) => category.id === 'aile')!
+/** The relatives and the citizen, two in a row (Figma 486:7850); a lone relative gets a full row with their facts (Figma 731:9357). The family services are hidden on Ana səhifə. */
+function FamilyCard({ view: { family, cards } }: CardProps) {
+  const { id, name, href } = largeCategories.find((category) => category.id === 'aile')!
   const load = useCardLoad(id)
+  const lone = family.length === 1
   return (
     <HubCard
       load={load}
-      skeleton={<SkeletonRows rows={familyMembers.length + 1} framed grid />}
-      category={{ id, name, subtitle, href }}
+      skeleton={<SkeletonRows rows={lone ? 2 : family.length + 1} framed grid={!lone} />}
+      category={{ id, name, subtitle: cards.family.subtitle, href }}
       className={s.family}
       action={
         <Button href="#" variant="secondary">
@@ -91,8 +92,8 @@ function FamilyCard() {
         </Button>
       }
     >
-      <ListItems framed grid label="Ailə üzvləri">
-        {familyMembers.map((member) => (
+      <ListItems framed grid={!lone} label="Ailə üzvləri">
+        {family.map((member) => (
           <ListItem
             key={member.id}
             href="#"
@@ -100,6 +101,7 @@ function FamilyCard() {
             title={member.firstName}
             subtitle={member.relation}
             chevron={false}
+            details={lone && <Facts facts={member.facts} rows />}
           />
         ))}
         <ListItem
@@ -116,7 +118,7 @@ function FamilyCard() {
 
 /* ── Nəqliyyat ────────────────────────────────────────── */
 
-/** 0 cars — an invitation, otherwise all of them; only a car that needs attention has a lozenge. DYP under it. */
+/** 0 cars — an invitation, otherwise all of them; only a car that needs attention has a lozenge. The plate number can be copied; a lone car also shows its texpasport facts. DYP under it. */
 function TransportCard({ view: { cars, cards } }: CardProps) {
   const load = useCardLoad(cards.transport.id)
   return (
@@ -143,8 +145,10 @@ function TransportCard({ view: { cars, cards } }: CardProps) {
               href="#"
               leading={<CategoryArt name="Nəqliyyat" />}
               title={car.plate}
+              titleAfter={<CopyButton value={car.plate} label="Dövlət qeydiyyat nişanı" />}
               subtitle={`${car.brand} ${car.model}`}
               status={car.alert && <RowStatus status={car.alert} />}
+              details={cars.length === 1 && car.facts.length > 0 && <Facts facts={car.facts} rows />}
             />
           ))}
         </ListItems>
@@ -221,15 +225,23 @@ function WorkCard({ view: { employment, cards } }: CardProps) {
 
 /* ── Əmlak və kommunal ────────────────────────────────── */
 
-/** The homes and how many bills wait there; the sums and the payment are on the Kommunal card (Figma 487:8599). */
+/** The homes and how many bills wait there; the sums and the payment are on the Kommunal card (Figma 487:8599). A lone home also shows its registry extract. */
 function PropertyCard({ view: { homes, cards } }: CardProps) {
   const load = useCardLoad(cards.property.id)
+  const single = homes.length === 1 && homes[0].extract
   return (
     <HubCard
       load={load}
       skeleton={<SkeletonRows rows={Math.max(homes.length, 1)} framed />}
       category={cards.property}
-      className={s.footEnd}
+      className={single ? undefined : s.footEnd}
+      action={
+        single && (
+          <Button href="#" variant="secondary">
+            Çıxarış al
+          </Button>
+        )
+      }
     >
       {homes.length ? (
         <ListItems framed label="Ünvanlar">
@@ -240,6 +252,7 @@ function PropertyCard({ view: { homes, cards } }: CardProps) {
               leading={<CategoryArt name="Əmlak" />}
               title={home.label}
               subtitle={`${home.address} · ${home.unpaid.length ? `${home.unpaid.length}\u00a0hesab` : 'borc yoxdur'}`}
+              details={single && home.extract && <Facts facts={home.extract} rows />}
             />
           ))}
         </ListItems>
@@ -307,6 +320,7 @@ function CustomsCard({ view: { customs, cards } }: CardProps) {
                 title={parcel.shop}
                 subtitle={`${parcel.price} $ · ${parcel.items} məhsul`}
                 status={<RowStatus status={parcel.status} />}
+                details={parcels.length === 1 && parcel.facts.length > 0 && <Facts facts={parcel.facts} rows />}
               />
             ))}
           </ListItems>
@@ -404,7 +418,7 @@ export function HomeCards() {
         </TextButton>
       </div>
       <div className={s.grid}>
-        <FamilyCard />
+        <FamilyCard view={view} />
         <TransportCard view={view} />
         <PropertyCard view={view} />
         <WorkCard view={view} />

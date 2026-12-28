@@ -15,6 +15,8 @@ type ListItemProps = {
   /** Any other kit leading (avatar, bank-card) in place of `icon`. */
   leading?: ReactNode
   title: string
+  /** Something to press next to the title (a copy button). The row link then covers the row from the title, so the two never nest. */
+  titleAfter?: ReactNode
   subtitle?: string
   /** Kit `.list_item_trailing` · lozenge + chevron. On phones it moves under the text. */
   status?: ReactNode
@@ -26,16 +28,32 @@ type ListItemProps = {
   chevron?: boolean
   /** The row is a button that opens `panel` right under itself (chevron down, turns when open). */
   expandable?: { panelId: string; open: boolean; onToggle: () => void; panel: ReactNode }
+  /** More about the one object, under the row and outside its link (facts, a short service list). */
+  details?: ReactNode
 }
 
 /** Kit `list_item` (leading + center + trailing, 72 high) as a link or a button. Put it in a `ListItems` list. */
-export function ListItem({ href, onClick, icon, leading, title, subtitle, status, counter, value, chevron = true, expandable }: ListItemProps) {
+export function ListItem({ href, onClick, icon, leading, title, titleAfter, subtitle, status, counter, value, chevron = true, expandable, details }: ListItemProps) {
+  const stretched = Boolean(titleAfter && href)
   const parts = (
     <>
       {icon ? <IconBig src={icon} /> : leading}
       <span className={s.content}>
         <span className={s.center}>
-          <span className={s.title}>{title}</span>
+          {titleAfter ? (
+            <span className={s.titleLine}>
+              {stretched ? (
+                <a href={href} className={cx(s.title, s.stretchedLink)}>
+                  {title}
+                </a>
+              ) : (
+                <span className={s.title}>{title}</span>
+              )}
+              <span className={s.titleAfter}>{titleAfter}</span>
+            </span>
+          ) : (
+            <span className={s.title}>{title}</span>
+          )}
           {subtitle && <span className={s.subtitle}>{subtitle}</span>}
         </span>
         {status}
@@ -62,6 +80,14 @@ export function ListItem({ href, onClick, icon, leading, title, subtitle, status
       </li>
     )
   }
+  if (stretched) {
+    return (
+      <li className={cx(s.item, s.stretched)}>
+        <div className={cx(s.parts, s.link)}>{parts}</div>
+        {details && <div className={s.details}>{details}</div>}
+      </li>
+    )
+  }
   return (
     <li className={s.item}>
       {href ? (
@@ -75,6 +101,7 @@ export function ListItem({ href, onClick, icon, leading, title, subtitle, status
       ) : (
         <div className={s.parts}>{parts}</div>
       )}
+      {details && <div className={s.details}>{details}</div>}
     </li>
   )
 }

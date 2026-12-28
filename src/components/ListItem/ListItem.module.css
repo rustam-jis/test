@@ -85,6 +85,50 @@
   font: var(--type-caption-1);
 }
 
+/* A title with a button next to it: the link sits on the title and its ::after covers the whole row */
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.stretched {
+  position: relative;
+}
+
+.stretched > .parts {
+  position: relative;
+}
+
+.stretchedLink::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.stretchedLink:focus-visible {
+  outline: none;
+}
+
+.stretchedLink:focus-visible::after {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -2px;
+}
+
+/* Above the stretched link, so it gets its own clicks */
+.titleAfter {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+}
+
+/* Under the row: left edge with the row text (16 + 40 leading + 12) */
+.details {
+  padding: 0 var(--space-md) var(--space-sm) calc(var(--space-md) + 40px + var(--space-sm));
+}
+
 .button {
   width: 100%;
   border: 0;
@@ -165,6 +209,10 @@
 
   .field {
     padding: var(--space-sm) var(--space-2xs);
+  }
+
+  .details {
+    padding: 0 var(--space-2xs) var(--space-sm);
   }
 
   .field:nth-child(n + 2) {

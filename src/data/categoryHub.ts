@@ -236,6 +236,8 @@ export type Home = {
   address: string
   bills: UtilityBill[]
   lastPayment: { provider: string; date: string; amount: number }
+  /** Daşınmaz əmlakın dövlət reyestrindən çıxarış — shown on Ana səhifə when this is the only home. */
+  extract?: HubFact[]
 }
 
 export const homes: Home[] = [
@@ -249,6 +251,12 @@ export const homes: Home[] = [
       { id: 'adsea', provider: 'ADSEA (su)', logo: govLogos.azersu, meta: '2200145678', amount: 0 },
     ],
     lastPayment: { provider: 'ADSEA', date: '02.12.2026', amount: 12.8 },
+    extract: [
+      { label: 'Reyestr nömrəsi', value: '1000-2003-4517', copy: true },
+      { label: 'Ümumi sahə', value: '86,4 m²' },
+      { label: 'Mülkiyyət', value: 'Şəxsi · 1/1 pay' },
+      { label: 'Çıxarış tarixi', value: '14.02.2019' },
+    ],
   },
   {
     id: 'ferdi',

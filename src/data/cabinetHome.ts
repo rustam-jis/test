@@ -4,7 +4,7 @@ import { cabinetBase } from '../lib/cabinetPath'
 import { defaultHomeState, type HomeState } from '../lib/homeState'
 import { utilities, utilitiesHref } from './cabinetPayments'
 import { govLogos } from './homeV2'
-import { catalogEntry, homes, vehicles, workplaces, type Home, type HubStatus, type Vehicle, type Workplace } from './categoryHub'
+import { catalogEntry, familyMembers, homes, vehicles, workplaces, type Home, type HubFact, type HubStatus, type Vehicle, type Workplace } from './categoryHub'
 
 /*
  * Ana səhifə · "Əsas məlumatlarım" (Figma module view "görünüş=ana səhifə", 451:6439; card states 485:7842).
@@ -19,6 +19,10 @@ export const familyServices = [
   { label: 'Ailə üzvləri haqqında arayış', icon: iconUsersRound, href: '#' },
   { label: 'Azyaşlının ölkəni tərk etməsi üçün razılıq', icon: iconPlaneTakeoff, href: '#' },
 ]
+
+/** A lone relative also shows more about themself on Ana səhifə (Figma 731:9357). */
+const lonePartner = familyMembers.find((member) => member.id === 'gunay')!
+const loneFamily = [{ ...lonePartner, facts: [...lonePartner.facts, { label: 'Nikah tarixi', value: '18.07.2010' }] }]
 
 /* ── Nəqliyyat ────────────────────────────────────────── */
 
@@ -61,15 +65,30 @@ const moreHomes: Home[] = [
 
 /* ── Gömrük ───────────────────────────────────────────── */
 
-export type Parcel = { id: string; shop: string; /** US dollars. */ price: number; items: number; status: HubStatus; declared: boolean; href: string }
+export type Parcel = {
+  id: string
+  shop: string
+  /** US dollars. */
+  price: number
+  items: number
+  status: HubStatus
+  declared: boolean
+  href: string
+  /** Tracking facts, shown on Ana səhifə when this is the only parcel. */
+  facts: HubFact[]
+}
 
 const onTheWay: HubStatus = { label: 'Yoldadır', type: 'neutral-gray' }
 
 const allParcels: Parcel[] = [
-  { id: 'trendyol', shop: 'Trendyol', price: 62, items: 2, status: { label: 'Bəyan edilməyib', type: 'warning' }, declared: false, href: '#' },
-  { id: 'amazon', shop: 'Amazon', price: 45, items: 1, status: onTheWay, declared: true, href: '#' },
-  { id: 'ebay', shop: 'eBay', price: 28, items: 1, status: onTheWay, declared: true, href: '#' },
-  { id: 'iherb', shop: 'iHerb', price: 19, items: 3, status: onTheWay, declared: true, href: '#' },
+  { id: 'trendyol', shop: 'Trendyol', price: 62, items: 2, status: { label: 'Bəyan edilməyib', type: 'warning' }, declared: false, href: '#', facts: [
+    { label: 'İzləmə kodu', value: 'TY4823019956', copy: true },
+    { label: 'Çəki', value: '0,8 kq' },
+    { label: 'Anbara çatıb', value: '26.12.2026' },
+  ] },
+  { id: 'amazon', shop: 'Amazon', price: 45, items: 1, status: onTheWay, declared: true, href: '#', facts: [] },
+  { id: 'ebay', shop: 'eBay', price: 28, items: 1, status: onTheWay, declared: true, href: '#', facts: [] },
+  { id: 'iherb', shop: 'iHerb', price: 19, items: 3, status: onTheWay, declared: true, href: '#', facts: [] },
 ]
 
 /* ── Kartların məlumatı ───────────────────────────────── */
@@ -81,6 +100,8 @@ export function homeView(state: HomeState) {
     ...car,
     alert: i === 0 ? (state.arrest === 'var' ? arrested : undefined) : car.alert,
   }))
+
+  const family = state.family === '1' ? loneFamily : familyMembers
 
   const employment = employments[state.work]
 
@@ -103,12 +124,14 @@ export function homeView(state: HomeState) {
   const customs = { limit: 300, used: parcels.length ? 184 : 0, renewsOn: '01.01.2027', parcels }
 
   return {
+    family,
     cars,
     employment,
     homes: ownHomes,
     utilityDues,
     customs,
     cards: {
+      family: { subtitle: `${family.length} ailə üzvü` },
       transport: {
         id: 'neqliyyat',
         name: 'Nəqliyyat',

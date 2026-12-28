@@ -8,6 +8,8 @@ import { useSyncExternalStore } from 'react'
 export type HomeState = {
   /** How the cards load: as usual, stuck loading, all failed, or some of each. */
   load: 'adi' | 'yuklenir' | 'xeta' | 'qarisiq'
+  /** Relatives on the Ailə card (the citizen comes on top of them). */
+  family: '5' | '1'
   cars: '0' | '1' | '2' | '3' | '4'
   /** The first car is under arrest ("Həbsdədir"). */
   arrest: 'yox' | 'var'
@@ -42,6 +44,13 @@ export const homeSettings: Setting[] = [
       { value: 'xeta', label: 'Xəta' },
       { value: 'qarisiq', label: 'Qarışıq' },
     ],
+  },
+  {
+    key: 'family',
+    label: 'Ailə üzvü sayı',
+    param: 'aile',
+    card: 'kabinet-aile',
+    options: count('1', '5'),
   },
   { key: 'cars', label: 'Avtomobil sayı', param: 'avtomobil', card: 'kabinet-neqliyyat', options: count('0', '1', '2', '3', '4') },
   {
@@ -79,7 +88,7 @@ export const homeSettings: Setting[] = [
   { key: 'parcels', label: 'Bağlama sayı', param: 'baglama', card: 'kabinet-gomruk', options: count('0', '1', '2', '3', '4') },
 ]
 
-export const defaultHomeState: HomeState = { load: 'adi', cars: '2', arrest: 'yox', homes: '2', debts: 'var', work: 'isleyen', parcels: '2' }
+export const defaultHomeState: HomeState = { load: 'adi', family: '5', cars: '2', arrest: 'yox', homes: '2', debts: 'var', work: 'isleyen', parcels: '2' }
 
 function read(): HomeState {
   const params = new URLSearchParams(window.location.search)
