@@ -31,11 +31,11 @@
   }
 }
 
-/* Kateqoriyalar — one card per category, three in a row: accent icon on its tint, name, providers, count */
+/* Kateqoriyalar — one card per category, four in a row: accent icon on its tint, name, providers, count */
 .categories {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-4xs);
 }
 
 .categoriesHeader {
@@ -48,7 +48,7 @@
 
 .categoryGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-sm);
   margin: 0;
   padding: 0;
@@ -107,8 +107,54 @@
   outline-offset: 2px;
 }
 
+/* Digər kateqoriyalar: smaller cards under the nine, four in a row, 12 below them */
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-xl) 0;
+  list-style: none;
+}
+
+.moreCategory {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-3xl);
+  background: var(--color-surface-primary);
+  color: inherit;
+  text-decoration: none;
+}
+
+.moreIcon {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.moreName {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.moreCategory:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
 @media (hover: hover) {
-  .category:hover .categoryName {
+  .category:hover .categoryName,
+  .moreCategory:hover .moreName {
     color: var(--color-on-surface-quaternary);
   }
 }
@@ -116,6 +162,22 @@
 @media (max-width: 1023px) {
   .categoryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moreGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .moreGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xs);
+  }
+
+  .moreCategory {
+    gap: var(--space-2xs);
+    padding: var(--space-sm);
   }
 }
 

@@ -17,6 +17,7 @@ import { formatManat } from '../../../data/cabinet'
 import { historyHref } from '../../../data/history'
 import {
   bankCards,
+  morePaymentCategories,
   paymentCategories,
   payments,
   paymentsHref,
@@ -132,6 +133,7 @@ const SHOWN_TEMPLATES = 4
 function PayTab({ query }: { query: string }) {
   const shownTemplates = templates.filter((item) => matches(query, item.name, item.number))
   const shownCategories = paymentCategories.filter((item) => matches(query, item.label, item.providers))
+  const shownMore = morePaymentCategories.filter((item) => matches(query, item.label, item.providers))
   return (
     <>
       {shownTemplates.length > 0 && (
@@ -162,11 +164,12 @@ function PayTab({ query }: { query: string }) {
           </ul>
         </section>
       )}
-      {shownCategories.length > 0 && (
+      {(shownCategories.length > 0 || shownMore.length > 0) && (
         <section aria-labelledby="odenis-kateqoriyalar" className={s.categories}>
           <div className={s.categoriesHeader}>
             <PageTitle id="odenis-kateqoriyalar">Kateqoriyalar</PageTitle>
           </div>
+          {shownCategories.length > 0 && (
           <ul className={s.categoryGrid}>
             {shownCategories.map((item) => (
               <li key={item.id}>
@@ -183,6 +186,29 @@ function PayTab({ query }: { query: string }) {
               </li>
             ))}
           </ul>
+          )}
+          {/* The rest, smaller: four in a row, name and count */}
+          {shownMore.length > 0 && (
+            <ul className={s.moreGrid} aria-label="Digər kateqoriyalar">
+              {shownMore.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    className={s.moreCategory}
+                    style={{ '--accent': `var(--color-accent-${item.accent})`, '--tint': `var(${tintOf[item.accent]})` } as CSSProperties}
+                  >
+                    <span className={s.moreIcon} aria-hidden="true">
+                      <MaskIcon src={item.icon} size={20} />
+                    </span>
+                    <span className={s.categoryText}>
+                      <span className={s.moreName}>{item.label}</span>
+                      <span className={s.categoryCount}>{item.count}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
     </>

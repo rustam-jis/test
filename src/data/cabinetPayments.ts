@@ -8,6 +8,17 @@ import iconCap from '../assets/cabinet/icons/graduation-cap-24.svg'
 import iconReceipt from '../assets/cabinet/icons/receipt-text-24.svg'
 import iconWifi from '../assets/cabinet/icons/wifi-24.svg'
 import iconPhone from '../assets/cabinet/icons/smartphone-24.svg'
+import iconUmbrella from '../assets/cabinet/icons/umbrella-24.svg'
+import iconCarSide from '../assets/cabinet/icons/car-24.svg'
+import iconPill from '../assets/cabinet/icons/pill-bottle-24.svg'
+import iconBuilding from '../assets/cabinet/icons/building-2-24.svg'
+import iconUsers from '../assets/cabinet/icons/users-round-24.svg'
+import iconPackage from '../assets/cabinet/icons/package-24.svg'
+import iconScale from '../assets/cabinet/icons/scale-24.svg'
+import iconStamp from '../assets/cabinet/icons/stamp-24.svg'
+import iconCaptions from '../assets/cabinet/icons/captions-24.svg'
+import iconPlane from '../assets/cabinet/icons/plane-takeoff-24.svg'
+import iconWallet from '../assets/cabinet/icons/wallet-minimal-24.svg'
 import { cabinetBase } from '../lib/cabinetPath'
 import { aynaEmblem } from './cabinet'
 import { govLogos } from './homeV2'
@@ -65,6 +76,21 @@ export const paymentCategories: PaymentCategory[] = [
   { id: 'bank', label: 'Bank və kreditlər', providers: 'Kredit və kart borcu', count: '12 bank', icon: iconCard, accent: 'purple', href: '#' },
   { id: 'tehsil', label: 'Təhsil', providers: 'Universitet, kurs, imtahan', count: '9 qurum', icon: iconCap, accent: 'blue', href: '#' },
   { id: 'iane', label: 'İanə', providers: 'Fondlar və xeyriyyə', count: '7 fond', icon: iconHeart, accent: 'magenta', href: '#' },
+  { id: 'sigorta', label: 'Sığorta', providers: 'Avtomobil, əmlak, həyat', count: '8 şirkət', icon: iconUmbrella, accent: 'teal', href: '#' },
+  { id: 'neqliyyat', label: 'Nəqliyyat', providers: 'BakıKart, ödənişli yollar', count: '4 xidmət', icon: iconCarSide, accent: 'cyan', href: '#' },
+  { id: 'sehiyye', label: 'Səhiyyə', providers: 'Klinikalar, tibbi sığorta', count: '11 qurum', icon: iconPill, accent: 'red', href: '#' },
+]
+
+/** The rest, as small cards under the main twelve: icon, name and how many. */
+export const morePaymentCategories: PaymentCategory[] = [
+  { id: 'mtk', label: 'MTK', providers: 'Yaşayış kompleksləri, xidmət haqqı', count: '16 kompleks', icon: iconBuilding, accent: 'orange', href: '#' },
+  { id: 'sosial', label: 'Sosial sığorta', providers: 'DSMF, könüllü ödəmə', count: '2 ödəniş', icon: iconUsers, accent: 'green', href: '#' },
+  { id: 'gomruk', label: 'Gömrük', providers: 'Bağlama və gömrük rüsumu', count: '3 rüsum', icon: iconPackage, accent: 'orange', href: '#' },
+  { id: 'mehkeme', label: 'Məhkəmə', providers: 'Məhkəmə rüsumları', count: '6 rüsum', icon: iconScale, accent: 'purple', href: '#' },
+  { id: 'notariat', label: 'Notariat', providers: 'Notarial hərəkətlər', count: '9 xidmət', icon: iconStamp, accent: 'blue', href: '#' },
+  { id: 'abunelik', label: 'Abunəliklər', providers: 'Onlayn TV, musiqi, kitab', count: '10 xidmət', icon: iconCaptions, accent: 'magenta', href: '#' },
+  { id: 'turizm', label: 'Səyahət', providers: 'Aviabilet, tur, otel', count: '7 şirkət', icon: iconPlane, accent: 'cyan', href: '#' },
+  { id: 'e-pul', label: 'Pul kisələri', providers: 'e-pul, m10, Portmanat', count: '5 kisə', icon: iconWallet, accent: 'green', href: '#' },
 ]
 
 export const utilities: (Payee & { id: string; name: string; kind: string })[] = [
