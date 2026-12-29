@@ -20,10 +20,11 @@ export function PageTitle({ id, children }: { id: string; children: ReactNode })
 /**
  * Top of a first-level page without the greeting panel (Figma: Xidmətlər, Sənədlərim, Ödənişlər, Bildirişlər):
  * title-2, its actions on the right, the plain search 20 below; 32 to the content.
+ * `compact`: title-3 in a 40px row, as in the newer `kabinet / səhifə başlığı` (Ödənişlər).
  */
-export function PageIntro({ title, actions, children }: { title: string; actions?: ReactNode; children?: ReactNode }) {
+export function PageIntro({ title, actions, compact, children }: { title: string; actions?: ReactNode; compact?: boolean; children?: ReactNode }) {
   return (
-    <div className={s.intro}>
+    <div className={cx(s.intro, compact && s.compact)}>
       <header className={s.introHeader}>
         <h1 className={s.introTitle}>{title}</h1>
         {actions}
@@ -63,6 +64,26 @@ export function PageHeader({ links, title, status, action, loose }: { links: { l
           {status}
         </div>
         {action}
+      </div>
+    </header>
+  )
+}
+
+/**
+ * Figma `kabinet / səhifə başlığı` (715:6534), levels 2 and 3: breadcrumb, then title-3 with an optional line under it.
+ * It starts with the back button, or with `mark` (a 48px icon or logo) in its place. Used by Ödənişlər so far.
+ */
+export function PageHead({ links, title, subtitle, mark }: { links: { label: string; href: string }[]; title: string; subtitle?: string; mark?: ReactNode }) {
+  const parent = links[links.length - 1]
+  return (
+    <header className={s.head}>
+      <Breadcrumb links={links} current={title} />
+      <div className={s.headRow}>
+        {mark ?? <IconButton icon={arrowLeft} label={`Geri: ${parent.label}`} href={parent.href} className={s.back} />}
+        <div className={s.headText}>
+          <h1 className={s.headTitle}>{title}</h1>
+          {subtitle && <p className={s.headSubtitle}>{subtitle}</p>}
+        </div>
       </div>
     </header>
   )

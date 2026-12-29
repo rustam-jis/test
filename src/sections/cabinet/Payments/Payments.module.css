@@ -20,6 +20,11 @@
   align-items: stretch;
 }
 
+.pair > * {
+  display: flex;
+  flex-direction: column;
+}
+
 .pair:empty {
   display: none;
 }
@@ -192,7 +197,6 @@
   }
 }
 
-/* Şablonlarım — kit avatar 56, name and number centred, in one row */
 /* Şablonlarım — four white cards: payee logo, name, subscriber number, what is owed */
 .templateGrid {
   display: grid;
@@ -214,12 +218,6 @@
   background: var(--color-surface-primary);
   color: inherit;
   text-decoration: none;
-}
-
-/* The logo stands on the card itself, without the avatar's grey circle */
-.bareLogo.bareLogo {
-  border: 0;
-  background: none;
 }
 
 .templateText {
@@ -252,70 +250,8 @@
   outline-offset: 2px;
 }
 
-/* Kommunal — micro cards, four in a row (two on phones) */
-.utilityGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-sm);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.utility {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
-  height: 100%;
-  padding: var(--space-xl) var(--space-md);
-  border-radius: var(--radius-4xl);
-  background: var(--color-surface-primary);
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
-}
-
-.utility:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 2px;
-}
-
-/* The payee logo as a pictogram: a rounded square instead of the avatar circle */
-.pictogram.pictogram {
-  border-radius: var(--radius-3xl);
-}
-
-.utilityText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5xs);
-  min-width: 0;
-}
-
-.utilityName {
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-1-bold);
-  letter-spacing: var(--font-letter-spacing-dense);
-  transition: color 0.2s ease;
-}
-
-.utilityKind {
-  color: var(--color-on-surface-secondary);
-  font: var(--type-body-3);
-  letter-spacing: var(--font-letter-spacing-dense);
-}
-
-/* Kit .list_item_leading type=bank-card, size=medium */
-.bankCard {
-  flex-shrink: 0;
-  width: 40px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  box-shadow: inset 0 0 0 var(--stroke-2xs) rgb(0 0 0 / 0.08);
-}
-
 .addCard {
+  margin-top: auto;
   padding: var(--space-4xs) var(--space-md) var(--space-2xs);
 }
 
@@ -329,71 +265,15 @@
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
-.dialog {
-  width: min(480px, calc(100% - 32px));
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-4xl);
-  background: var(--color-surface-primary);
-}
-
-.dialog::backdrop {
-  background: rgb(0 0 0 / 0.6);
-}
-
-.dialogBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-xl);
-}
-
-/* Ödəniş detalı (Figma 533:4645): 24 / 32 below, 16 between blocks */
-.receiptBody {
+/* Ödəniş detalı (Figma 688:38708): 24 / 32 below, 16 between blocks */
+.receiptBody.receiptBody {
   gap: var(--space-md);
   padding-bottom: var(--space-2xl);
-}
-
-/* Kart parametrləri (Figma 533:4774): header padding 24 + list padding 8 under the title */
-.cardBody {
-  gap: var(--space-2xl);
-}
-
-.sheetCaption {
-  color: var(--color-on-surface-secondary);
-  font: var(--type-body-3);
-  letter-spacing: var(--font-letter-spacing-dense);
 }
 
 .sheetClose {
   display: flex;
   justify-content: flex-end;
-}
-
-.sheetHead {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.sheetTitle {
-  display: flex;
-  flex: 1 0 0;
-  flex-direction: column;
-  gap: var(--space-4xs);
-  min-width: 0;
-}
-
-.sheetHeading {
-  color: var(--color-on-surface-primary);
-  font: var(--type-heading-1);
-  letter-spacing: var(--font-letter-spacing-denser);
-}
-
-.caption {
-  color: var(--color-on-surface-secondary);
-  font: var(--type-caption-1);
 }
 
 .receipt {
@@ -438,7 +318,6 @@
 }
 
 @media (hover: hover) {
-  .utility:hover .utilityName,
   .templateCard:hover .templateName {
     color: var(--color-on-surface-quaternary);
   }
@@ -466,28 +345,522 @@
     border-radius: var(--radius-3xl);
   }
 
-  .utilityGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2xs);
-  }
-
-  .utility {
-    padding: var(--space-lg) var(--space-sm);
-    border-radius: var(--radius-3xl);
-  }
-
   .addCard {
     padding-right: var(--space-2xs);
     padding-left: var(--space-2xs);
   }
+}
 
-  .dialog {
-    width: 100%;
-    margin: auto 0 0;
-    border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+/* Kit avatar with initials: Body/body-1 in text/primary, with the ring of the logos */
+.monogram.monogram {
+  border: var(--stroke-2xs) solid var(--color-border-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1);
+}
+
+/* Bank card rows: 36 card + 16 above and below */
+.bankRows li > * {
+  min-height: 68px;
+}
+
+.skeletonText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+/* ── Tarixçə, Kartlar: 40 between blocks; Şablonlar: 32 around, 24 between ── */
+
+.days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  margin: var(--space-md) 0;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.dayTitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin: var(--space-2xs) 0;
+}
+
+/* ── Kommunal and its payment: 536 + 24 + 300 ──────────── */
+
+.headIcon {
+  display: grid;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  color: var(--color-accent-orange);
+}
+
+.headIconBrand {
+  color: var(--color-icon-brand);
+}
+
+.headLogo {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+}
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.mainColumn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sideColumn {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+/* Starts level with the providers' card, under their title */
+.belowTitle {
+  padding-top: 56px;
+}
+
+.sideCard,
+.help,
+.formCard,
+.summary,
+.success {
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.sideTitle {
+  padding: var(--space-xl) var(--space-xl) var(--space-2xs);
+}
+
+.plainRows {
+  padding: 0 var(--space-2xs) var(--space-2xs);
+}
+
+.plainRows.plainRows li + li {
+  /* Over the divider of ListItems */
+  border-top: 0;
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+
+.helpIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-tint);
+  color: var(--color-icon-brand);
+}
+
+.helpText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.helpTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+}
+
+.helpNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+
+.codeForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hint {
+  color: var(--color-on-surface-tertiary);
+  font: var(--type-caption-1);
+}
+
+/* Always in the page, so that the result is read out when it comes */
+.foundStatus:empty {
+  position: absolute;
+}
+
+.found {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+  box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-border-primary);
+}
+
+.foundTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.foundMark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--palette-green-alpha);
+}
+
+.foundFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.foundFacts > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xs);
+}
+
+.foundFacts dt {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+.foundFacts dd {
+  margin: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* The frame is a shadow, so choosing a row moves nothing */
+.method {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 72px;
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+  box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-border-primary);
+  cursor: pointer;
+}
+
+.methodOn {
+  box-shadow: inset 0 0 0 2px var(--color-brand-primary);
+}
+
+.method:has(:focus-visible) {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.methodText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.methodTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.methodNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.radioOn {
+  color: var(--color-brand-primary);
+}
+
+.radioOff {
+  color: var(--color-border-primary);
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  cursor: pointer;
+}
+
+.summary {
+  position: sticky;
+  top: var(--space-xl);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.facts dt {
+  flex-shrink: 0;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-2);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  text-align: right;
+}
+
+.facts .missing,
+.total .missing {
+  color: var(--color-on-surface-tertiary);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-lg);
+  border-top: var(--stroke-xs) solid var(--color-border-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.totalValue {
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  color: var(--color-on-surface-tertiary);
+  font: var(--type-caption-1);
+}
+
+/* ── Yeni kart ─────────────────────────────────────────── */
+
+.cardForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.cardFormRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* ── Ödəniş uğurla tamamlandı (Figma 705:3502) ─────────── */
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-3xl) var(--space-2xl) var(--space-2xl);
+}
+
+.successMark {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--palette-green-alpha);
+}
+
+.successText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  text-align: center;
+}
+
+.successTitle {
+  outline: none;
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.successAmount {
+  font: var(--type-title-1);
+  letter-spacing: var(--tracking-title-1);
+}
+
+.successNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.successFacts,
+.successActions {
+  width: min(520px, 100%);
+}
+
+.successFacts {
+  padding: var(--space-lg);
+  border-radius: var(--radius-3xl);
+  background: var(--color-surface-quaternary);
+}
+
+.successActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.successActions > * {
+  flex: 1 1 0;
+}
+
+@media (max-width: 1179px) {
+  .columns {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .dialogBody {
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
+  .mainColumn,
+  .sideColumn {
+    flex: none;
+  }
+
+  .belowTitle {
+    padding-top: 0;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .days,
+  .groups {
+    gap: var(--space-xl);
+    margin: 0;
+  }
+
+  .cardDay {
+    padding-inline: var(--space-2xs);
+  }
+
+  .formCard,
+  .help {
+    padding: var(--space-md);
+  }
+
+  .sideTitle {
+    padding: var(--space-md) var(--space-md) var(--space-4xs);
+  }
+
+  .success {
+    padding: var(--space-2xl) var(--space-md) var(--space-md);
+  }
+
+  .successActions {
+    flex-direction: column-reverse;
+  }
+
+  .successActions > * {
+    flex: none;
+  }
+}
+
+@media print {
+  .successActions {
+    display: none;
   }
 }

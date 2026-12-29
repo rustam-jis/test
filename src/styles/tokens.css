@@ -19,6 +19,7 @@
   --color-on-surface-tertiary: #b2b2b2;    /* text/tertiary */
   --color-on-surface-quaternary: #2d7ffa;  /* text/brand/default */
   --color-on-brand: #ffffff;               /* text/contrast */
+  --color-on-brand-disabled: #fcfdffb8;    /* text of regular/primary · state=disabled (not themed) */
   --color-brand-primary: #2d7ffa;          /* background/brand/default */
   --color-brand-pressed: #1b63ed;          /* background/brand/pressed — also used for hover (kit has no hover token) */
   --color-brand-tint: #e3edfc;             /* background/brand/tint/default */
@@ -95,6 +96,7 @@
 
   /* ── Radius / stroke ───────────────────────────────── */
   --radius-sm: 6px;
+  --radius-md: 8px;
   --radius-lg: 10px;
   --radius-xl: 12px;
   --radius-2xl: 16px;

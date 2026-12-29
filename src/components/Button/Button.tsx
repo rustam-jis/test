@@ -1,10 +1,13 @@
-import type { AnchorHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, MouseEventHandler, ReactNode } from 'react'
 import { cx } from '../../lib/cx'
 import { MaskIcon } from '../MaskIcon/MaskIcon'
 import s from './Button.module.css'
 
 type ButtonProps = {
-  href: string
+  /** A link; leave it out for a real button (`onClick`, or `type="submit"` in a form). */
+  href?: string
+  type?: 'button' | 'submit'
+  onClick?: MouseEventHandler<HTMLElement>
   children: ReactNode
   /** Kit icon, painted in the label colour. */
   iconLeft?: string
@@ -16,9 +19,9 @@ type ButtonProps = {
   /** Faded and not clickable (the link loses its href), e.g. "Ödə" with nothing selected. */
   disabled?: boolean
   className?: string
-} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'>
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children' | 'type' | 'onClick'>
 
-/** Kit `regular/primary` | `regular/secondary` button (sentiment=brand), rendered as a link. Hover = kit `state=hover`. */
+/** Kit `regular/primary` | `regular/secondary` button (sentiment=brand), a link or a button. Hover = kit `state=hover`. */
 export function Button({
   href,
   children,
@@ -28,29 +31,38 @@ export function Button({
   variant = 'primary',
   disabled,
   className,
+  type = 'button',
+  onClick,
   ...rest
 }: ButtonProps) {
   const iconSize = size === 'small' ? 16 : 20
-  return (
-    <a
-      href={disabled ? undefined : href}
-      role={disabled ? 'link' : undefined}
-      aria-disabled={disabled || undefined}
-      className={cx(
-        s.button,
-        size === 'small' && s.small,
-        size === 'large' && s.large,
-        variant === 'secondary' && s.secondary,
-        variant === 'contrast' && s.contrast,
-        variant === 'black' && s.black,
-        disabled && s.disabled,
-        className,
-      )}
-      {...rest}
-    >
+  const classes = cx(
+    s.button,
+    size === 'small' && s.small,
+    size === 'large' && s.large,
+    variant === 'secondary' && s.secondary,
+    variant === 'contrast' && s.contrast,
+    variant === 'black' && s.black,
+    disabled && (href === undefined ? s.off : s.disabled),
+    className,
+  )
+  const content = (
+    <>
       {iconLeft && <MaskIcon src={iconLeft} size={iconSize} />}
       <span>{children}</span>
       {iconRight && <MaskIcon src={iconRight} size={iconSize} />}
+    </>
+  )
+  if (href === undefined) {
+    return (
+      <button type={type} disabled={disabled} className={classes} onClick={onClick}>
+        {content}
+      </button>
+    )
+  }
+  return (
+    <a href={disabled ? undefined : href} role={disabled ? 'link' : undefined} aria-disabled={disabled || undefined} className={classes} onClick={onClick} {...rest}>
+      {content}
     </a>
   )
 }

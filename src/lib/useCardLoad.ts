@@ -25,6 +25,7 @@ const delays: Record<string, number> = {
   gomruk: 1600,
   kommunal: 1200,
   sigortalar: 1400,
+  odenisler: 700,
 }
 
 /** "Qarışıq" in the state panel: these fail, these keep loading, the rest arrive. */

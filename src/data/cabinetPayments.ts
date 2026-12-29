@@ -28,28 +28,44 @@ import { govLogos } from './homeV2'
 export const paymentsHref = `${cabinetBase}/odenisler`
 export const templatesHref = `${paymentsHref}/sablonlar`
 export const utilitiesHref = `${paymentsHref}/kommunal`
+export const paidHistoryHref = `${paymentsHref}/tarixce`
+export const cardsHref = `${paymentsHref}/kartlar`
+/** Dəstək mərkəzi has no page yet. */
+export const supportHref = '#'
 
 /** A payee's mark: a government logo, or initials for an operator without one in the kit. */
 export type Payee = { logo?: LogoLayer; initials?: string }
 
 const qaz: Payee = { logo: govLogos.azeriqaz }
-const isiq: Payee = { logo: govLogos.azerisiq }
+const isiq: Payee = { logo: govLogos.azerisiqRibbon }
 const su: Payee = { logo: govLogos.azersu }
 const din: Payee = { logo: govLogos.din }
 const ayna: Payee = { logo: aynaEmblem }
 const azercell: Payee = { initials: 'AZ' }
 
-export type Template = Payee & { id: string; name: string; group: string; title: string; number: string; debt?: number }
+export type Template = Payee & {
+  id: string
+  name: string
+  group: string
+  title: string
+  number: string
+  debt?: number
+  /** Kommunal: the provider it pays, in `utilities`. */
+  utility?: string
+}
 
 /** Şablonlarım — short name for the strip, full title for the Şablonlar page. */
 export const templates: Template[] = [
-  { id: 'qaz', name: 'Azəriqaz', title: 'Azəriqaz, Mənzil', group: 'Kommunal', number: '1234567890', debt: 34, ...qaz },
+  { id: 'qaz', name: 'Azəriqaz', title: 'Azəriqaz, Mənzil', group: 'Kommunal', number: '1234567890', debt: 34, utility: 'azeriqaz', ...qaz },
   { id: 'dyp', name: 'DYP cəriməsi', title: 'DYP cəriməsi', group: 'Digər', number: '10-AB-123', debt: 80, ...din },
-  { id: 'isiq', name: 'Azərişıq', title: 'Azərişıq, Mənzil', group: 'Kommunal', number: '9876543210', ...isiq },
-  { id: 'su', name: 'Azərsu', title: 'Azərsu, Mənzil', group: 'Kommunal', number: '5550123400', ...su },
+  { id: 'isiq', name: 'Azərişıq', title: 'Azərişıq, Mənzil', group: 'Kommunal', number: '9876543210', utility: 'azerisiq', ...isiq },
+  { id: 'su', name: 'Azərsu', title: 'Azərsu, Mənzil', group: 'Kommunal', number: '5550123400', utility: 'azersu', ...su },
   { id: 'ayna', name: 'AYNA cəriməsi', title: 'AYNA cəriməsi', group: 'Digər', number: 'AZ-2026-0451', ...ayna },
   { id: 'azercell', name: 'Azərcell', title: 'Azərcell', group: 'Mobil', number: '+994 50 123 45 67', ...azercell },
 ]
+
+/** Where a template is paid: Kommunal ones open the payment with the subscriber filled in; the rest have no page yet. */
+export const templateHref = (template: Template) => (template.utility ? `${utilitiesHref}/${template.utility}?sablon=${template.id}` : '#')
 
 export const templateGroups = ['Kommunal', 'Mobil', 'Digər']
 
@@ -93,28 +109,56 @@ export const morePaymentCategories: PaymentCategory[] = [
   { id: 'e-pul', label: 'Pul kisələri', providers: 'e-pul, m10, Portmanat', count: '5 kisə', icon: iconWallet, accent: 'green', href: '#' },
 ]
 
-export const utilities: (Payee & { id: string; name: string; kind: string })[] = [
-  { id: 'azerisiq', name: 'Azərişıq', kind: 'Elektrik enerjisi', ...isiq },
-  { id: 'azeriqaz', name: 'Azəriqaz İB', kind: 'Təbii qaz', ...qaz },
-  { id: 'adsea', name: 'ADSEA', kind: 'Su və kanalizasiya', ...su },
-  { id: 'istilik', name: 'Azəristiliktəchizat', kind: 'İstilik', ...qaz },
+export type Utility = Payee & {
+  id: string
+  name: string
+  kind: string
+  /** Under the name on the payment page. */
+  service: string
+  icon?: string
+}
+
+export const utilities: Utility[] = [
+  { id: 'azeriqaz', name: 'Azəriqaz İB', kind: 'Təbii qaz · Əhali və qeyri-əhali', service: 'Təbii qaz · Əhali', ...qaz },
+  { id: 'azerisiq', name: 'Azərişıq ASC', kind: 'Elektrik enerjisi', service: 'Elektrik enerjisi · Əhali', ...isiq },
+  { id: 'azersu', name: 'Azərsu ASC', kind: 'Su təchizatı və kanalizasiya', service: 'Su təchizatı · Əhali', ...su },
+  { id: 'istilik', name: 'Azəristiliktəchizat ASC', kind: 'İstilik təchizatı', service: 'İstilik təchizatı · Əhali', ...qaz },
+  { id: 'menzil', name: 'Mənzil-kommunal xidmətləri', kind: 'Lift, xidmət haqqı, MTK', service: 'Lift, xidmət haqqı, MTK', icon: iconBuilding },
 ]
 
-export type Payment = Payee & { id: string; name: string; date: string; time: string; amount: number; rrn: string; card: string }
+export type Subscriber = { code: string; name: string; address: string; tariff: string; debt: number }
+
+export const CODE_LENGTH = 10
+
+/** Demo answer of the provider: any 10-digit code is found, except all zeros. Replace with the provider's API. */
+export function findSubscriber(code: string, debt = 0): Subscriber | null {
+  if (code.length !== CODE_LENGTH || /^0+$/.test(code)) return null
+  return { code, name: 'Namiq M.', address: subscriberAddress, tariff: 'Əhali', debt }
+}
+
+export const subscriberAddress = 'Bakı ş., Nəsimi r-nu'
+
+/** `template`: what "Təkrar ödə" opens. */
+export type Payment = Payee & { template?: string; id: string; name: string; date: string; time: string; amount: number; rrn: string; card: string }
 
 /** Tarixçə — newest first, grouped by day. */
 export const payments: Payment[] = [
-  { id: 'p5', name: 'Azərişıq', date: '12 dekabr 2026', time: '21:00', amount: 18.3, rrn: '6345120987', card: 'Leobank **7789', ...isiq },
+  { id: 'p5', template: 'isiq', name: 'Azərişıq', date: '12 dekabr 2026', time: '21:00', amount: 18.3, rrn: '6345120987', card: 'Leobank **7789', ...isiq },
   { id: 'p4', name: 'AYNA cəriməsi', date: '12 dekabr 2026', time: '15:40', amount: 18, rrn: '1234567890', card: 'Leobank **7789', ...ayna },
-  { id: 'p3', name: 'Azəriqaz', date: '02 noyabr 2026', time: '10:20', amount: 24.6, rrn: '5521098734', card: 'Birbank **4938', ...qaz },
-  { id: 'p2', name: 'Azərsu', date: '02 noyabr 2026', time: '09:05', amount: 6.1, rrn: '4410987123', card: 'Birbank **4938', ...su },
+  { id: 'p3', template: 'qaz', name: 'Azəriqaz', date: '02 noyabr 2026', time: '10:20', amount: 24.6, rrn: '5521098734', card: 'Birbank **4938', ...qaz },
+  { id: 'p2', template: 'su', name: 'Azərsu', date: '02 noyabr 2026', time: '09:05', amount: 6.1, rrn: '4410987123', card: 'Birbank **4938', ...su },
   { id: 'p1', name: 'Azərcell', date: '02 noyabr 2026', time: '08:30', amount: 10, rrn: '3309876012', card: 'Yelobank **5312', ...azercell },
 ]
 
 export type BankCard = { id: string; bank: string; last4: string; color: string }
 
+export const newCardColor = 'linear-gradient(144deg, #9ac2ff -7%, #2d7ffa 103%)'
+
 export const bankCards: BankCard[] = [
   { id: 'leo', bank: 'Leobank', last4: '7789', color: '#1c1c1c' },
-  { id: 'bir', bank: 'Birbank', last4: '4938', color: '#ee3333' },
+  { id: 'bir', bank: 'Birbank', last4: '4938', color: '#ed3333' },
   { id: 'yelo', bank: 'Yelobank', last4: '5312', color: '#f2cc1a' },
 ]
+
+/** "Əsas kart" on the payment page (Figma 704:3446). */
+export const mainCard: BankCard = { id: 'esas', bank: 'Birbank Cashback', last4: '5678', color: newCardColor }

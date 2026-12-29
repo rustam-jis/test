@@ -1,0 +1,74 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  width: 421px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+}
+
+.circle {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: var(--stroke-xs) solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+}
+
+.done .circle {
+  border: 0;
+  background: var(--color-accent-green);
+}
+
+.active {
+  font: var(--type-body-2-bold);
+}
+
+.active .circle {
+  border-color: var(--color-brand-primary);
+  color: var(--color-on-surface-quaternary);
+}
+
+.todo {
+  color: var(--color-on-surface-tertiary);
+}
+
+.line {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--color-surface-primary);
+}
+
+.lineDone {
+  background: var(--color-brand-primary);
+}
+
+@media (max-width: 767px) {
+  .stepper {
+    width: 100%;
+  }
+
+  /* Still read out by screen readers */
+  .step:not(.active) .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

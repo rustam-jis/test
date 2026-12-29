@@ -25,20 +25,22 @@ type SkeletonRowsProps = {
   framed?: boolean
   /** Two cells in a row, without the right part (Ailə). */
   grid?: boolean
+  /** What the row ends and starts with: `amount` — avatar and a sum; `card` — bank card and a chevron. */
+  kind?: 'amount' | 'card'
 }
 
 /** Rows of a list on their way (Figma `kabinet / skelet · sətir`): 72 high like the kit list_item, so nothing moves when the data comes. */
-export function SkeletonRows({ rows, framed, grid }: SkeletonRowsProps) {
+export function SkeletonRows({ rows, framed, grid, kind }: SkeletonRowsProps) {
   return (
     <div aria-hidden="true" className={cx(framed && s.framed, grid && s.grid)}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className={s.row}>
-          <span className={cx(s.bar, s.avatar)} />
+          <span className={cx(s.bar, s.avatar, kind === 'card' && s.bankCard)} />
           <span className={s.text}>
             <Bar width="min(140px, 100%)" height={12} />
             <Bar width="min(96px, 80%)" />
           </span>
-          {!grid && <Bar width={64} height={24} />}
+          {!grid && (kind === 'card' ? <Bar width={20} height={20} /> : kind === 'amount' ? <Bar width={32} height={12} /> : <Bar width={64} height={24} />)}
         </div>
       ))}
     </div>

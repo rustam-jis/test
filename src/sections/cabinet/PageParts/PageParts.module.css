@@ -138,3 +138,57 @@
     font: var(--type-heading-1);
   }
 }
+
+/* 40 title row + 20 + 48 search + 34 to the content */
+.compact {
+  margin-bottom: var(--space-xs);
+}
+
+.compact .introHeader {
+  min-height: 40px;
+}
+
+.compact .introTitle {
+  font: var(--type-title-3);
+  letter-spacing: normal;
+}
+
+/* ── Page head · levels 2 and 3 (Figma 715:6534) ────────── */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+}
+
+.headText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.headTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-title-3);
+}
+
+.headSubtitle {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+@media (max-width: 767px) {
+  .head {
+    gap: var(--space-md);
+  }
+}

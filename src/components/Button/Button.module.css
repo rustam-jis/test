@@ -50,6 +50,14 @@
   pointer-events: none;
 }
 
+/* Kit regular/primary · state=disabled, on a real button */
+.off {
+  background: var(--color-brand-tint-pressed);
+  color: var(--color-on-brand-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* Kit state=hover reuses the pressed fill (no separate hover token in the kit). */
 @media (hover: hover) {
   .button:hover {

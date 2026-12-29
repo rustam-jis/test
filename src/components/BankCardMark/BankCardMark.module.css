@@ -1,0 +1,35 @@
+.card {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+
+.chip,
+.digits > span {
+  background: #fcfdff33;
+}
+
+.chip {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.digits {
+  position: absolute;
+  top: 25px;
+  left: 7px;
+  display: flex;
+  gap: 2px;
+}
+
+.digits > span {
+  width: 7px;
+  height: 4px;
+  border-radius: 4px;
+}

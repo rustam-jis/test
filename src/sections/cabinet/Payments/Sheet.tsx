@@ -1,0 +1,44 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import closeIcon from '../../../assets/icons/close.svg'
+import { IconButton } from '../../../components/IconButton/IconButton'
+import { cx } from '../../../lib/cx'
+import s from './Sheet.module.css'
+
+/** A dialog on desktop, a sheet from the bottom on phones. `label` — id of its title. */
+export function Sheet({ open, label, onClose, className, children }: { open: boolean; label: string; onClose: () => void; className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={label}
+      className={s.dialog}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <div className={cx(s.body, className)}>{children}</div>
+    </dialog>
+  )
+}
+
+/** Title, a line under it and the close button. */
+export function SheetHead({ id, title, caption, onClose }: { id: string; title: string; caption: string; onClose: () => void }) {
+  return (
+    <div className={s.head}>
+      <div className={s.title}>
+        <h2 id={id} className={s.heading}>
+          {title}
+        </h2>
+        <span className={s.caption}>{caption}</span>
+      </div>
+      <IconButton icon={closeIcon} label="Bağla" bg="gray" onClick={onClose} />
+    </div>
+  )
+}

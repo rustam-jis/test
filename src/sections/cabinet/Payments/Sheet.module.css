@@ -1,0 +1,58 @@
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Header padding 24 + body padding 8 between the title and the content */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-xl);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  min-width: 0;
+}
+
+.heading {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.caption {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+@media (max-width: 767px) {
+  .dialog {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+  }
+
+  .body {
+    padding: var(--space-lg) var(--space-md) var(--space-xl);
+  }
+}

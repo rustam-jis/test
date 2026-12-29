@@ -35,6 +35,12 @@
   height: 40px;
 }
 
+.bankCard.bankCard {
+  width: 48px;
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+
 .row {
   display: flex;
   align-items: center;
