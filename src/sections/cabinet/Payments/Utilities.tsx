@@ -1,8 +1,7 @@
-import arrowRight from '../../../assets/icons/arrow-right-16.svg'
-import headphones from '../../../assets/cabinet/icons/headphones-24.svg'
+import headset from '../../../assets/cabinet/icons/headset-24.svg'
 import lightbulb from '../../../assets/cabinet/icons/lightbulb-28.svg'
+import { AskRow, AskRows } from '../../../components/AskRow/AskRow'
 import { Button } from '../../../components/Button/Button'
-import { GovAiRow } from '../../../components/GovAiRow/GovAiRow'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
@@ -12,6 +11,7 @@ import { cx } from '../../../lib/cx'
 import { usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
 import { PayeeMark, paymentsCrumb } from './PaidHistory'
+import { ReceiptHint } from './ReceiptHint'
 import s from './Payments.module.css'
 
 /** Ödənişlər › Kommunal (Figma 688:38172): the providers; saved subscriber codes and help beside them. */
@@ -80,19 +80,17 @@ export function UtilitiesView() {
             </div>
           </section>
           <section aria-labelledby="abonent-kodu-komek" className={s.help}>
-            <span className={s.helpIcon}>
-              <MaskIcon src={headphones} size={24} />
-            </span>
             <div className={s.helpText}>
               <h2 id="abonent-kodu-komek" className={s.helpTitle}>
                 Abonent kodunu tapa bilmirsiniz?
               </h2>
               <p className={s.helpNote}>Abonent kodu kommunal qəbzin yuxarı hissəsində qeyd olunur.</p>
             </div>
-            <GovAiRow href={govAiHref} title="GovAI-dan soruşun" note="Kodu birlikdə tapaq" />
-            <Button href={supportHref} variant="secondary" size="small" iconRight={arrowRight}>
-              Dəstək mərkəzi
-            </Button>
+            <ReceiptHint />
+            <AskRows>
+              <AskRow href={govAiHref} title="GovAI-dan soruşun" note="Kodu birlikdə tapaq" />
+              <AskRow href={supportHref} icon={headset} title="Dəstək mərkəzi" note="Kodu birlikdə tapaq" />
+            </AskRows>
           </section>
         </div>
       </div>

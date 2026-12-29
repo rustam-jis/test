@@ -493,19 +493,8 @@
 .help {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
+  gap: var(--space-xl);
   padding: var(--space-lg);
-}
-
-.helpIcon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--color-brand-tint);
-  color: var(--color-icon-brand);
 }
 
 .helpText {

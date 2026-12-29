@@ -1,0 +1,329 @@
+/* The bill is a drawing: its sizes and small type are the picture's own, not the type scale.
+   The styles below are the still picture (code marked); the animations replace them when motion is allowed. */
+.frame {
+  position: relative;
+  height: 182px;
+  overflow: hidden;
+  border: var(--stroke-xs) solid var(--color-border-primary-pressed);
+  border-radius: var(--radius-2xl);
+  background: var(--color-brand-tint);
+}
+
+.receipt {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 220px;
+  height: 300px;
+  margin-left: -110px;
+  color: var(--color-on-surface-primary);
+  font: var(--font-weight-regular) 10px / normal var(--font-family-sans);
+  white-space: nowrap;
+}
+
+.receipt > *,
+.rest > * {
+  position: absolute;
+}
+
+/* 20 of shadow around the sheet */
+.paper {
+  top: -14px;
+  left: -20px;
+  max-width: none;
+}
+
+.name {
+  top: 14px;
+  left: 16px;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.month {
+  top: 16px;
+  right: 16px;
+  color: var(--color-on-surface-secondary);
+}
+
+.dashes {
+  left: 16px;
+}
+
+.mark {
+  top: 50px;
+  left: 6px;
+  width: 208px;
+  height: 48px;
+  border: 2px solid var(--color-brand-primary);
+  border-radius: var(--radius-lg);
+}
+
+.wave {
+  opacity: 0;
+}
+
+.highlight {
+  background: var(--color-brand-tint);
+}
+
+.codeLabel {
+  top: 56px;
+  left: 16px;
+  color: var(--color-on-surface-secondary);
+}
+
+.code {
+  top: 70px;
+  left: 16px;
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.rest {
+  inset: 0;
+  opacity: 0.2;
+}
+
+.row {
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-on-surface-secondary);
+}
+
+.value {
+  color: var(--color-on-surface-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.totalLabel {
+  top: 240px;
+  left: 16px;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.total {
+  top: 238px;
+  right: 16px;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+}
+
+.barcode {
+  top: 266px;
+  left: 16px;
+}
+
+.tip {
+  top: 104px;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tipArrow {
+  margin-bottom: -1px;
+}
+
+.pill {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt {
+    animation: zoom 6s linear infinite;
+  }
+
+  .wave {
+    animation:
+      wave-fade 6s linear infinite,
+      wave-grow 6s linear infinite;
+  }
+
+  .highlight {
+    animation:
+      mark-fade 6s linear infinite,
+      mark-settle 6s linear infinite;
+  }
+
+  .rest {
+    animation: rest-dim 6s linear infinite;
+  }
+
+  .tip {
+    animation:
+      tip-fade 6s linear infinite,
+      tip-rise 6s linear infinite;
+  }
+}
+
+/* Times and curves as in Figma (one shared 6s timeline) */
+@keyframes zoom {
+  0%,
+  95%,
+  100% {
+    transform: translateY(-75px) scale(0.55);
+  }
+
+  13.333% {
+    transform: translateY(-75px) scale(0.55);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  28.333% {
+    transform: translateY(0) scale(1);
+  }
+
+  81.667% {
+    transform: translateY(0) scale(1);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+
+@keyframes wave-fade {
+  0%,
+  36.667%,
+  51.667%,
+  55%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+
+  37.5%,
+  55.833% {
+    opacity: 0.5;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes wave-grow {
+  0% {
+    transform: scale(1);
+  }
+
+  36.667%,
+  55% {
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+
+  51.667% {
+    transform: scale(1.048077, 1.208333);
+    animation-timing-function: step-end;
+  }
+
+  70%,
+  100% {
+    transform: scale(1.048077, 1.208333);
+  }
+}
+
+@keyframes mark-fade {
+  0%,
+  83.333%,
+  100% {
+    opacity: 0;
+  }
+
+  26.667% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+
+  32.5% {
+    opacity: 1;
+  }
+
+  78.333% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes mark-settle {
+  0% {
+    transform: scale(1.08);
+  }
+
+  26.667% {
+    transform: scale(1.08);
+    animation-timing-function: ease-out;
+  }
+
+  33.333%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rest-dim {
+  0%,
+  85%,
+  100% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+
+  33.333% {
+    opacity: 0.2;
+  }
+
+  78.333% {
+    opacity: 0.2;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes tip-fade {
+  0%,
+  82.5%,
+  100% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  78.333% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes tip-rise {
+  0% {
+    transform: translateY(8px);
+  }
+
+  35% {
+    transform: translateY(8px);
+    animation-timing-function: ease-out;
+  }
+
+  40.833%,
+  100% {
+    transform: translateY(0);
+  }
+}
