@@ -1,16 +1,9 @@
 .stepper {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  width: 168px;
-  max-width: 100%;
-  letter-spacing: var(--font-letter-spacing-dense);
-}
-
-.row {
-  display: flex;
   align-items: center;
   gap: var(--space-2xs);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
 }
 
 .count {
@@ -20,7 +13,7 @@
 }
 
 .bar {
-  flex: 1 1 0;
+  flex: 0 0 96px;
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-full);
@@ -49,9 +42,9 @@
   }
 }
 
-/* The kit's own width: fills the container on phones */
+/* On phones the bar takes the free width of the row */
 @media (max-width: 767px) {
-  .stepper {
-    width: 100%;
+  .bar {
+    flex: 1 1 0;
   }
 }
