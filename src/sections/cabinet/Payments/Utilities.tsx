@@ -2,11 +2,13 @@ import headset from '../../../assets/cabinet/icons/headset-24.svg'
 import lightbulb from '../../../assets/cabinet/icons/lightbulb-28.svg'
 import { AskRow, AskRows } from '../../../components/AskRow/AskRow'
 import { Button } from '../../../components/Button/Button'
+import { GovAiAssistant } from '../../../components/GovAi/GovAiAssistant'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { formatManat } from '../../../data/cabinet'
-import { govAiHref, supportHref, templateHref, utilities, utilitiesHref } from '../../../data/cabinetPayments'
+import { supportHref, templateHref, utilities, utilitiesHref } from '../../../data/cabinetPayments'
+import { askHref } from '../../../data/govAi'
 import { cx } from '../../../lib/cx'
 import { usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
@@ -88,12 +90,13 @@ export function UtilitiesView() {
             </div>
             <ReceiptHint />
             <AskRows>
-              <AskRow href={govAiHref} title="GovAI-dan soruşun" note="Kodu birlikdə tapaq" />
+              <AskRow href={askHref('abonent-kodu')} title="GovAI-dan soruşun" note="Kodu birlikdə tapaq" />
               <AskRow href={supportHref} icon={headset} title="Dəstək mərkəzi" note="Kodu birlikdə tapaq" />
             </AskRows>
           </section>
         </div>
       </div>
+      <GovAiAssistant section="kommunal" />
     </>
   )
 }

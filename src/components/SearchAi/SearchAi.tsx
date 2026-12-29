@@ -3,8 +3,13 @@ import searchIcon from '../../assets/icons/search.svg'
 import micIcon from '../../assets/icons/mic.svg'
 import closeIcon from '../../assets/icons/close.svg'
 import { answerFor, defaultRecentSearches, popularSearches, searchCatalog } from '../../data/search'
+import { cabinetRecentSearches } from '../../data/cabinetSearch'
+import { govAiHref } from '../../data/govAi'
 import { cx } from '../../lib/cx'
+import { askGovAi } from '../../lib/govAi'
+import { GovAiOrb } from '../GovAi/GovAiOrb'
 import { MaskIcon } from '../MaskIcon/MaskIcon'
+import { CabinetPanel } from './CabinetPanel'
 import { FocusView, ResultView, TypingView } from './SearchPanel'
 import s from './SearchAi.module.css'
 
@@ -21,7 +26,7 @@ export type SearchChip = {
 
 type SearchAiProps = {
   chips?: Array<string | SearchChip>
-  /** `page` (default): centred, 792 wide; `cabinet`: fills its column, chips start on the left. */
+  /** `page` (default): centred, 792 wide; `cabinet` (kit `search / GovAI`): fills its column with the GovAI button beside the field, asks in the GovAI chat, chips start on the left. */
   layout?: 'page' | 'cabinet'
   placeholder?: string
   onSearch?: (query: string) => void
@@ -29,22 +34,27 @@ type SearchAiProps = {
 
 type Mode = 'closed' | 'focus' | 'typing' | 'result'
 
-const RECENT_KEY = 'mygov-recent-searches'
-const RECENT_MAX = 3
+/** Searches kept for each place, and what stands there before the first one. */
+const recentOf = {
+  page: { key: 'mygov-recent-searches', max: 3, defaults: defaultRecentSearches },
+  cabinet: { key: 'mygov-kabinet-recent-searches', max: 6, defaults: cabinetRecentSearches },
+}
+type Place = keyof typeof recentOf
 
-function loadRecent(): string[] {
+function loadRecent(place: Place): string[] {
+  const { key, max, defaults } = recentOf[place]
   try {
-    const stored = JSON.parse(localStorage.getItem(RECENT_KEY) ?? 'null')
-    if (Array.isArray(stored)) return stored.filter((x): x is string => typeof x === 'string').slice(0, RECENT_MAX)
+    const stored = JSON.parse(localStorage.getItem(key) ?? 'null')
+    if (Array.isArray(stored)) return stored.filter((x): x is string => typeof x === 'string').slice(0, max)
   } catch {
     /* storage unavailable or corrupt — fall back to the defaults */
   }
-  return defaultRecentSearches
+  return defaults
 }
 
-function saveRecent(items: string[]) {
+function saveRecent(place: Place, items: string[]) {
   try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(items))
+    localStorage.setItem(recentOf[place].key, JSON.stringify(items))
   } catch {
     /* storage unavailable (private mode) */
   }
@@ -61,7 +71,7 @@ export function SearchAi({ chips = [], layout = 'page', placeholder = 'Xidmət, 
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [asked, setAsked] = useState<string | null>(null)
-  const [recent, setRecent] = useState(loadRecent)
+  const [recent, setRecent] = useState(() => loadRecent(layout))
   const rootRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -84,16 +94,27 @@ export function SearchAi({ chips = [], layout = 'page', placeholder = 'Xidmət, 
 
   const updateRecent = (next: string[]) => {
     setRecent(next)
-    saveRecent(next)
+    saveRecent(layout, next)
+  }
+
+  const remember = (q: string) => updateRecent([q, ...recent.filter((r) => !same(r, q))].slice(0, recentOf[layout].max))
+
+  const cabinet = layout === 'cabinet'
+  /** The GovAI button and row: with something written it is asked at once, otherwise the chat opens empty. */
+  const openGovAi = () => {
+    if (!trimmed) return window.location.assign(govAiHref)
+    remember(trimmed)
+    askGovAi(trimmed)
   }
 
   const ask = (value = trimmed) => {
     const q = value.trim()
     if (!q) return
+    if (cabinet) return openGovAi()
     setQuery(q)
     setAsked(q)
     setOpen(true)
-    updateRecent([q, ...recent.filter((r) => !same(r, q))].slice(0, RECENT_MAX))
+    remember(q)
     onSearch?.(q)
     inputRef.current?.focus()
   }
@@ -156,46 +177,56 @@ export function SearchAi({ chips = [], layout = 'page', placeholder = 'Xidmət, 
   }
 
   const announcement =
-    mode === 'typing' ? `${results.total} nəticə` : mode === 'result' ? 'Süni intellekt cavabı göstərilir' : ''
+    mode === 'typing' && !cabinet ? `${results.total} nəticə` : mode === 'result' ? 'Süni intellekt cavabı göstərilir' : ''
 
   return (
-    <form ref={rootRef} role="search" className={cx(s.root, layout === 'cabinet' && s.cabinet)} data-state={mode} onSubmit={submit} onKeyDown={onKeyDown} onBlur={onBlur}>
+    <form ref={rootRef} role="search" className={cx(s.root, cabinet && s.cabinet)} data-state={mode} onSubmit={submit} onKeyDown={onKeyDown} onBlur={onBlur}>
       <div className={s.combo}>
-        <div className={s.fieldWrap}>
-          <span aria-hidden="true" className={s.glowColor} />
-          <span aria-hidden="true" className={s.glowWhite} />
-          <div className={s.field}>
-            <MaskIcon src={searchIcon} size={24} className={s.searchIcon} />
-            <input
-              ref={inputRef}
-              type="search"
-              role="combobox"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              aria-controls={panelId}
-              aria-autocomplete="list"
-              autoComplete="off"
-              enterKeyHint="search"
-              className={s.input}
-              placeholder={placeholder}
-              aria-label="Xidmət və ya sənəd axtar"
-              value={query}
-              onFocus={() => setOpen(true)}
-              onClick={() => setOpen(true)}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setOpen(true)
-              }}
-            />
-            {trimmed && (
-              <button type="button" className={s.clear} aria-label="Sorğunu təmizlə" onClick={clear}>
-                <MaskIcon src={closeIcon} size={20} />
-              </button>
-            )}
-            <button type="button" className={s.mic} aria-label="Səslə axtar">
-              <MaskIcon src={micIcon} size={20} />
-            </button>
+        <div className={s.fieldRow}>
+          <div className={s.fieldWrap}>
+            <span aria-hidden="true" className={s.glowColor} />
+            <span aria-hidden="true" className={s.glowWhite} />
+            <div className={s.field}>
+              <MaskIcon src={searchIcon} size={24} className={s.searchIcon} />
+              <input
+                ref={inputRef}
+                type="search"
+                role="combobox"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls={panelId}
+                aria-autocomplete="list"
+                autoComplete="off"
+                enterKeyHint="search"
+                className={s.input}
+                placeholder={placeholder}
+                aria-label="Xidmət və ya sənəd axtar"
+                value={query}
+                onFocus={() => setOpen(true)}
+                onClick={() => setOpen(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setOpen(true)
+                }}
+              />
+              {trimmed && (
+                <button type="button" className={s.clear} aria-label="Sorğunu təmizlə" onClick={clear}>
+                  <MaskIcon src={closeIcon} size={20} />
+                </button>
+              )}
+              {!cabinet && (
+                <button type="button" className={s.mic} aria-label="Səslə axtar">
+                  <MaskIcon src={micIcon} size={20} />
+                </button>
+              )}
+            </div>
           </div>
+          {cabinet && (
+            <button type="button" className={s.govAi} aria-label={trimmed ? `“${trimmed}” barədə GovAI-dan soruş` : 'GovAI-ı aç'} onClick={openGovAi}>
+              <GovAiOrb size={28} contrast />
+              <span className={s.govAiName}>GovAI</span>
+            </button>
+          )}
         </div>
 
         <div
@@ -207,10 +238,11 @@ export function SearchAi({ chips = [], layout = 'page', placeholder = 'Xidmət, 
           className={s.panel}
           hidden={mode === 'closed'}
         >
-          {mode === 'focus' && (
+          {cabinet && mode !== 'closed' && <CabinetPanel query={trimmed} recent={recent} onPick={pick} onAsk={openGovAi} onOpen={() => remember(trimmed)} />}
+          {!cabinet && mode === 'focus' && (
             <FocusView recent={recent} popular={popularSearches} onPick={pick} onRemove={removeRecent} />
           )}
-          {mode === 'typing' && <TypingView query={trimmed} results={results} onAsk={() => ask()} />}
+          {!cabinet && mode === 'typing' && <TypingView query={trimmed} results={results} onAsk={() => ask()} />}
           {mode === 'result' && answer && asked && <ResultView key={asked} answer={answer} total={results.total} />}
         </div>
       </div>

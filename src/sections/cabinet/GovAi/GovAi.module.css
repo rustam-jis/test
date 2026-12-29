@@ -1,0 +1,799 @@
+/* As tall as the window without the 24 above and below it (Figma `iş sahəsi`, 904 of 952) */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-height: calc(100dvh - 2 * var(--space-xl));
+}
+
+/* A running chat takes exactly the window: the thread scrolls, the field stays */
+.talking {
+  height: calc(100dvh - 2 * var(--space-xl));
+}
+
+/* ── Başlıq ────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.title {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.exitName {
+  white-space: pre;
+}
+
+/* ── Boş söhbət ────────────────────────────────────────── */
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  margin-top: auto;
+  padding: var(--space-xl) 0 var(--space-2xs);
+  text-align: center;
+}
+
+.writing .greeting {
+  flex: 1 1 auto;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.hello {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.prompt {
+  margin-top: var(--space-4xs);
+  color: var(--color-on-surface-primary);
+  font: var(--type-title-1);
+  letter-spacing: var(--tracking-title-1);
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: calc(-1 * var(--space-4xs));
+}
+
+/* Kit `chips` type=white, medium and small */
+.starter,
+.source {
+  display: block;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-primary);
+  box-shadow: inset 0 0 0 var(--stroke-2xs) var(--color-border-primary);
+  color: var(--color-on-surface-primary);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transition: box-shadow 120ms ease;
+}
+
+.starter {
+  padding: var(--space-2xs) var(--space-md);
+  font: var(--type-body-2-bold);
+}
+
+.source {
+  padding: var(--space-3xs) var(--space-sm);
+  font: var(--type-body-3);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-2xs) 0 auto;
+}
+
+.groupTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.taskList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-md);
+}
+
+.taskText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+}
+
+.warning {
+  flex-shrink: 0;
+  margin-top: calc(-1 * var(--space-sm));
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+  text-align: center;
+}
+
+/* ── Söhbət ────────────────────────────────────────────── */
+
+.thread {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-height: 0;
+  /* Room for the focus rings, which the scroll box would cut */
+  margin: calc(-1 * var(--space-2xs)) calc(-1 * var(--space-4xs));
+  padding: var(--space-2xs) var(--space-4xs);
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(transparent, #000 var(--space-2xs), #000 calc(100% - var(--space-xl)), transparent);
+}
+
+.thread::after {
+  flex: 0 0 var(--space-2xs);
+  content: '';
+}
+
+.thread:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-4xl);
+}
+
+/* Kit `GovAI / message` */
+.question {
+  flex-shrink: 0;
+  align-self: flex-end;
+  max-width: 80%;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.answer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.content,
+.thinking {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.content {
+  gap: var(--space-md);
+  padding-top: var(--space-4xs);
+}
+
+.thinking {
+  gap: var(--space-5xs);
+  padding-top: var(--space-3xs);
+}
+
+.thinkingTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.thinkingNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.answerText,
+.steps {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+
+.bill {
+  width: min(300px, 100%);
+}
+
+/* White card with an icon plate, two lines and what stands on the right: a service, a result, a chat */
+.card {
+  border-radius: var(--radius-3xl);
+  background: var(--color-surface-primary);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 72px;
+  padding: var(--space-md);
+}
+
+.rowIcon {
+  --tint: var(--color-brand-tint);
+  --accent: var(--color-icon-brand);
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: var(--space-xs);
+  border-radius: var(--radius-xl);
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.green {
+  --tint: var(--palette-green-alpha);
+  --accent: var(--color-accent-green);
+}
+
+.orange {
+  --tint: var(--palette-orange-alpha);
+  --accent: var(--color-accent-orange);
+}
+
+.red {
+  --tint: var(--palette-red-alpha);
+  --accent: var(--color-accent-red);
+}
+
+.purple {
+  --tint: var(--palette-purple-alpha);
+  --accent: var(--color-accent-purple);
+}
+
+.rowText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: color 0.2s ease;
+}
+
+.rowNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.rowChevron {
+  color: var(--color-icon-secondary);
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.offerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.offerTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+}
+
+.offerNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+/* regular/secondary on a white card without its tint, as in the kit offer */
+.plain.plain:not(:hover) {
+  background: transparent;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.sourcesLabel {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.feedback {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.feedback button {
+  position: relative;
+  display: flex;
+  border-radius: var(--radius-sm);
+  color: var(--color-icon-secondary);
+}
+
+/* 36 to press around the 20px icon */
+.feedback button::after {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+
+.feedback button[aria-pressed='true'] {
+  color: var(--color-icon-brand);
+}
+
+/* ── Müraciət kartı ────────────────────────────────────── */
+
+.request {
+  padding: var(--space-2xs);
+  border-radius: var(--radius-4xl);
+}
+
+.requestHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.requestTitle {
+  min-width: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.fact dt {
+  flex: 0 0 200px;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+.fact dd {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+}
+
+.choice {
+  margin: var(--space-4xs) 0 var(--space-4xs) calc(-1 * var(--space-md));
+}
+
+.choice > button {
+  max-width: 100%;
+}
+
+.safe {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.requestButtons {
+  padding: var(--space-md) var(--space-2xs) var(--space-2xs);
+}
+
+/* ── Söhbət tarixçəsi ──────────────────────────────────── */
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Chips of the design: body-2 */
+.tools [role='tab'] {
+  font: var(--type-body-2-bold);
+}
+
+.groups {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.groups > .groupTitle {
+  margin-bottom: calc(-1 * var(--space-sm));
+}
+
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.chat {
+  position: relative;
+}
+
+/* Its menu goes over the rows below */
+.chatOpen {
+  z-index: 2;
+}
+
+.chatLink::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-3xl);
+  content: '';
+}
+
+.chatLink:focus-visible {
+  outline: none;
+}
+
+.chatLink:focus-visible::after {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.chatMeta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.chatTime {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+  white-space: nowrap;
+}
+
+.menuRoot {
+  position: relative;
+  z-index: 1;
+}
+
+.menuButton {
+  display: flex;
+  margin: calc(-1 * var(--space-2xs));
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
+  color: var(--color-icon-primary);
+}
+
+/* Kit `GovAI / chat menu` */
+.menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--space-md));
+  right: calc(-1 * var(--space-md));
+  width: 200px;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 0 0 var(--stroke-2xs) var(--color-border-primary);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-lg);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  text-align: left;
+}
+
+.menu button:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu .menuDanger {
+  color: var(--color-negative);
+}
+
+.dialogText,
+.emptyText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.dialogTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-1);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
+.dialogNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+  overflow-wrap: anywhere;
+}
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.dialogButtons {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.dialogButtons > * {
+  flex: 1 1 0;
+}
+
+.empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) 0;
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .starter:hover,
+  .source:hover {
+    box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-brand-primary);
+  }
+
+  .task:hover .rowTitle,
+  .rowLink:hover .rowTitle,
+  .chatLink:hover {
+    color: var(--color-on-surface-quaternary);
+  }
+
+  .feedback button:hover {
+    color: var(--color-icon-brand);
+  }
+
+  .menuButton:hover {
+    background: var(--color-surface-quaternary);
+  }
+
+  .menu button:hover {
+    background: var(--color-surface-quaternary);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content > * {
+    animation: appear 0.35s ease-out both;
+  }
+
+  .thinkingTitle {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-md);
+    min-height: calc(100dvh - 2 * var(--space-md));
+  }
+
+  .talking {
+    height: calc(100dvh - 2 * var(--space-md));
+  }
+
+  .header {
+    gap: var(--space-2xs);
+  }
+
+  .title {
+    font: var(--type-heading-2);
+  }
+
+  .exitName {
+    display: none;
+  }
+
+  .header a > span::first-letter {
+    text-transform: uppercase;
+  }
+
+  .greeting {
+    gap: var(--space-xl);
+  }
+
+  .prompt {
+    font: var(--type-title-2);
+    letter-spacing: var(--tracking-title-2);
+  }
+
+  .taskList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xs);
+  }
+
+  .task {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .warning {
+    margin-top: calc(-1 * var(--space-3xs));
+  }
+
+  .question {
+    max-width: 88%;
+  }
+
+  /* The answer takes the full width, the orb above it */
+  .answer {
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .content,
+  .thinking {
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .content .row {
+    flex-wrap: wrap;
+  }
+
+  .rowAction {
+    flex: 1 0 100%;
+  }
+
+  .offer {
+    padding: var(--space-md);
+  }
+
+  .requestHead,
+  .fact,
+  .safe {
+    padding-right: var(--space-2xs);
+    padding-left: var(--space-2xs);
+  }
+
+  .fact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5xs);
+    padding-block: var(--space-xs);
+  }
+
+  .fact dt,
+  .fact dd {
+    flex: none;
+  }
+
+  .choice {
+    margin-left: 0;
+  }
+
+  .safe {
+    padding-inline: var(--space-sm);
+  }
+
+  .requestButtons {
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+
+  .buttons > * {
+    flex: 1 1 auto;
+  }
+
+  /* Status and time go under the text */
+  .chat {
+    flex-wrap: wrap;
+    row-gap: var(--space-2xs);
+  }
+
+  .chatMeta {
+    order: 1;
+    flex: 1 0 100%;
+    padding-left: calc(40px + var(--space-sm));
+  }
+
+  .menuRoot {
+    align-self: flex-start;
+  }
+}

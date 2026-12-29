@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import chevronRight from '../../assets/icons/chevron-right.svg'
-import orb from '../../assets/icons/govai-orb-40.svg'
+import { GovAiOrb } from '../GovAi/GovAiOrb'
 import { MaskIcon } from '../MaskIcon/MaskIcon'
 import s from './AskRow.module.css'
 
@@ -13,7 +13,7 @@ export function AskRow({ href, icon, title, note }: { href: string; icon?: strin
           <MaskIcon src={icon} size={24} />
         </span>
       ) : (
-        <img src={orb} width={40} height={40} alt="" className={s.orb} />
+        <GovAiOrb size={40} />
       )}
       <span className={s.text}>
         <span className={s.title}>{title}</span>

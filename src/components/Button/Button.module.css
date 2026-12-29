@@ -45,6 +45,11 @@
   background: var(--color-surface-black);
 }
 
+/* regular/primary · sentiment=negative */
+.danger {
+  background: var(--color-negative);
+}
+
 .disabled {
   opacity: 0.4;
   pointer-events: none;
@@ -70,6 +75,10 @@
 
   .contrast:hover {
     background: var(--color-brand-tint);
+  }
+
+  .danger:hover {
+    background: var(--color-accent-red);
   }
 
   .black:hover {

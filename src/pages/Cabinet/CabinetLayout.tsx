@@ -14,29 +14,38 @@ import s from './CabinetLayout.module.css'
  */
 export function CabinetLayout({
   current,
+  focused,
   children,
 }: {
   /** Id of the open item in `cabinetNavGroups`. */
   current: string
+  /** A page that fills the window (GovAI): no copyright line; phones get neither the top bars nor the chips row — the page has its own way out. */
+  focused?: boolean
   children: ReactNode
 }) {
   const collapsed = useSidebarCollapsed()
   return (
-    <div className={s.page}>
-      <div className={s.mobileTop}>
-        <NavTop />
-      </div>
+    <div className={cx(s.page, focused && s.focused)}>
+      {!focused && (
+        <div className={s.mobileTop}>
+          <NavTop />
+        </div>
+      )}
       <div className={cx(s.shell, collapsed && s.wide)}>
         <div className={s.sidebar}>
           <Sidebar current={current} />
         </div>
         <main className={s.main}>
-          <MobileHeader />
-          <ChipsNav current={current} />
+          {!focused && (
+            <>
+              <MobileHeader />
+              <ChipsNav current={current} />
+            </>
+          )}
           {/* Only Ana səhifə has the greeting and search panel; every other page has its own title and plain search, or a breadcrumb and back button. */}
           {current === 'esas' && <CabinetSearch chips />}
           {children}
-          <p className={s.copyright}>© 2026 mygov · Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi</p>
+          {!focused && <p className={s.copyright}>© 2026 mygov · Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi</p>}
         </main>
       </div>
     </div>

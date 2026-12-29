@@ -14,8 +14,8 @@ type ButtonProps = {
   iconRight?: string
   /** Kit `size`: large (48 tall), medium (default, 20px icons) or small (16px icons). */
   size?: 'large' | 'medium' | 'small'
-  /** Kit `regular/primary` (default) or `regular/secondary` — both sentiment=brand; `contrast` — regular/primary on a coloured banner (white fill, dark text); `black` — surface/black fill on a coloured banner (not in the kit, built from its tokens). */
-  variant?: 'primary' | 'secondary' | 'contrast' | 'black'
+  /** Kit `regular/primary` (default) or `regular/secondary` — both sentiment=brand; `contrast` — regular/primary on a coloured banner (white fill, dark text); `black` — surface/black fill on a coloured banner (not in the kit, built from its tokens); `danger` — sentiment=negative, for deleting. */
+  variant?: 'primary' | 'secondary' | 'contrast' | 'black' | 'danger'
   /** Faded and not clickable (the link loses its href), e.g. "Ödə" with nothing selected. */
   disabled?: boolean
   className?: string
@@ -43,6 +43,7 @@ export function Button({
     variant === 'secondary' && s.secondary,
     variant === 'contrast' && s.contrast,
     variant === 'black' && s.black,
+    variant === 'danger' && s.danger,
     disabled && (href === undefined ? s.off : s.disabled),
     className,
   )

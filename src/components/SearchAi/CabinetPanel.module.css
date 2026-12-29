@@ -1,0 +1,111 @@
+.groupTitle {
+  padding: 0 var(--space-sm) var(--space-4xs);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: var(--space-4xs) var(--space-sm) 0;
+}
+
+/* Kit chips · brand tint, medium */
+.chip {
+  padding: var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-tint);
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2xs) var(--space-md) var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-2xl);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.row:focus-visible {
+  background: var(--color-surface-quaternary);
+  outline-offset: -2px;
+}
+
+.ask,
+.ask:focus-visible {
+  min-height: 64px;
+  background: var(--color-brand-tint);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  padding: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-primary);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-5xs);
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.chevron {
+  color: var(--color-icon-primary);
+}
+
+.none {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+  padding: var(--space-md) var(--space-sm);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.noneTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-heading-2);
+  overflow-wrap: anywhere;
+}
+
+.noneNote {
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--color-surface-quaternary);
+  }
+
+  .chip:hover,
+  .ask:hover {
+    background: var(--color-brand-tint-pressed);
+  }
+}

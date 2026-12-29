@@ -15,9 +15,16 @@
   width: 100%;
 }
 
+/* The field, and in the cabinet the GovAI button 12 from it */
+.fieldRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
 .fieldWrap {
   position: relative;
-  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
   height: 64px;
 }
 
@@ -149,6 +156,24 @@
   outline: none;
 }
 
+/* Kit `search / GovAI` · GovAI keçidi */
+.govAi {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  height: 64px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+  font: var(--type-heading-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  transition: background-color 120ms ease;
+}
+
 .chips {
   display: flex;
   align-items: flex-start;
@@ -189,6 +214,17 @@
   padding: 0;
 }
 
+/* As wide as the field and the gap (Figma 736), 16 between the groups */
+.cabinet .panel {
+  right: 112px;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.cabinet .panel[hidden] {
+  display: none;
+}
+
 .cabinet .chips {
   flex-wrap: wrap;
   padding: 0 var(--space-4xs);
@@ -205,6 +241,10 @@
 
 /* Kit chips state=hover (white): extra surface/secondary layer + border/primary-pressed */
 @media (hover: hover) {
+  .govAi:hover {
+    background: var(--color-brand-pressed);
+  }
+
   .chip:hover {
     background:
       linear-gradient(var(--color-surface-quaternary), var(--color-surface-quaternary)),
@@ -246,6 +286,25 @@
 
   .cabinet {
     gap: var(--space-md);
+  }
+
+  .fieldRow {
+    gap: var(--space-2xs);
+  }
+
+  .govAi {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+  }
+
+  .govAiName {
+    display: none;
+  }
+
+  .cabinet .panel {
+    right: 0;
+    padding: var(--space-2xs);
   }
 
   /* One row that scrolls to the screen edge */

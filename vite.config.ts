@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 
 /** Main addresses that get their own copy of index.html, so a shared link answers 200 on any static host. */
 const kabinetPages = [
-  '', '/xidmetler', '/xidmetler/mesgulluq', '/bildirisler', '/tarixce', '/senedler',
+  '', '/xidmetler', '/xidmetler/mesgulluq', '/bildirisler', '/tarixce', '/senedler', '/govai', '/govai/tarixce',
   '/odenisler', '/odenisler/sablonlar', '/odenisler/tarixce', '/odenisler/kartlar', '/odenisler/kommunal',
   // One per provider: ids of `utilities` in src/data/cabinetPayments.ts
   ...['azeriqaz', 'azerisiq', 'azersu', 'istilik', 'menzil'].map((id) => `/odenisler/kommunal/${id}`),

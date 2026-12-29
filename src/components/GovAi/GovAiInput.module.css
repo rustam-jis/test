@@ -1,0 +1,137 @@
+.root {
+  position: relative;
+  width: 100%;
+}
+
+/* The same glow as the search field: 'parıltı 1' and the white 'parıltı 2' over it */
+.glow,
+.glow::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+}
+
+.glow {
+  background-image: linear-gradient(168.48deg, rgb(32 168 226 / 0.6) 5.38%, rgb(181 210 255 / 0) 42.215%, rgb(158 106 255 / 0.6) 85.634%);
+  filter: blur(6px);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 64px;
+  padding: var(--space-2xs) var(--space-md);
+  border: var(--stroke-xs) solid transparent;
+  border-radius: var(--radius-5xl);
+  background:
+    linear-gradient(var(--color-surface-primary), var(--color-surface-primary)) padding-box,
+    linear-gradient(95deg, var(--color-search-stroke-from) 8%, var(--color-search-stroke-to) 102%) border-box,
+    linear-gradient(var(--color-surface-primary), var(--color-surface-primary)) border-box;
+  cursor: text;
+}
+
+.field:focus-within {
+  border-width: 2px;
+  padding: 7px 15px;
+}
+
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--font-line-height-lg);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  resize: none;
+}
+
+.input::placeholder {
+  overflow: hidden;
+  color: var(--color-on-surface-secondary);
+  opacity: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.mic,
+.send {
+  display: flex;
+  flex-shrink: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
+  transition: background-color 120ms ease;
+}
+
+.mic {
+  background: var(--color-surface-quaternary);
+  color: var(--color-icon-secondary);
+}
+
+.send {
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+}
+
+.send:disabled {
+  background: var(--color-brand-tint-pressed);
+  cursor: default;
+}
+
+/* state=typing: the text on top, the buttons at its bottom right */
+.typing .glow {
+  border-radius: var(--radius-4xl);
+}
+
+.typing .field {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 132px;
+  padding: 19px 23px 11px;
+  border-radius: var(--radius-4xl);
+}
+
+.typing .input {
+  flex: none;
+}
+
+.typing .actions {
+  align-self: flex-end;
+}
+
+@media (hover: hover) {
+  .mic:hover {
+    background: var(--color-brand-tint);
+  }
+
+  .send:hover:not(:disabled) {
+    background: var(--color-brand-pressed);
+  }
+}
+
+@media (max-width: 767px) {
+  .glow {
+    display: none;
+  }
+
+  /* 16px keeps iOS from zooming in on focus */
+  .input {
+    font-size: var(--font-size-xl);
+  }
+
+  .typing .field {
+    min-height: 112px;
+    padding: 15px 15px 11px;
+  }
+}

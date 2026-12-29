@@ -9,6 +9,7 @@ import { CabinetPage } from './pages/Cabinet/CabinetPage'
 import { CabinetDocumentsPage } from './pages/Cabinet/CabinetDocumentsPage'
 import { CabinetNotificationsPage } from './pages/Cabinet/CabinetNotificationsPage'
 import { CabinetPaymentsPage, type PaymentsPageView } from './pages/Cabinet/CabinetPaymentsPage'
+import { CabinetGovAiPage } from './pages/Cabinet/CabinetGovAiPage'
 import { CabinetHistoryPage } from './pages/Cabinet/CabinetHistoryPage'
 import { CabinetServicesPage } from './pages/Cabinet/CabinetServicesPage'
 import { CabinetWorkPage } from './pages/Cabinet/CabinetWorkPage'
@@ -23,7 +24,7 @@ function Home({ path }: { path: string }) {
   return <HomeV6Page />
 }
 
-/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq and its workplaces; `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
+/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq and its workplaces; `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/govai(/tarixce)` → GovAI chat and its history; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
 export function App() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === '/kabinet') return <CabinetPage />
@@ -31,6 +32,8 @@ export function App() {
   if (path === '/kabinet/xidmetler' || path === '/kabinet/v2/xidmetler') return <CabinetServicesPage />
   if (path === '/kabinet/bildirisler' || path === '/kabinet/v2/bildirisler') return <CabinetNotificationsPage />
   if (path === '/kabinet/tarixce' || path === '/kabinet/v2/tarixce') return <CabinetHistoryPage />
+  const govAi = path.match(/^\/kabinet(?:\/v2)?\/govai(\/tarixce)?$/)
+  if (govAi) return <CabinetGovAiPage history={Boolean(govAi[1])} />
   const payments = path.match(/^\/kabinet(?:\/v2)?\/odenisler(?:\/(sablonlar|kommunal|tarixce|kartlar)(?:\/([^/]+))?)?$/)
   if (payments) return <CabinetPaymentsPage view={payments[1] as PaymentsPageView | undefined} item={payments[2]} />
   const work = path.match(/^\/kabinet(?:\/v2)?\/xidmetler\/mesgulluq(?:\/([^/]+))?$/)

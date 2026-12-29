@@ -3,6 +3,7 @@ import { PromoRow } from '../../sections/cabinet/PromoRow/PromoRow'
 import { PaymentDebts, RecentApplications } from '../../sections/cabinet/Activity/Activity'
 import { EmergencyNumbers, Insurances, Notifications } from '../../sections/cabinet/Widgets/Widgets'
 import { StatePanel } from '../../sections/cabinet/StatePanel/StatePanel'
+import { GovAiSuggestion } from '../../components/GovAi/GovAiSuggestion'
 import { CabinetLayout } from './CabinetLayout'
 import s from './CabinetPage.module.css'
 
@@ -14,6 +15,7 @@ export function CabinetPage({ categoryCards = true }: { categoryCards?: boolean 
   return (
     <CabinetLayout current="esas">
       <h1 className="visually-hidden">Şəxsi kabinet</h1>
+      <GovAiSuggestion />
       <Notifications />
       <div className={s.pair}>
         <RecentApplications />

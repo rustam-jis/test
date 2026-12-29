@@ -1,0 +1,10 @@
+/* The dots take the text colour: color/blue/400 of the kit, not themed */
+.orb {
+  display: block;
+  flex-shrink: 0;
+  color: #5a9bf7;
+}
+
+.contrast {
+  color: var(--color-on-brand);
+}
