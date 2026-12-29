@@ -3,7 +3,7 @@
   max-width: none;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-4xl);
+  border-radius: var(--radius-5xl);
   background: var(--color-surface-primary);
 }
 
@@ -45,11 +45,36 @@
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
+.actions {
+  padding: var(--space-4xs) 0;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: var(--color-brand-tint);
+}
+
+.actionIcon {
+  color: var(--color-icon-brand);
+}
+
+/* Kit list_item with a title only: 56 high, 12 after the chevron, title 600 as drawn */
+.actions.actions li > * {
+  min-height: 56px;
+  padding-right: var(--space-sm);
+}
+
+.actions.actions li * {
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions.actions li + li {
+  border-top: 0;
+}
+
 @media (max-width: 767px) {
   .dialog {
     width: 100%;
     margin: auto 0 0;
-    border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+    border-radius: var(--radius-5xl) var(--radius-5xl) 0 0;
   }
 
   .body {

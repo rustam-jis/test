@@ -2,13 +2,15 @@ import arrowRight from '../../../assets/icons/arrow-right-16.svg'
 import headphones from '../../../assets/cabinet/icons/headphones-24.svg'
 import lightbulb from '../../../assets/cabinet/icons/lightbulb-28.svg'
 import { Button } from '../../../components/Button/Button'
+import { GovAiRow } from '../../../components/GovAiRow/GovAiRow'
 import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { formatManat } from '../../../data/cabinet'
-import { supportHref, templateHref, utilities, utilitiesHref } from '../../../data/cabinetPayments'
+import { govAiHref, supportHref, templateHref, utilities, utilitiesHref } from '../../../data/cabinetPayments'
+import { cx } from '../../../lib/cx'
 import { usePayments } from '../../../lib/payments'
-import { Card, PageHead, PageTitle } from '../PageParts/PageParts'
+import { PageHead, PageTitle } from '../PageParts/PageParts'
 import { PayeeMark, paymentsCrumb } from './PaidHistory'
 import s from './Payments.module.css'
 
@@ -28,11 +30,11 @@ export function UtilitiesView() {
         }
       />
       <div className={s.columns}>
-        <section aria-labelledby="techizatcilar" className={s.mainColumn}>
-          <div className={s.columnTitle}>
-            <PageTitle id="techizatcilar">Təchizatçılar</PageTitle>
+        <section aria-labelledby="techizatcilar" className={cx(s.mainColumn, s.sideCard)}>
+          <div className={s.listTitle}>
+            <PageTitle id="techizatcilar" small>Təchizatçılar</PageTitle>
           </div>
-          <Card>
+          <div className={s.fullRows}>
             <ListItems>
               {utilities.map((item) => (
                 <ListItem
@@ -46,15 +48,15 @@ export function UtilitiesView() {
                 />
               ))}
             </ListItems>
-          </Card>
+          </div>
         </section>
 
-        <div className={`${s.sideColumn} ${s.belowTitle}`}>
+        <div className={s.sideColumn}>
           <section aria-labelledby="kommunal-sablonlar" className={s.sideCard}>
-            <div className={s.sideTitle}>
-              <PageTitle id="kommunal-sablonlar">Kommunal şablonlarım</PageTitle>
+            <div className={s.listTitle}>
+              <PageTitle id="kommunal-sablonlar" small>Şablonlarım</PageTitle>
             </div>
-            <div className={s.plainRows}>
+            <div className={cx(s.fullRows, s.plainRows)}>
               <ListItems>
                 {templates.map((item) => (
                   <ListItem
@@ -87,6 +89,7 @@ export function UtilitiesView() {
               </h2>
               <p className={s.helpNote}>Abonent kodu kommunal qəbzin yuxarı hissəsində qeyd olunur.</p>
             </div>
+            <GovAiRow href={govAiHref} title="GovAI-dan soruşun" note="Kodu birlikdə tapaq" />
             <Button href={supportHref} variant="secondary" size="small" iconRight={arrowRight}>
               Dəstək mərkəzi
             </Button>

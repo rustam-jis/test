@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import check14 from '../../../assets/cabinet/icons/check-14.svg'
 import check36 from '../../../assets/cabinet/icons/check-36.svg'
 import iconCard from '../../../assets/cabinet/icons/credit-card-24.svg'
 import iconDownload from '../../../assets/cabinet/icons/download-20.svg'
@@ -127,7 +126,7 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
           )
         }
       />
-      <Stepper steps={steps} current={done ? steps.length + 1 : subscriber ? 2 : 1} />
+      <Stepper steps={steps} current={done ? steps.length + 1 : subscriber ? 2 : 1} doneLabel="Ödəniş tamamlandı" />
 
       {done ? (
         <Success done={done} utility={utility} />
@@ -162,30 +161,32 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
             {subscriber && (
               <>
                 <section aria-labelledby="odenis-meblegi" className={s.formCard}>
-                  <PageTitle id="odenis-meblegi">Ödəniş məbləği</PageTitle>
-                  <TextField
-                    label="Məbləğ (₼)"
-                    placeholder="0.00"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={amountText}
-                    onChange={(value) => /^\d{0,5}([.,]\d{0,2})?$/.test(value) && setAmountText(value)}
-                  />
-                  <div role="group" aria-label="Sürətli məbləğ" className={s.quick}>
-                    {[...(subscriber.debt ? [subscriber.debt] : []), ...quickAmounts].map((value, i) => {
-                      const isDebt = i === 0 && subscriber.debt > 0
-                      return (
-                        <Chip key={isDebt ? 'borc' : value} type={isDebt ? 'red' : 'white'} selected={amount === value} onClick={() => setAmountText(value.toFixed(2))}>
-                          {isDebt ? `${formatManat(value)} · borc` : `${value} ₼`}
-                        </Chip>
-                      )
-                    })}
+                  <PageTitle id="odenis-meblegi" small>Ödəniş məbləği</PageTitle>
+                  <div className={s.field}>
+                    <TextField
+                      label="Məbləğ (₼)"
+                      placeholder="0.00"
+                      inputMode="decimal"
+                      autoComplete="off"
+                      value={amountText}
+                      onChange={(value) => /^\d{0,5}([.,]\d{0,2})?$/.test(value) && setAmountText(value)}
+                    />
+                    <div role="group" aria-label="Sürətli məbləğ" className={s.quick}>
+                      {[...(subscriber.debt ? [subscriber.debt] : []), ...quickAmounts].map((value, i) => {
+                        const isDebt = i === 0 && subscriber.debt > 0
+                        return (
+                          <Chip key={isDebt ? 'borc' : value} type={isDebt ? 'red' : 'white'} selected={amount === value} onClick={() => setAmountText(value.toFixed(2))}>
+                            {isDebt ? `${formatManat(value)} · borc` : `${value} ₼`}
+                          </Chip>
+                        )
+                      })}
+                    </div>
                   </div>
                   <p className={s.hint}>Artıq ödənilən məbləğ növbəti ayın hesabına keçirilir.</p>
                 </section>
 
                 <section aria-labelledby="odenis-usulu" className={s.formCard}>
-                  <PageTitle id="odenis-usulu">Ödəniş üsulu</PageTitle>
+                  <PageTitle id="odenis-usulu" small>Ödəniş üsulu</PageTitle>
                   <div role="radiogroup" aria-labelledby="odenis-usulu" className={s.methods}>
                     {cards.map((card) => (
                       <Method
@@ -211,24 +212,33 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
           </div>
 
           <aside aria-labelledby="odenis-xulasesi" className={cx(s.sideColumn, s.summary)}>
-            <PageTitle id="odenis-xulasesi">Ödəniş xülasəsi</PageTitle>
+            <div className={s.summaryTitle}>
+              <PageTitle id="odenis-xulasesi" small>Ödəniş xülasəsi</PageTitle>
+            </div>
             <Facts
+              className={s.summaryFacts}
               facts={[
-                ['Təchizatçı', utility.name],
-                ['Abonent kodu', subscriber?.code],
+                ...(subscriber
+                  ? ([
+                      ['Təchizatçı', utility.name],
+                      ['Abonent kodu', subscriber.code],
+                    ] as [string, string][])
+                  : []),
                 ['Məbləğ', amount > 0 ? formatManat(amount) : undefined],
                 ['Komissiya', subscriber ? formatManat(COMMISSION) : undefined],
               ]}
             />
-            <div className={s.total}>
-              <span>Cəmi</span>
-              <span className={cx(s.totalValue, amount === 0 && s.missing)}>{formatManat(amount + COMMISSION)}</span>
+            <div className={s.summaryFooter}>
+              <div className={s.total}>
+                <span>Cəmi:</span>
+                <span className={s.totalValue}>{formatManat(amount + COMMISSION)}</span>
+              </div>
+              <Button size="large" disabled={amount <= 0} onClick={submit}>
+                {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
+              </Button>
+              <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
+              <Alert title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
             </div>
-            <Button size="large" disabled={amount <= 0} onClick={submit}>
-              {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
-            </Button>
-            <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
-            <Alert title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
           </aside>
         </div>
       )}
@@ -254,8 +264,8 @@ function SubscriberCard({ code, subscriber, notFound, onCode, onCheck }: { code:
   }
   return (
     <section aria-labelledby="abonent-melumatlari" className={s.formCard}>
-      <PageTitle id="abonent-melumatlari">Abonent məlumatları</PageTitle>
-      <form className={s.codeForm} onSubmit={submit}>
+      <PageTitle id="abonent-melumatlari" small>Abonent məlumatları</PageTitle>
+      <form className={s.field} onSubmit={submit}>
         <TextField
           label="Abonent kodu"
           placeholder="10 rəqəmli kodu daxil edin"
@@ -273,12 +283,6 @@ function SubscriberCard({ code, subscriber, notFound, onCode, onCheck }: { code:
       <div role="status" className={s.foundStatus}>
         {subscriber && (
           <div className={s.found}>
-            <p className={s.foundTitle}>
-              <span className={s.foundMark}>
-                <img src={check14} alt="" width={14} height={14} />
-              </span>
-              Abonent tapıldı
-            </p>
             <dl className={s.foundFacts}>
               {[
                 ['Abonent', subscriber.name],

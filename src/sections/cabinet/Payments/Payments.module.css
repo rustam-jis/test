@@ -265,9 +265,9 @@
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
-/* Ödəniş detalı (Figma 688:38708): 24 / 32 below, 16 between blocks */
+/* Ödəniş detalı (Figma 688:38708): 24 / 32 below, 24 between blocks, 20 between the facts and the actions */
 .receiptBody.receiptBody {
-  gap: var(--space-md);
+  gap: var(--space-xl);
   padding-bottom: var(--space-2xl);
 }
 
@@ -295,24 +295,35 @@
   letter-spacing: var(--font-letter-spacing-denser);
 }
 
+.receiptDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
 /* RRN · Kart · Tarix in a bordered box, kit list rows without chevrons */
 .fields {
   display: flex;
   flex-direction: column;
   margin: 0;
+  padding: var(--space-4xs) 0;
   overflow: hidden;
   border: var(--stroke-xs) solid var(--color-border-primary);
   border-radius: var(--radius-3xl);
 }
 
-/* Əməliyyatlar — the same 1px r20 box */
-.box {
-  overflow: hidden;
-  border: var(--stroke-xs) solid var(--color-border-primary);
-  border-radius: var(--radius-3xl);
+/* One step bolder than the kit's text styles, as drawn: titles 600, values 500 */
+.receiptName.receiptName,
+.amount.amount,
+.fields.fields li * {
+  font-weight: var(--font-weight-semibold);
 }
 
-/* Value rows: kit list_item compact=yes (title only, 56) */
+.fields.fields li > * > :last-child {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Kit list_item with a title only: 56 */
 .fields > li > * {
   min-height: 56px;
 }
@@ -448,17 +459,6 @@
   min-width: 0;
 }
 
-.columnTitle {
-  display: flex;
-  align-items: center;
-  min-height: 56px;
-}
-
-/* Starts level with the providers' card, under their title */
-.belowTitle {
-  padding-top: 56px;
-}
-
 .sideCard,
 .help,
 .formCard,
@@ -481,12 +481,21 @@
   border-top: 0;
 }
 
+/* Kommunal's lists: heading-2 at 20, the rows from edge to edge */
+.listTitle {
+  padding: var(--space-xl) var(--space-lg) var(--space-2xs);
+}
+
+.fullRows.fullRows {
+  padding: var(--space-2xs) 0;
+}
+
 .help {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-md);
-  padding: var(--space-xl);
+  padding: var(--space-lg);
 }
 
 .helpIcon {
@@ -519,18 +528,19 @@
 .formCard {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-2xl);
   padding: var(--space-xl);
 }
 
-.codeForm {
+/* An input with what belongs to it: the button, the quick amounts */
+.field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 
 .hint {
-  color: var(--color-on-surface-tertiary);
+  color: var(--color-on-surface-secondary);
   font: var(--type-caption-1);
 }
 
@@ -540,30 +550,9 @@
 }
 
 .found {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
   padding: var(--space-md);
   border-radius: var(--radius-2xl);
   box-shadow: inset 0 0 0 var(--stroke-xs) var(--color-border-primary);
-}
-
-.foundTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-2-bold);
-  letter-spacing: var(--font-letter-spacing-dense);
-}
-
-.foundMark {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--palette-green-alpha);
 }
 
 .foundFacts {
@@ -665,8 +654,20 @@
 .summary {
   position: sticky;
   top: var(--space-xl);
-  gap: var(--space-lg);
+  gap: 0;
+}
+
+.summaryTitle {
   padding: var(--space-lg);
+}
+
+.summaryFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  /* The divider, edge to edge; as in the kit it takes no height */
+  box-shadow: inset 0 var(--stroke-xs) 0 var(--color-border-primary);
 }
 
 .facts {
@@ -697,24 +698,41 @@
   text-align: right;
 }
 
-.facts .missing,
-.total .missing {
+.facts .missing {
   color: var(--color-on-surface-tertiary);
+}
+
+/* In the summary the value stands under its name */
+.summaryFacts {
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.summaryFacts > div {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5xs);
+}
+
+.summaryFacts dt {
+  font: var(--type-body-3);
+}
+
+.summaryFacts dd {
+  text-align: left;
 }
 
 .total {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: var(--space-lg);
-  border-top: var(--stroke-xs) solid var(--color-border-primary);
   color: var(--color-on-surface-primary);
   font: var(--type-body-1-bold);
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
 .totalValue {
-  font: var(--type-heading-1);
+  font: var(--type-heading-2);
   letter-spacing: var(--font-letter-spacing-denser);
 }
 
@@ -817,10 +835,6 @@
     flex: none;
   }
 
-  .belowTitle {
-    padding-top: 0;
-  }
-
   .summary {
     position: static;
   }
@@ -842,8 +856,24 @@
     padding: var(--space-md);
   }
 
-  .sideTitle {
+  .formCard {
+    gap: var(--space-xl);
+  }
+
+  .summaryTitle,
+  .summaryFacts,
+  .summaryFooter {
+    padding: var(--space-md);
+  }
+
+  .sideTitle,
+  .listTitle {
     padding: var(--space-md) var(--space-md) var(--space-4xs);
+  }
+
+  /* The rows have only 8 of their own here */
+  .fullRows.fullRows {
+    padding: var(--space-4xs) var(--space-2xs) var(--space-2xs);
   }
 
   .success {

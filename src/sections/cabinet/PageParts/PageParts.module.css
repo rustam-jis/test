@@ -22,6 +22,10 @@
   letter-spacing: var(--font-letter-spacing-denser);
 }
 
+.small {
+  font: var(--type-heading-2);
+}
+
 .pageHeader {
   display: flex;
   flex-direction: column;

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import closeIcon from '../../../assets/icons/close.svg'
 import folderIcon from '../../../assets/cabinet/icons/folder-28.svg'
-import iconRepeat from '../../../assets/cabinet/icons/repeat-2-24.svg'
+import iconRepeat from '../../../assets/cabinet/icons/repeat-24.svg'
 import iconShare from '../../../assets/cabinet/icons/share-2-24.svg'
 import iconWarning from '../../../assets/cabinet/icons/message-circle-warning-24.svg'
 import { Avatar } from '../../../components/Avatar/Avatar'
@@ -12,7 +12,7 @@ import { formatManat } from '../../../data/cabinet'
 import { paymentsHref, templateHref, templates, type Payee, type Payment } from '../../../data/cabinetPayments'
 import { usePayments } from '../../../lib/payments'
 import { Card, PageHead } from '../PageParts/PageParts'
-import { Sheet } from './Sheet'
+import { Sheet, SheetActions } from './Sheet'
 import s from './Payments.module.css'
 
 export const paymentsCrumb = { label: 'Ödənişlər', href: paymentsHref }
@@ -83,17 +83,20 @@ export function Receipt({ payment, onClose }: { payment: Payment | null; onClose
               {formatManat(payment.amount)}
             </h2>
           </div>
-          <ul className={s.fields}>
-            <ListItem title="RRN" value={payment.rrn} chevron={false} />
-            <ListItem title="Kart" value={payment.card} chevron={false} />
-            <ListItem title="Ödəniş tarixi" value={`${payment.date}, ${payment.time}`} chevron={false} />
-          </ul>
-          <div className={s.box}>
-            <ListItems label="Əməliyyatlar">
-              <ListItem href="#" icon={iconShare} title="Qəbzi paylaş" />
-              <ListItem href={template ? templateHref(template) : '#'} icon={iconRepeat} title="Təkrar ödə" />
-              <ListItem href="#" icon={iconWarning} title="Xətanı bildir" />
-            </ListItems>
+          <div className={s.receiptDetails}>
+            <ul className={s.fields}>
+              <ListItem title="RRN" value={payment.rrn} chevron={false} />
+              <ListItem title="Kart" value={payment.card} chevron={false} />
+              <ListItem title="Ödəniş tarixi" value={`${payment.date}, ${payment.time}`} chevron={false} />
+            </ul>
+            <SheetActions
+              label="Əməliyyatlar"
+              actions={[
+                { icon: iconShare, title: 'Qəbzi paylaş', href: '#' },
+                { icon: iconRepeat, title: 'Təkrar ödə', href: template ? templateHref(template) : '#' },
+                { icon: iconWarning, title: 'Xətanı bildir', href: '#' },
+              ]}
+            />
           </div>
         </>
       )}

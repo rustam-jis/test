@@ -15,7 +15,7 @@ import { newCardColor, type BankCard } from '../../../data/cabinetPayments'
 import { addCard, usePayments } from '../../../lib/payments'
 import { Card, PageHead } from '../PageParts/PageParts'
 import { paymentsCrumb } from './PaidHistory'
-import { Sheet, SheetHead } from './Sheet'
+import { Sheet, SheetActions, SheetHead } from './Sheet'
 import s from './Payments.module.css'
 
 /** Hash of the address that opens the "Yeni kart" dialog; a card's id opens its settings. */
@@ -84,10 +84,13 @@ export function CardsView() {
         {card && (
           <>
             <SheetHead id="kart-parametrleri" title="Kart parametrləri" caption={`${card.bank} **${card.last4}`} onClose={close} />
-            <ListItems label="Kart əməliyyatları" framed>
-              <ListItem href="#" icon={iconPencil} title="Kartın adını dəyiş" />
-              <ListItem href="#" icon={iconTrash} title="Kartı sil" />
-            </ListItems>
+            <SheetActions
+              label="Kart əməliyyatları"
+              actions={[
+                { icon: iconPencil, title: 'Kartın adını dəyiş', href: '#' },
+                { icon: iconTrash, title: 'Kartı sil', href: '#' },
+              ]}
+            />
           </>
         )}
       </Sheet>

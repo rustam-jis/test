@@ -9,9 +9,10 @@ import s from './PageParts.module.css'
 
 /* Building blocks of the cabinet's inner pages (Sənədlərim, Məşğulluq). */
 
-export function PageTitle({ id, children }: { id: string; children: ReactNode }) {
+/** `small`: heading-2, for the titles inside form cards. */
+export function PageTitle({ id, small, children }: { id: string; small?: boolean; children: ReactNode }) {
   return (
-    <h2 id={id} className={s.heading}>
+    <h2 id={id} className={cx(s.heading, small && s.small)}>
       {children}
     </h2>
   )

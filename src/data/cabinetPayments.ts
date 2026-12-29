@@ -32,6 +32,8 @@ export const paidHistoryHref = `${paymentsHref}/tarixce`
 export const cardsHref = `${paymentsHref}/kartlar`
 /** Dəstək mərkəzi has no page yet. */
 export const supportHref = '#'
+/** The GovAI chat has no page yet. */
+export const govAiHref = '#'
 
 /** A payee's mark: a government logo, or initials for an operator without one in the kit. */
 export type Payee = { logo?: LogoLayer; initials?: string }

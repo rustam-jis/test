@@ -1,74 +1,57 @@
 .stepper {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--space-2xs);
-  width: 421px;
+  width: 168px;
   max-width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  letter-spacing: var(--font-letter-spacing-dense);
 }
 
-.step {
+.row {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   gap: var(--space-2xs);
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-2);
-  letter-spacing: var(--font-letter-spacing-dense);
-  white-space: nowrap;
 }
 
-.circle {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: var(--stroke-xs) solid var(--color-border-primary);
+.count {
+  flex-shrink: 0;
+  color: var(--color-on-surface-secondary);
+  font: var(--type-body-3-bold);
+}
+
+.bar {
+  flex: 1 1 0;
+  height: 6px;
+  overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--color-surface-primary);
 }
 
-.done .circle {
-  border: 0;
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--color-brand-primary);
+  transition: width 0.3s ease;
+}
+
+.done .fill {
   background: var(--color-accent-green);
 }
 
-.active {
+.name {
+  color: var(--color-on-surface-primary);
   font: var(--type-body-2-bold);
 }
 
-.active .circle {
-  border-color: var(--color-brand-primary);
-  color: var(--color-on-surface-quaternary);
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
 }
 
-.todo {
-  color: var(--color-on-surface-tertiary);
-}
-
-.line {
-  flex: 1 1 0;
-  height: 1px;
-  background: var(--color-surface-primary);
-}
-
-.lineDone {
-  background: var(--color-brand-primary);
-}
-
+/* The kit's own width: fills the container on phones */
 @media (max-width: 767px) {
   .stepper {
     width: 100%;
-  }
-
-  /* Still read out by screen readers */
-  .step:not(.active) .name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }

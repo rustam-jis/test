@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import closeIcon from '../../../assets/icons/close.svg'
 import { IconButton } from '../../../components/IconButton/IconButton'
+import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
+import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { cx } from '../../../lib/cx'
 import s from './Sheet.module.css'
 
@@ -39,6 +41,19 @@ export function SheetHead({ id, title, caption, onClose }: { id: string; title: 
         <span className={s.caption}>{caption}</span>
       </div>
       <IconButton icon={closeIcon} label="Bağla" bg="gray" onClick={onClose} />
+    </div>
+  )
+}
+
+/** What can be done from the dialog (Figma `əməliyyatlar`): a brand tint box, plain 24px icons, no dividers. */
+export function SheetActions({ label, actions }: { label: string; actions: { icon: string; title: string; href: string }[] }) {
+  return (
+    <div className={s.actions}>
+      <ListItems label={label}>
+        {actions.map(({ icon, title, href }) => (
+          <ListItem key={title} href={href} leading={<MaskIcon src={icon} size={24} className={s.actionIcon} />} title={title} />
+        ))}
+      </ListItems>
     </div>
   )
 }
