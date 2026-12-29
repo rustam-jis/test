@@ -455,6 +455,7 @@
   display: flex;
   flex: 0 0 300px;
   flex-direction: column;
+  align-self: stretch;
   gap: var(--space-md);
   min-width: 0;
 }
@@ -617,7 +618,11 @@
 .summary {
   position: sticky;
   top: var(--space-xl);
-  gap: 0;
+}
+
+/* With the help card under it, it would slide over that card */
+.summary:not(:last-child) {
+  position: static;
 }
 
 .summaryTitle {

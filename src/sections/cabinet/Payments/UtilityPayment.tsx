@@ -31,6 +31,7 @@ import { cx } from '../../../lib/cx'
 import { addCard, addPayment, formatDay, formatTime, usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
 import { NewCardSheet, SecureNote } from './Cards'
+import { CodeHelp } from './CodeHelp'
 import { PayeeMark, paymentsCrumb } from './PaidHistory'
 import s from './Payments.module.css'
 
@@ -211,35 +212,39 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
             )}
           </div>
 
-          <aside aria-labelledby="odenis-xulasesi" className={cx(s.sideColumn, s.summary)}>
-            <div className={s.summaryTitle}>
-              <PageTitle id="odenis-xulasesi" small>Ödəniş xülasəsi</PageTitle>
-            </div>
-            <Facts
-              className={s.summaryFacts}
-              facts={[
-                ...(subscriber
-                  ? ([
-                      ['Təchizatçı', utility.name],
-                      ['Abonent kodu', subscriber.code],
-                    ] as [string, string][])
-                  : []),
-                ['Məbləğ', amount > 0 ? formatManat(amount) : undefined],
-                ['Komissiya', subscriber ? formatManat(COMMISSION) : undefined],
-              ]}
-            />
-            <div className={s.summaryFooter}>
-              <div className={s.total}>
-                <span>Cəmi:</span>
-                <span className={s.totalValue}>{formatManat(amount + COMMISSION)}</span>
+          <div className={s.sideColumn}>
+            <aside aria-labelledby="odenis-xulasesi" className={s.summary}>
+              <div className={s.summaryTitle}>
+                <PageTitle id="odenis-xulasesi" small>Ödəniş xülasəsi</PageTitle>
               </div>
-              <Button size="large" disabled={amount <= 0} onClick={submit}>
-                {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
-              </Button>
-              <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
-              <Alert tone="positive" title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
-            </div>
-          </aside>
+              <Facts
+                className={s.summaryFacts}
+                facts={[
+                  ...(subscriber
+                    ? ([
+                        ['Təchizatçı', utility.name],
+                        ['Abonent kodu', subscriber.code],
+                      ] as [string, string][])
+                    : []),
+                  ['Məbləğ', amount > 0 ? formatManat(amount) : undefined],
+                  ['Komissiya', subscriber ? formatManat(COMMISSION) : undefined],
+                ]}
+              />
+              <div className={s.summaryFooter}>
+                <div className={s.total}>
+                  <span>Cəmi:</span>
+                  <span className={s.totalValue}>{formatManat(amount + COMMISSION)}</span>
+                </div>
+                <Button size="large" disabled={amount <= 0} onClick={submit}>
+                  {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
+                </Button>
+                <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
+                <Alert tone="positive" title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
+              </div>
+            </aside>
+            {/* Only while the code is being looked for */}
+            {!subscriber && <CodeHelp />}
+          </div>
         </div>
       )}
 
