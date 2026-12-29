@@ -10,7 +10,7 @@ import { Button } from '../../../components/Button/Button'
 import { Checkbox } from '../../../components/Checkbox/Checkbox'
 import { Chip } from '../../../components/Chip/Chip'
 import { IconBig } from '../../../components/IconBig/IconBig'
-import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
+import { ListFields, ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { Stepper } from '../../../components/Stepper/Stepper'
 import { TextField } from '../../../components/TextField/TextField'
@@ -114,6 +114,7 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
         links={[paymentsCrumb, { label: 'Kommunal', href: utilitiesHref }]}
         title={utility.name}
         subtitle={utility.service}
+        aside={<Stepper steps={steps} current={done ? steps.length + 1 : subscriber ? 2 : 1} doneLabel="Ödəniş tamamlandı" />}
         mark={
           utility.icon ? (
             <span className={cx(s.headIcon, s.headIconBrand)}>
@@ -126,7 +127,6 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
           )
         }
       />
-      <Stepper steps={steps} current={done ? steps.length + 1 : subscriber ? 2 : 1} doneLabel="Ödəniş tamamlandı" />
 
       {done ? (
         <Success done={done} utility={utility} />
@@ -237,7 +237,7 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
                 {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
               </Button>
               <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
-              <Alert title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
+              <Alert tone="positive" title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
             </div>
           </aside>
         </div>
@@ -282,21 +282,16 @@ function SubscriberCard({ code, subscriber, notFound, onCode, onCheck }: { code:
       {!subscriber && <p className={s.hint}>Abonent kodu kommunal qəbzin yuxarı hissəsində, “Abonent kodu” sətrində qeyd olunur.</p>}
       <div role="status" className={s.foundStatus}>
         {subscriber && (
-          <div className={s.found}>
-            <dl className={s.foundFacts}>
-              {[
-                ['Abonent', subscriber.name],
-                ['Ünvan', subscriber.address],
-                ['Tarif', subscriber.tariff],
-                ['Cari borc', formatManat(subscriber.debt)],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <ListFields
+            compact
+            className={s.found}
+            fields={[
+              { label: 'Abonent', value: subscriber.name },
+              { label: 'Ünvan', value: subscriber.address },
+              { label: 'Tarif', value: subscriber.tariff },
+              { label: 'Cari borc', value: formatManat(subscriber.debt) },
+            ]}
+          />
         )}
       </div>
     </section>

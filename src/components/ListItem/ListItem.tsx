@@ -117,10 +117,10 @@ export function ListItems({ children, label, columns, grid, framed }: { children
 
 export type ListField = { label: string; value: string }
 
-/** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. */
-export function ListFields({ fields, className }: { fields: ListField[]; className?: string }) {
+/** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. `compact` — the kit's compact=yes, bold=yes: 64 high cells, two in a row on phones too. */
+export function ListFields({ fields, compact, className }: { fields: ListField[]; compact?: boolean; className?: string }) {
   return (
-    <dl className={cx(s.fields, className)}>
+    <dl className={cx(s.fields, compact && s.compact, className)}>
       {fields.map((field) => (
         <div key={field.label} className={s.field}>
           <dt className={s.subtitle}>{field.label}</dt>

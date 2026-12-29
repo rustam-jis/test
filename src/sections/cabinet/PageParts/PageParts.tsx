@@ -72,9 +72,9 @@ export function PageHeader({ links, title, status, action, loose }: { links: { l
 
 /**
  * Figma `kabinet / səhifə başlığı` (715:6534), levels 2 and 3: breadcrumb, then title-3 with an optional line under it.
- * It starts with the back button, or with `mark` (a 48px icon or logo) in its place. Used by Ödənişlər so far.
+ * It starts with the back button, or with `mark` (a 48px icon or logo) in its place. `aside` (a stepper) stands at the right end of the title row, under it on phones. Used by Ödənişlər so far.
  */
-export function PageHead({ links, title, subtitle, mark }: { links: { label: string; href: string }[]; title: string; subtitle?: string; mark?: ReactNode }) {
+export function PageHead({ links, title, subtitle, mark, aside }: { links: { label: string; href: string }[]; title: string; subtitle?: string; mark?: ReactNode; aside?: ReactNode }) {
   const parent = links[links.length - 1]
   return (
     <header className={s.head}>
@@ -85,6 +85,7 @@ export function PageHead({ links, title, subtitle, mark }: { links: { label: str
           <h1 className={s.headTitle}>{title}</h1>
           {subtitle && <p className={s.headSubtitle}>{subtitle}</p>}
         </div>
+        {aside && <div className={s.headAside}>{aside}</div>}
       </div>
     </header>
   )

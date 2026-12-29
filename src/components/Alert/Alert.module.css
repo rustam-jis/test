@@ -13,6 +13,19 @@
   border-radius: var(--radius-3xl);
 }
 
+.positive {
+  border-color: var(--color-border-positive-tint);
+  background: var(--color-positive-tint);
+}
+
+.positive .icon {
+  color: var(--color-accent-green);
+}
+
+.positive .title {
+  font: var(--type-body-3-bold);
+}
+
 .icon {
   color: var(--color-icon-brand);
 }

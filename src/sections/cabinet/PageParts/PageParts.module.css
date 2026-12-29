@@ -180,6 +180,10 @@
   min-width: 0;
 }
 
+.headAside {
+  flex-shrink: 0;
+}
+
 .headTitle {
   color: var(--color-on-surface-primary);
   font: var(--type-title-3);
@@ -194,5 +198,14 @@
 @media (max-width: 767px) {
   .head {
     gap: var(--space-md);
+  }
+
+  .headRow {
+    flex-wrap: wrap;
+    row-gap: var(--space-md);
+  }
+
+  .headAside {
+    flex-basis: 100%;
   }
 }

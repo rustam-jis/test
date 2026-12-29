@@ -219,3 +219,22 @@
     border-top: var(--stroke-2xs) solid var(--color-border-primary);
   }
 }
+
+/* Last, so that the phone rules above do not reach it */
+.fields.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0;
+}
+
+.compact .field {
+  gap: var(--space-4xs);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+}
+
+.compact .field:nth-child(2) {
+  border-top: 0;
+}
+
+.compact .value {
+  font: var(--type-body-2-bold);
+}

@@ -66,6 +66,10 @@
   --palette-rubby-red-alpha: #fce1f2;      /* accent/magenta/magneta-tint */
   --palette-red-alpha: #ffebeb;            /* accent/red/red-tint */
 
+  /* ── Colour · positive (background + border/positive/tint) ── */
+  --color-positive-tint: #def7da;
+  --color-border-positive-tint: #b7f7ad;
+
   /* ── Colour · accents (accent/*, outline category icons) ── */
   --color-accent-red: #e22417;
   --color-accent-orange: #e0671c;
@@ -205,6 +209,9 @@
   --hero-fon-1: #0d0d0d;
   --hero-fon-2: #10295c;
   --hero-fon-3: #0d0d0d;
+
+  --color-positive-tint: #18a81d3d;
+  --color-border-positive-tint: #18a81d3d;
 
   --palette-sirab-alpha: #2c334a;
   --palette-orange-alpha: #4a382c;
