@@ -595,6 +595,11 @@
   outline: none;
 }
 
+/* In GovAI's words */
+.debt {
+  color: var(--color-negative);
+}
+
 .doneSteps {
   margin: 0;
   padding: 0 var(--space-xl);

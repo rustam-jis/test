@@ -15,16 +15,16 @@ export type Faq = { question: string; answer: string; /** Beginnings of the word
 /** What the panel says now. A new `id` is a new situation: it replaces the answer to an earlier question. */
 export type PanelContext = {
   id: string
-  title: string
+  title: ReactNode
   note: string
   visual?: ReactNode
   action?: { label: string; onClick: () => void }
   /** The way through the page; `current` counts from 1. */
   steps?: { items: { title: string; note: string }[]; current: number }
+  /** An answer that is needed right now, so it is not folded. */
+  tip?: Faq
   faq?: Faq[]
   links?: { label: string; href: string }[]
-  /** Other ways to get help. */
-  more?: ReactNode
 }
 
 /**
@@ -126,6 +126,12 @@ export function GovAiPanel({ context, knows }: { context: PanelContext; /** Ever
                 })}
               </ol>
             )}
+            {context.tip && (
+              <div className={s.tip}>
+                <h3 className={s.stepTitle}>{context.tip.question}</h3>
+                <p className={s.answer}>{context.tip.answer}</p>
+              </div>
+            )}
             {context.faq && (
               <div className={s.faq}>
                 {context.faq.map((item) => (
@@ -151,11 +157,10 @@ export function GovAiPanel({ context, knows }: { context: PanelContext; /** Ever
                 ))}
               </ul>
             )}
-            {context.more}
           </>
         )}
 
-        <GovAiInput value={text} onChange={setText} onSend={send} placeholder="Sual verin..." />
+        <GovAiInput value={text} onChange={setText} onSend={send} compact placeholder="Sual verin..." />
       </div>
     </aside>
   )

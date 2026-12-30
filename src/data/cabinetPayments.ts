@@ -124,8 +124,8 @@ export type Utility = Payee & {
 export type Identification = { id: string; label: string; field: string; kind: 'kod' | 'muraciet'; tariff: string }
 
 const code: Identification = { id: 'kod', label: 'Abonent kodu', field: 'Abonent kodu', kind: 'kod', tariff: 'Əhali' }
-const household: Identification = { ...code, id: 'ehali', label: 'Abonent kodu (əhali)' }
-const business: Identification = { ...code, id: 'qeyri-ehali', label: 'Abonent kodu (qeyri-əhali)', tariff: 'Qeyri-əhali' }
+const household: Identification = { ...code, id: 'ehali', label: 'Əhali' }
+const business: Identification = { ...code, id: 'qeyri-ehali', label: 'Qeyri-əhali', tariff: 'Qeyri-əhali' }
 const request: Identification = { id: 'muraciet', label: 'Müraciət nömrəsi', field: 'Müraciət nömrəsi', kind: 'muraciet', tariff: 'Əhali' }
 
 export const utilities: Utility[] = [

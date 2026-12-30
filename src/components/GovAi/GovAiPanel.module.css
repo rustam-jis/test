@@ -126,6 +126,12 @@
   font: var(--type-caption-1);
 }
 
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xs);
+}
+
 /* Rows of 44 */
 .faq {
   margin: calc(-1 * var(--space-2xs)) 0;
@@ -145,6 +151,12 @@
   list-style: none;
   cursor: pointer;
   transition: color 0.2s ease;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
 }
 
 .row::-webkit-details-marker {

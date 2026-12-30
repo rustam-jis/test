@@ -12,12 +12,14 @@ type GovAiInputProps = {
   onSend: () => void
   /** GovAI is answering: the next question can be written, but not sent yet. */
   busy?: boolean
+  /** Inside a panel: 52 high, a softer glow. */
+  compact?: boolean
   /** A shorter one for a narrow place. */
   placeholder?: string
 }
 
 /** Kit `GovAI / input`: a 64 pill; once something is written — a 132 box with the send button. Enter sends, Shift + Enter starts a new line. */
-export function GovAiInput({ value, onChange, onSend, busy, placeholder = 'Süni intellektdən soruş...' }: GovAiInputProps) {
+export function GovAiInput({ value, onChange, onSend, busy, compact, placeholder = 'Süni intellektdən soruş...' }: GovAiInputProps) {
   const ref = useRef<HTMLTextAreaElement>(null)
   const typing = value !== ''
   const canSend = value.trim() !== '' && !busy
@@ -38,7 +40,7 @@ export function GovAiInput({ value, onChange, onSend, busy, placeholder = 'Süni
 
   return (
     <form
-      className={cx(s.root, typing && s.typing)}
+      className={cx(s.root, compact && s.compact, typing && s.typing)}
       onSubmit={(e) => {
         e.preventDefault()
         if (canSend) onSend()
@@ -47,7 +49,7 @@ export function GovAiInput({ value, onChange, onSend, busy, placeholder = 'Süni
     >
       <span aria-hidden="true" className={s.glow} />
       <div className={s.field} onClick={() => ref.current?.focus()}>
-        {!typing && <GovAiOrb size={28} />}
+        {!typing && <GovAiOrb size={compact ? 24 : 28} />}
         <textarea
           key="sual"
           ref={ref}

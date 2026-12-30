@@ -1,9 +1,8 @@
-import headset from '../../../assets/cabinet/icons/headset-24.svg'
-import { AskRow, AskRows } from '../../../components/AskRow/AskRow'
 import type { Faq, PanelContext } from '../../../components/GovAi/GovAiPanel'
 import { formatManat } from '../../../data/cabinet'
-import { MAX_AMOUNT, paidHistoryHref, supportHref, utilitiesHref, type Identification, type Template } from '../../../data/cabinetPayments'
+import { MAX_AMOUNT, paidHistoryHref, utilitiesHref, type Identification, type Template } from '../../../data/cabinetPayments'
 import { ReceiptHint } from './ReceiptHint'
+import s from './Payments.module.css'
 
 export const steps = ['Abonent', 'Məbləğ', 'Kart']
 
@@ -28,12 +27,6 @@ const faq = {
 /** The narrower questions first: "qəbz yoxdur" is not about the receipt. */
 export const answers: Faq[] = [faq.noBill, faq.test, faq.more, faq.fee, faq.when, faq.safe, faq.receipt, faq.code]
 
-const support = (
-  <AskRows>
-    <AskRow href={supportHref} icon={headset} title="Dəstək mərkəzi" note="Operatorla əlaqə" />
-  </AskRows>
-)
-
 export function helpFor(now: Situation): PanelContext {
   switch (now.step) {
     case 'abonent': {
@@ -46,7 +39,6 @@ export function helpFor(now: Situation): PanelContext {
           title: 'Rəqəmi səhv yazmısınız?',
           note: `Yazdığınız kod şablonunuzdakı ${meant.name} koduna çox oxşayır: ${meant.number}.`,
           action: { label: 'Bu kodla davam et', onClick: () => now.onMeant(meant) },
-          more: support,
         }
       }
       if (now.notFound) {
@@ -55,7 +47,6 @@ export function helpFor(now: Situation): PanelContext {
           title: isCode ? 'Bu kodla abonent tapmadım' : 'Bu nömrə ilə müraciət tapmadım',
           note: isCode ? 'Kodu qəbzdəki ilə rəqəm-rəqəm tutuşdurun. Təchizatçının və identifikasiya tipinin düz seçildiyini də yoxlayın.' : 'Nömrəni yenidən yoxlayın. Abonent kodunu bilirsinizsə, identifikasiya tipini dəyişib onunla ödəyə bilərsiniz.',
           visual,
-          more: support,
         }
       }
       if (now.stuck) {
@@ -64,8 +55,7 @@ export function helpFor(now: Situation): PanelContext {
           title: isCode ? 'Deyəsən, kodu tapa bilmirsiniz' : 'Deyəsən, nömrəni tapa bilmirsiniz',
           note: isCode ? 'Qəbzin yuxarı hissəsinə baxın, kod bu yerdə yazılır.' : 'Abonent kodunu bilirsinizsə, identifikasiya tipini dəyişib onunla ödəyə bilərsiniz.',
           visual,
-          faq: isCode ? [faq.noBill] : undefined,
-          more: support,
+          tip: isCode ? faq.noBill : undefined,
         }
       }
       return {
@@ -91,8 +81,8 @@ export function helpFor(now: Situation): PanelContext {
       const left = Math.round(debt * 100) - Math.round(amount * 100)
       if (debt > 0 && amount > 0 && left > 0) return { id: 'az', title: 'Borcun bir hissəsini ödəyirsiniz', note: `Bu ödənişdən sonra ${formatManat(left / 100)} borc qalacaq.`, faq: questions }
       if (debt > 0 && left < 0) return { id: 'cox', title: 'Borcdan artıq ödəyirsiniz', note: `Artıq ${formatManat(-left / 100)} növbəti ayın hesabına keçəcək.`, faq: questions }
-      if (debt > 0) return { id: 'borc', title: `Borcunuz ${formatManat(debt)}`, note: amount > 0 ? 'Bu məbləği yazdım. Az və ya çox ödəmək istəsəniz, dəyişin.' : 'Ödəmək istədiyiniz məbləği yazın.', faq: questions }
-      return { id: 'borcsuz', title: 'Borcunuz yoxdur', note: 'İstəsəniz, növbəti ay üçün qabaqcadan ödəyə bilərsiniz.', faq: questions }
+      if (debt > 0) return { id: 'borc', title: <>Borcunuz <span className={s.debt}>{formatManat(debt)}</span></>, note: amount > 0 ? 'Bu məbləği yazdım. Az və ya çox ödəmək istəsəniz, dəyişin.' : 'Ödəmək istədiyiniz məbləği yazın.', faq: questions }
+      return { id: 'borcsuz', title: 'Borcunuz yoxdur', note: 'İstəsəniz, növbəti ay üçün qabaqcadan ödəyə bilərsiniz.', faq: [faq.fee, faq.when] }
     }
     case 'kart':
       return now.newCard

@@ -238,3 +238,7 @@
 .compact .value {
   font: var(--type-body-2-bold);
 }
+
+.fields .negative {
+  color: var(--color-negative);
+}

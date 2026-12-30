@@ -110,6 +110,31 @@
   align-self: flex-end;
 }
 
+/* In GovAiPanel */
+.compact .glow {
+  filter: blur(4px);
+  opacity: 0.45;
+}
+
+.compact .field {
+  gap: var(--space-2xs);
+  min-height: 52px;
+  padding: var(--space-3xs) var(--space-2xs) var(--space-3xs) var(--space-sm);
+}
+
+.compact .field:focus-within {
+  padding: 5px 7px 5px 11px;
+}
+
+.compact.typing .field {
+  min-height: 104px;
+  padding: var(--space-sm) var(--space-sm) var(--space-2xs) var(--space-md);
+}
+
+.compact.typing .field:focus-within {
+  padding: 11px 11px 7px 15px;
+}
+
 @media (hover: hover) {
   .mic:hover {
     background: var(--color-brand-tint);

@@ -5,6 +5,7 @@ import iconCard from '../../../assets/cabinet/icons/credit-card-24.svg'
 import iconDownload from '../../../assets/cabinet/icons/download-20.svg'
 import radioOff from '../../../assets/cabinet/icons/radio-off.svg'
 import radioOn from '../../../assets/cabinet/icons/radio-on.svg'
+import { Alert } from '../../../components/Alert/Alert'
 import { BankCardMark } from '../../../components/BankCardMark/BankCardMark'
 import { Button } from '../../../components/Button/Button'
 import { Checkbox } from '../../../components/Checkbox/Checkbox'
@@ -288,9 +289,14 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
                       { label: 'Abonent', value: subscriber.name },
                       { label: 'Ünvan', value: subscriber.address },
                       { label: 'Tarif', value: subscriber.tariff },
-                      { label: 'Cari borc', value: formatManat(subscriber.debt) },
+                      { label: 'Cari borc', value: formatManat(subscriber.debt), negative: subscriber.debt > 0 },
                     ]}
                   />
+                  {subscriber.debt === 0 && (
+                    <Alert tone="positive" title="Borcunuz yoxdur">
+                      İstəsəniz, növbəti ay üçün qabaqcadan ödəyə bilərsiniz.
+                    </Alert>
+                  )}
                   <form
                     className={s.field}
                     onSubmit={(e) => {

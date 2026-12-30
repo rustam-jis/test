@@ -115,7 +115,7 @@ export function ListItems({ children, label, columns, grid, framed }: { children
   )
 }
 
-export type ListField = { label: string; value: string }
+export type ListField = { label: string; value: string; /** The value in red: a debt. */ negative?: boolean }
 
 /** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. `compact` — the kit's compact=yes, bold=yes: 64 high cells, two in a row on phones too. */
 export function ListFields({ fields, compact, className }: { fields: ListField[]; compact?: boolean; className?: string }) {
@@ -124,7 +124,7 @@ export function ListFields({ fields, compact, className }: { fields: ListField[]
       {fields.map((field) => (
         <div key={field.label} className={s.field}>
           <dt className={s.subtitle}>{field.label}</dt>
-          <dd className={s.value}>{field.value}</dd>
+          <dd className={cx(s.value, field.negative && s.negative)}>{field.value}</dd>
         </div>
       ))}
     </dl>
