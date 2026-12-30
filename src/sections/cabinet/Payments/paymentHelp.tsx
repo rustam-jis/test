@@ -103,7 +103,7 @@ export function helpFor(now: Situation): PanelContext {
 
 const listFaq = {
   which: { question: 'Hansı təchizatçını seçim?', answer: 'Qaz üçün Azəriqaz, işıq üçün Azərişıq, su üçün Azərsu, istilik üçün Azəristiliktəchizat. Lift və MTK haqqı Mənzil-kommunal xidmətlərindədir.', stems: ['hansı', 'təchizatçı', 'qaz', 'işıq', 'istilik', 'lift', 'mtk'] },
-  noBill: { ...faq.noBill, answer: 'Əvvəl ödədiyiniz hesabların kodu öz təchizatçısının altında yazılıb. Orada yoxdursa, kodu təchizatçıdan soruşun.' },
+  noBill: { ...faq.noBill, answer: 'Əvvəl ödədiyiniz hesabların kodu “Şablonlarım” kartında yazılıb. Orada yoxdursa, kodu təchizatçıdan soruşun.' },
 } satisfies Record<string, Faq>
 
 export const utilitiesAnswers: Faq[] = [listFaq.noBill, ...answers.filter((item) => item !== faq.noBill), listFaq.which]

@@ -451,23 +451,10 @@
   gap: var(--space-md);
 }
 
-/* Saved codes under their provider, on the grey of a value cell */
-.savedCodes {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.savedCode {
+.templateStatus {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
-  border-radius: var(--radius-2xl);
-  background: var(--color-surface-quaternary);
 }
 
 .sideCard,
