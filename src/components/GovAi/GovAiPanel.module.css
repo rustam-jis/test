@@ -14,7 +14,8 @@
   padding: var(--space-lg);
   overflow-y: auto;
   border-radius: var(--radius-4xl);
-  background: var(--color-surface-primary);
+  /* background/surface/secondary in Figma */
+  background: var(--color-surface-quaternary);
 }
 
 .card > * {
@@ -98,7 +99,7 @@
   height: 28px;
   place-items: center;
   border-radius: var(--radius-full);
-  background: var(--color-surface-quaternary);
+  background: var(--color-surface-primary);
   color: var(--color-on-surface-secondary);
   font: var(--type-body-3-bold);
 }
@@ -229,6 +230,8 @@ details[open] .chevron {
     display: flex;
     width: 340px;
     max-width: 100%;
+    /* It lies over the page here, and the secondary surface is see-through */
+    background: linear-gradient(var(--color-surface-quaternary), var(--color-surface-quaternary)), var(--color-surface-primary);
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 0 0 var(--stroke-2xs) var(--color-border-primary);
   }
 
