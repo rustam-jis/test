@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import creditCardIcon from '../../../assets/cabinet/icons/credit-card-28.svg'
 import lockIcon from '../../../assets/cabinet/icons/lock-16.svg'
 import iconPencil from '../../../assets/cabinet/icons/pencil-line-24.svg'
@@ -131,7 +131,7 @@ function expiryError(value: string) {
 }
 
 /** The number and CVC stay in this form: only the last four digits leave it. */
-function NewCardForm({ onAdd }: { onAdd: (card: BankCard) => void }) {
+export function NewCardForm({ onAdd, submitLabel = 'Davam et', children }: { onAdd: (card: BankCard) => void; submitLabel?: string; /** Before the button. */ children?: ReactNode }) {
   const [name, setName] = useState('Namiq Məmmədov')
   const [number, setNumber] = useState('')
   const [expiry, setExpiry] = useState('')
@@ -170,8 +170,9 @@ function NewCardForm({ onAdd }: { onAdd: (card: BankCard) => void }) {
         <TextField label="CVC/CVV" placeholder="000" type="password" inputMode="numeric" autoComplete="cc-csc" value={cvc} onChange={(value) => setCvc(digits(value, 3))} />
       </div>
       <Alert large title="Eyniləşdirmə və yoxlanış üçün balansınızdan 0,10 ₼ silinəcək və geri qaytarılacaq." />
+      {children}
       <Button type="submit" size="large" disabled={!ready}>
-        Davam et
+        {submitLabel}
       </Button>
       <SecureNote>Kart məlumatları şifrələnmiş şəkildə saxlanılır</SecureNote>
     </form>

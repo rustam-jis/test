@@ -12,10 +12,12 @@ type GovAiInputProps = {
   onSend: () => void
   /** GovAI is answering: the next question can be written, but not sent yet. */
   busy?: boolean
+  /** A shorter one for a narrow place. */
+  placeholder?: string
 }
 
 /** Kit `GovAI / input`: a 64 pill; once something is written — a 132 box with the send button. Enter sends, Shift + Enter starts a new line. */
-export function GovAiInput({ value, onChange, onSend, busy }: GovAiInputProps) {
+export function GovAiInput({ value, onChange, onSend, busy, placeholder = 'Süni intellektdən soruş...' }: GovAiInputProps) {
   const ref = useRef<HTMLTextAreaElement>(null)
   const typing = value !== ''
   const canSend = value.trim() !== '' && !busy
@@ -51,7 +53,7 @@ export function GovAiInput({ value, onChange, onSend, busy }: GovAiInputProps) {
           ref={ref}
           rows={1}
           aria-label="GovAI-a sual"
-          placeholder="Süni intellektdən soruş..."
+          placeholder={placeholder}
           enterKeyHint="send"
           className={s.input}
           value={value}

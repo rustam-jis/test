@@ -461,9 +461,7 @@
 }
 
 .sideCard,
-.help,
 .formCard,
-.summary,
 .success {
   border-radius: var(--radius-4xl);
   background: var(--color-surface-primary);
@@ -491,30 +489,6 @@
   padding: var(--space-2xs) 0;
 }
 
-.help {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-  padding: var(--space-lg);
-}
-
-.helpText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  letter-spacing: var(--font-letter-spacing-dense);
-}
-
-.helpTitle {
-  color: var(--color-on-surface-primary);
-  font: var(--type-body-1-bold);
-}
-
-.helpNote {
-  color: var(--color-on-surface-secondary);
-  font: var(--type-body-3);
-}
-
 .formCard {
   display: flex;
   flex-direction: column;
@@ -532,11 +506,6 @@
 .hint {
   color: var(--color-on-surface-secondary);
   font: var(--type-caption-1);
-}
-
-/* Always in the page, so that the result is read out when it comes */
-.foundStatus:empty {
-  position: absolute;
 }
 
 .found {
@@ -615,27 +584,53 @@
   cursor: pointer;
 }
 
-.summary {
-  position: sticky;
-  top: var(--space-xl);
-}
-
-/* With the help card under it, it would slide over that card */
-.summary:not(:last-child) {
-  position: static;
-}
-
-.summaryTitle {
-  padding: var(--space-lg);
-}
-
-.summaryFooter {
+.choice {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  /* The divider, edge to edge; as in the kit it takes no height */
+  gap: var(--space-2xs);
+}
+
+/* Focused by the page when a step opens, not by the reader */
+.formCard:focus {
+  outline: none;
+}
+
+.doneSteps {
+  margin: 0;
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-4xl);
+  background: var(--color-surface-primary);
+  list-style: none;
+}
+
+.doneStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+}
+
+.doneStep + .doneStep {
   box-shadow: inset 0 var(--stroke-xs) 0 var(--color-border-primary);
+}
+
+.doneMark {
+  color: var(--color-accent-green);
+}
+
+.doneValue {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
+.toPay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
 }
 
 .facts {
@@ -664,30 +659,6 @@
   color: var(--color-on-surface-primary);
   font: var(--type-body-2-bold);
   text-align: right;
-}
-
-.facts .missing {
-  color: var(--color-on-surface-tertiary);
-}
-
-/* In the summary the value stands under its name */
-.summaryFacts {
-  gap: var(--space-md);
-  padding: var(--space-lg);
-}
-
-.summaryFacts > div {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-5xs);
-}
-
-.summaryFacts dt {
-  font: var(--type-body-3);
-}
-
-.summaryFacts dd {
-  text-align: left;
 }
 
 .total {
@@ -802,10 +773,6 @@
   .sideColumn {
     flex: none;
   }
-
-  .summary {
-    position: static;
-  }
 }
 
 @media (max-width: 767px) {
@@ -819,8 +786,7 @@
     padding-inline: var(--space-2xs);
   }
 
-  .formCard,
-  .help {
+  .formCard {
     padding: var(--space-md);
   }
 
@@ -828,10 +794,8 @@
     gap: var(--space-xl);
   }
 
-  .summaryTitle,
-  .summaryFacts,
-  .summaryFooter {
-    padding: var(--space-md);
+  .doneSteps {
+    padding-inline: var(--space-md);
   }
 
   .sideTitle,

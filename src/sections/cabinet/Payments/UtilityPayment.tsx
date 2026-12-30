@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import check36 from '../../../assets/cabinet/icons/check-36.svg'
+import circleCheck from '../../../assets/cabinet/icons/circle-check-20.svg'
 import iconCard from '../../../assets/cabinet/icons/credit-card-24.svg'
 import iconDownload from '../../../assets/cabinet/icons/download-20.svg'
 import radioOff from '../../../assets/cabinet/icons/radio-off.svg'
 import radioOn from '../../../assets/cabinet/icons/radio-on.svg'
-import { Alert } from '../../../components/Alert/Alert'
 import { BankCardMark } from '../../../components/BankCardMark/BankCardMark'
 import { Button } from '../../../components/Button/Button'
 import { Checkbox } from '../../../components/Checkbox/Checkbox'
 import { Chip } from '../../../components/Chip/Chip'
+import { GovAiPanel } from '../../../components/GovAi/GovAiPanel'
 import { IconBig } from '../../../components/IconBig/IconBig'
 import { ListFields, ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
@@ -18,32 +19,42 @@ import { formatManat } from '../../../data/cabinet'
 import {
   CODE_LENGTH,
   findSubscriber,
+  isSlip,
   mainCard,
+  MAX_AMOUNT,
+  MIN_AMOUNT,
   paymentsHref,
   subscriberAddress,
   utilitiesHref,
   type BankCard,
+  type Identification,
   type Payment,
   type Subscriber,
+  type Template,
   type Utility,
 } from '../../../data/cabinetPayments'
 import { cx } from '../../../lib/cx'
 import { addCard, addPayment, formatDay, formatTime, usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
-import { NewCardSheet, SecureNote } from './Cards'
-import { CodeHelp } from './CodeHelp'
+import { NewCardForm, SecureNote } from './Cards'
 import { PayeeMark, paymentsCrumb } from './PaidHistory'
+import { answers, helpFor, steps, type Situation } from './paymentHelp'
 import s from './Payments.module.css'
 
-const steps = ['Abonent', 'Məbləğ və üsul', 'Təsdiq']
-const quickAmounts = [20, 50, 100]
+const quickAmounts = [1, 3, 5, 10]
 const COMMISSION = 0
 const NEW = 'yeni'
+/** This long without a step forward — GovAI offers help with finding the code. */
+const STUCK_AFTER = 20_000
 
+type Step = 'abonent' | 'mebleg' | 'kart'
 type Done = { payment: Payment; subscriber: Subscriber; method: BankCard; number: string }
 
+const manat = (text: string) => Number(text.replace(',', '.')) || 0
+
 /**
- * Paying a provider (Figma 713:6196 → 704:2965 → 705:3184): find the subscriber, choose the amount and the card, done.
+ * Paying a provider, one step at a time in the main column: the subscriber's code → who it is and the amount → the card.
+ * A finished step folds into a row with "Dəyiş". GovAI stands on the right through all of it and speaks to the situation.
  * `?sablon=qaz` starts from a saved code; the code itself stays out of the address.
  */
 export function UtilityPaymentView({ utility }: { utility: Utility }) {
@@ -54,29 +65,60 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
   const [start] = useState(() => {
     const id = new URLSearchParams(window.location.search).get('sablon')
     const template = saved.find((item) => item.id === id)
-    return template ? findSubscriber(template.number, template.debt) : null
+    return template ? findSubscriber(template.number, utility.identifications[0], template.debt) : null
   })
+  const [step, setStep] = useState<Step>(start ? 'mebleg' : 'abonent')
+  const [identification, setIdentification] = useState(utility.identifications[0])
   const [code, setCode] = useState(start?.code ?? '')
   const [subscriber, setSubscriber] = useState(start)
   const [notFound, setNotFound] = useState(false)
+  const [stuck, setStuck] = useState(false)
   const [amountText, setAmountText] = useState(start?.debt ? start.debt.toFixed(2) : '')
   const [method, setMethod] = useState(cards[0]?.id ?? NEW)
   const [email, setEmail] = useState(false)
-  const [addingCard, setAddingCard] = useState(false)
   const [done, setDone] = useState<Done | null>(null)
 
-  const amount = subscriber ? Number(amountText.replace(',', '.')) || 0 : 0
+  const amount = manat(amountText)
+  const validAmount = amount >= MIN_AMOUNT && amount <= MAX_AMOUNT
 
-  const look = (value: string) => {
-    const found = findSubscriber(value, saved.find((item) => item.number === value)?.debt)
-    setCode(value)
-    setSubscriber(found)
-    setNotFound(!found)
-    setAmountText(found?.debt ? found.debt.toFixed(2) : '')
+  // Typing starts the wait again: only someone who has stopped is stuck
+  useEffect(() => {
+    if (step !== 'abonent') return
+    const timer = window.setTimeout(() => setStuck(true), STUCK_AFTER)
+    return () => window.clearTimeout(timer)
+  }, [step, code, identification])
+
+  // The button that was pressed is gone: focus goes to the new step
+  const section = useRef<HTMLElement>(null)
+  const shown = useRef(step)
+  useEffect(() => {
+    if (shown.current === step) return
+    shown.current = step
+    section.current?.focus()
+  }, [step])
+
+  const type = (value: string) => {
+    setCode(value.replace(/\D/g, '').slice(0, CODE_LENGTH))
+    setNotFound(false)
   }
 
+  const look = (value: string, by: Identification) => {
+    const found = findSubscriber(value, by, saved.find((item) => item.number === value)?.debt)
+    setIdentification(by)
+    setCode(value)
+    setNotFound(!found)
+    if (!found) return
+    // The same subscriber again: the amount already written stays
+    if (found.code !== subscriber?.code) setAmountText(found.debt ? found.debt.toFixed(2) : '')
+    setSubscriber(found)
+    setStuck(false)
+    setStep('mebleg')
+  }
+  // Saved codes are of the first kind
+  const lookSaved = (item: Template) => look(item.number, utility.identifications[0])
+
   const pay = (card: BankCard) => {
-    if (!subscriber || amount <= 0) return
+    if (!subscriber || !validAmount) return
     const now = new Date()
     const random = (length: number) => String(Math.floor(Math.random() * 9 * 10 ** (length - 1)) + 10 ** (length - 1))
     const template = saved.find((item) => item.number === subscriber.code)
@@ -103,11 +145,40 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
     })
   }
 
-  const submit = () => {
-    const card = cards.find(({ id }) => id === method)
-    if (card) pay(card)
-    else setAddingCard(true)
-  }
+  const situation: Situation = done
+    ? { step: 'hazir' }
+    : step === 'abonent'
+      ? { step, identification, stuck, notFound, meant: identification.kind === 'kod' ? saved.find((item) => isSlip(code, item.number)) : undefined, onMeant: lookSaved }
+      : step === 'mebleg'
+        ? { step, debt: subscriber?.debt ?? 0, amount }
+        : { step, newCard: method === NEW }
+
+  const chosen = cards.find(({ id }) => id === method)
+  const number = done ? steps.length + 1 : { abonent: 1, mebleg: 2, kart: 3 }[step]
+  const payLabel = `Ödə · ${formatManat(amount + COMMISSION)}`
+
+  const beforePaying = (
+    <>
+      <div className={s.email}>
+        <Checkbox checked={email} onChange={setEmail} label="Qəbzi e-poçtama göndər" />
+        <span aria-hidden="true" onClick={() => setEmail(!email)}>
+          Qəbzi e-poçtama göndər
+        </span>
+      </div>
+      <div className={s.toPay}>
+        <Facts
+          facts={[
+            ['Məbləğ', formatManat(amount)],
+            ['Komissiya', formatManat(COMMISSION)],
+          ]}
+        />
+        <div className={s.total}>
+          <span>Cəmi:</span>
+          <span className={s.totalValue}>{formatManat(amount + COMMISSION)}</span>
+        </div>
+      </div>
+    </>
+  )
 
   return (
     <>
@@ -115,7 +186,7 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
         links={[paymentsCrumb, { label: 'Kommunal', href: utilitiesHref }]}
         title={utility.name}
         subtitle={utility.service}
-        aside={<Stepper steps={steps} current={done ? steps.length + 1 : subscriber ? 2 : 1} doneLabel="Ödəniş tamamlandı" />}
+        aside={<Stepper steps={steps} current={number} doneLabel="Ödəniş tamamlandı" />}
         mark={
           utility.icon ? (
             <span className={cx(s.headIcon, s.headIconBrand)}>
@@ -129,64 +200,137 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
         }
       />
 
-      {done ? (
-        <Success done={done} utility={utility} />
-      ) : (
-        <div className={s.columns}>
-          <div className={cx(s.mainColumn, s.stack)}>
-            <SubscriberCard
-              code={code}
-              subscriber={subscriber}
-              notFound={notFound}
-              onCode={(value) => {
-                setCode(value.replace(/\D/g, '').slice(0, CODE_LENGTH))
-                setSubscriber(null)
-                setNotFound(false)
-              }}
-              onCheck={() => look(code)}
-            />
-            {!subscriber && saved.length > 0 && (
-              <section aria-labelledby="sablon-kodlar" className={s.sideCard}>
-                <div className={s.sideTitle}>
-                  <PageTitle id="sablon-kodlar">Şablon abonent kodları</PageTitle>
-                </div>
-                <div className={s.plainRows}>
-                  <ListItems>
-                    {saved.map((item) => (
-                      <ListItem key={item.id} onClick={() => look(item.number)} leading={<PayeeMark payee={item} />} title={`Ev · ${item.name}`} subtitle={`${item.number} · ${subscriberAddress}`} />
-                    ))}
-                  </ListItems>
-                </div>
-              </section>
-            )}
-            {subscriber && (
-              <>
-                <section aria-labelledby="odenis-meblegi" className={s.formCard}>
+      <div className={s.columns}>
+        <div className={cx(s.mainColumn, s.stack)}>
+          {done ? (
+            <Success done={done} utility={utility} />
+          ) : (
+            <>
+              {subscriber && step !== 'abonent' && (
+                <ul aria-label="Tamamlanan addımlar" className={s.doneSteps}>
+                  <DoneStep label={identification.field} value={`${subscriber.code} · ${subscriber.name}`} onEdit={() => setStep('abonent')} />
+                  {step === 'kart' && <DoneStep label="Məbləğ" value={formatManat(amount)} onEdit={() => setStep('mebleg')} />}
+                </ul>
+              )}
+
+              {step === 'abonent' && (
+                <>
+                  <section ref={section} tabIndex={-1} aria-labelledby="abonent-melumatlari" className={s.formCard}>
+                    <PageTitle id="abonent-melumatlari" small>Abonent məlumatları</PageTitle>
+                    <form
+                      className={s.field}
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        if (code.length === CODE_LENGTH) look(code, identification)
+                      }}
+                    >
+                      {utility.identifications.length > 1 && (
+                        <div role="group" aria-labelledby="identifikasiya-tipi" className={s.choice}>
+                          <p id="identifikasiya-tipi" className={s.hint}>
+                            İdentifikasiya tipi
+                          </p>
+                          <div className={s.quick}>
+                            {utility.identifications.map((item) => (
+                              <Chip
+                                key={item.id}
+                                selected={item.id === identification.id}
+                                onClick={() => {
+                                  setIdentification(item)
+                                  setNotFound(false)
+                                  // A code is a code for households and businesses; an application number is another number
+                                  if (item.kind !== identification.kind) setCode('')
+                                }}
+                              >
+                                {item.label}
+                              </Chip>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <TextField
+                        label={identification.field}
+                        placeholder={identification.kind === 'kod' ? '10 rəqəmli kodu daxil edin' : '10 rəqəmli nömrəni daxil edin'}
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={code}
+                        error={notFound ? (identification.kind === 'kod' ? 'Abonent tapılmadı. Kodu yoxlayın.' : 'Müraciət tapılmadı. Nömrəni yoxlayın.') : undefined}
+                        onChange={type}
+                      />
+                      <Button type="submit" size="large" disabled={code.length !== CODE_LENGTH}>
+                        Davam et
+                      </Button>
+                    </form>
+                  </section>
+                  {saved.length > 0 && (
+                    <section aria-labelledby="sablon-kodlar" className={s.sideCard}>
+                      <div className={s.sideTitle}>
+                        <PageTitle id="sablon-kodlar">Şablon abonent kodları</PageTitle>
+                      </div>
+                      <div className={s.plainRows}>
+                        <ListItems>
+                          {saved.map((item) => (
+                            <ListItem key={item.id} onClick={() => lookSaved(item)} leading={<PayeeMark payee={item} />} title={`Ev · ${item.name}`} subtitle={`${item.number} · ${subscriberAddress}`} />
+                          ))}
+                        </ListItems>
+                      </div>
+                    </section>
+                  )}
+                </>
+              )}
+
+              {step === 'mebleg' && subscriber && (
+                <section ref={section} tabIndex={-1} aria-labelledby="odenis-meblegi" className={s.formCard}>
                   <PageTitle id="odenis-meblegi" small>Ödəniş məbləği</PageTitle>
-                  <div className={s.field}>
+                  <ListFields
+                    compact
+                    className={s.found}
+                    fields={[
+                      { label: 'Abonent', value: subscriber.name },
+                      { label: 'Ünvan', value: subscriber.address },
+                      { label: 'Tarif', value: subscriber.tariff },
+                      { label: 'Cari borc', value: formatManat(subscriber.debt) },
+                    ]}
+                  />
+                  <form
+                    className={s.field}
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (validAmount) setStep('kart')
+                    }}
+                  >
                     <TextField
                       label="Məbləğ (₼)"
                       placeholder="0.00"
                       inputMode="decimal"
                       autoComplete="off"
                       value={amountText}
+                      error={amount > MAX_AMOUNT ? `Ən çoxu ${formatManat(MAX_AMOUNT)} ödəmək olar.` : undefined}
                       onChange={(value) => /^\d{0,5}([.,]\d{0,2})?$/.test(value) && setAmountText(value)}
                     />
+                    <p className={s.hint}>
+                      Min. {formatManat(MIN_AMOUNT)}, maks. {formatManat(MAX_AMOUNT)}
+                    </p>
                     <div role="group" aria-label="Sürətli məbləğ" className={s.quick}>
-                      {[...(subscriber.debt ? [subscriber.debt] : []), ...quickAmounts].map((value, i) => {
-                        const isDebt = i === 0 && subscriber.debt > 0
-                        return (
-                          <Chip key={isDebt ? 'borc' : value} type={isDebt ? 'red' : 'white'} selected={amount === value} onClick={() => setAmountText(value.toFixed(2))}>
-                            {isDebt ? `${formatManat(value)} · borc` : `${value} ₼`}
-                          </Chip>
-                        )
-                      })}
+                      {subscriber.debt > 0 && (
+                        <Chip type="red" selected={amount === subscriber.debt} onClick={() => setAmountText(subscriber.debt.toFixed(2))}>
+                          {`${formatManat(subscriber.debt)} · borc`}
+                        </Chip>
+                      )}
+                      {quickAmounts.map((value) => (
+                        <Chip key={value} onClick={() => setAmountText(Math.min(amount + value, MAX_AMOUNT).toFixed(2))}>
+                          {`+ ${value} ₼`}
+                        </Chip>
+                      ))}
                     </div>
-                  </div>
-                  <p className={s.hint}>Artıq ödənilən məbləğ növbəti ayın hesabına keçirilir.</p>
+                    <Button type="submit" size="large" disabled={!validAmount}>
+                      Davam et
+                    </Button>
+                  </form>
                 </section>
+              )}
 
-                <section aria-labelledby="odenis-usulu" className={s.formCard}>
+              {step === 'kart' && (
+                <section ref={section} tabIndex={-1} aria-labelledby="odenis-usulu" className={s.formCard}>
                   <PageTitle id="odenis-usulu" small>Ödəniş üsulu</PageTitle>
                   <div role="radiogroup" aria-labelledby="odenis-usulu" className={s.methods}>
                     {cards.map((card) => (
@@ -201,105 +345,50 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
                     ))}
                     <Method checked={method === NEW} onChoose={() => setMethod(NEW)} leading={<IconBig src={iconCard} />} title="Yeni kart ilə ödə" note="Visa, Mastercard" />
                   </div>
-                  <div className={s.email}>
-                    <Checkbox checked={email} onChange={setEmail} label="Qəbzi e-poçtama göndər" />
-                    <span aria-hidden="true" onClick={() => setEmail(!email)}>
-                      Qəbzi e-poçtama göndər
-                    </span>
-                  </div>
+                  {chosen ? (
+                    <div className={s.field}>
+                      {beforePaying}
+                      <Button size="large" onClick={() => pay(chosen)}>
+                        {payLabel}
+                      </Button>
+                      <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
+                    </div>
+                  ) : (
+                    <NewCardForm
+                      submitLabel={payLabel}
+                      onAdd={(card) => {
+                        addCard(card)
+                        pay(card)
+                      }}
+                    >
+                      {beforePaying}
+                    </NewCardForm>
+                  )}
                 </section>
-              </>
-            )}
-          </div>
-
-          <div className={s.sideColumn}>
-            <aside aria-labelledby="odenis-xulasesi" className={s.summary}>
-              <div className={s.summaryTitle}>
-                <PageTitle id="odenis-xulasesi" small>Ödəniş xülasəsi</PageTitle>
-              </div>
-              <Facts
-                className={s.summaryFacts}
-                facts={[
-                  ...(subscriber
-                    ? ([
-                        ['Təchizatçı', utility.name],
-                        ['Abonent kodu', subscriber.code],
-                      ] as [string, string][])
-                    : []),
-                  ['Məbləğ', amount > 0 ? formatManat(amount) : undefined],
-                  ['Komissiya', subscriber ? formatManat(COMMISSION) : undefined],
-                ]}
-              />
-              <div className={s.summaryFooter}>
-                <div className={s.total}>
-                  <span>Cəmi:</span>
-                  <span className={s.totalValue}>{formatManat(amount + COMMISSION)}</span>
-                </div>
-                <Button size="large" disabled={amount <= 0} onClick={submit}>
-                  {amount > 0 ? `Ödə · ${formatManat(amount + COMMISSION)}` : 'Ödə'}
-                </Button>
-                <SecureNote>Ödəniş 3D Secure ilə qorunur</SecureNote>
-                <Alert tone="positive" title="Ödəniş dərhal qeydə alınır">Məbləğ 1 iş günü ərzində təchizatçının hesabında əks olunur.</Alert>
-              </div>
-            </aside>
-            {/* Only while the code is being looked for */}
-            {!subscriber && <CodeHelp />}
-          </div>
+              )}
+            </>
+          )}
         </div>
-      )}
 
-      <NewCardSheet
-        open={addingCard}
-        onClose={() => setAddingCard(false)}
-        onAdd={(card) => {
-          addCard(card)
-          setAddingCard(false)
-          pay(card)
-        }}
-      />
+        <GovAiPanel context={helpFor(situation)} knows={answers} />
+      </div>
     </>
   )
 }
 
-function SubscriberCard({ code, subscriber, notFound, onCode, onCheck }: { code: string; subscriber: Subscriber | null; notFound: boolean; onCode: (value: string) => void; onCheck: () => void }) {
-  const ready = code.length === CODE_LENGTH
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    if (ready) onCheck()
-  }
+/** A finished step: what was given, and the way back to it. */
+function DoneStep({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
   return (
-    <section aria-labelledby="abonent-melumatlari" className={s.formCard}>
-      <PageTitle id="abonent-melumatlari" small>Abonent məlumatları</PageTitle>
-      <form className={s.field} onSubmit={submit}>
-        <TextField
-          label="Abonent kodu"
-          placeholder="10 rəqəmli kodu daxil edin"
-          inputMode="numeric"
-          autoComplete="off"
-          value={code}
-          error={notFound ? 'Abonent tapılmadı. Kodu yoxlayıb yenidən cəhd edin.' : undefined}
-          onChange={onCode}
-        />
-        <Button type="submit" size="large" disabled={!ready}>
-          Yoxla
-        </Button>
-      </form>
-      {!subscriber && <p className={s.hint}>Abonent kodu kommunal qəbzin yuxarı hissəsində, “Abonent kodu” sətrində qeyd olunur.</p>}
-      <div role="status" className={s.foundStatus}>
-        {subscriber && (
-          <ListFields
-            compact
-            className={s.found}
-            fields={[
-              { label: 'Abonent', value: subscriber.name },
-              { label: 'Ünvan', value: subscriber.address },
-              { label: 'Tarif', value: subscriber.tariff },
-              { label: 'Cari borc', value: formatManat(subscriber.debt) },
-            ]}
-          />
-        )}
-      </div>
-    </section>
+    <li className={s.doneStep}>
+      <MaskIcon src={circleCheck} size={20} className={s.doneMark} />
+      <span className={s.methodText}>
+        <span className={s.methodNote}>{label}</span>
+        <span className={s.doneValue}>{value}</span>
+      </span>
+      <Button variant="secondary" size="small" onClick={onEdit}>
+        Dəyiş<span className="visually-hidden">: {label}</span>
+      </Button>
+    </li>
   )
 }
 
@@ -318,13 +407,13 @@ function Method({ checked, onChoose, leading, title, note }: { checked: boolean;
   )
 }
 
-function Facts({ facts, className }: { facts: [string, string | undefined][]; className?: string }) {
+function Facts({ facts, className }: { facts: [string, string][]; className?: string }) {
   return (
     <dl className={cx(s.facts, className)}>
       {facts.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd className={value ? undefined : s.missing}>{value ?? '—'}</dd>
+          <dd>{value}</dd>
         </div>
       ))}
     </dl>

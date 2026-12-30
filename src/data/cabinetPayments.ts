@@ -116,24 +116,45 @@ export type Utility = Payee & {
   /** Under the name on the payment page. */
   service: string
   icon?: string
+  /** Ways to name the payer; the first is chosen at the start. */
+  identifications: Identification[]
 }
 
+/** `kind`: an abonent kodu is on the bill, a müraciət nömrəsi is not. */
+export type Identification = { id: string; label: string; field: string; kind: 'kod' | 'muraciet'; tariff: string }
+
+const code: Identification = { id: 'kod', label: 'Abonent kodu', field: 'Abonent kodu', kind: 'kod', tariff: 'Əhali' }
+const household: Identification = { ...code, id: 'ehali', label: 'Abonent kodu (əhali)' }
+const business: Identification = { ...code, id: 'qeyri-ehali', label: 'Abonent kodu (qeyri-əhali)', tariff: 'Qeyri-əhali' }
+const request: Identification = { id: 'muraciet', label: 'Müraciət nömrəsi', field: 'Müraciət nömrəsi', kind: 'muraciet', tariff: 'Əhali' }
+
 export const utilities: Utility[] = [
-  { id: 'azeriqaz', name: 'Azəriqaz İB', kind: 'Təbii qaz · Əhali və qeyri-əhali', service: 'Təbii qaz · Əhali', ...qaz },
-  { id: 'azerisiq', name: 'Azərişıq ASC', kind: 'Elektrik enerjisi', service: 'Elektrik enerjisi · Əhali', ...isiq },
-  { id: 'azersu', name: 'Azərsu ASC', kind: 'Su təchizatı və kanalizasiya', service: 'Su təchizatı · Əhali', ...su },
-  { id: 'istilik', name: 'Azəristiliktəchizat ASC', kind: 'İstilik təchizatı', service: 'İstilik təchizatı · Əhali', ...qaz },
-  { id: 'menzil', name: 'Mənzil-kommunal xidmətləri', kind: 'Lift, xidmət haqqı, MTK', service: 'Lift, xidmət haqqı, MTK', icon: iconBuilding },
+  { id: 'azeriqaz', name: 'Azəriqaz İB', kind: 'Təbii qaz · Əhali və qeyri-əhali', service: 'Təbii qaz', identifications: [household, business], ...qaz },
+  { id: 'azerisiq', name: 'Azərişıq ASC', kind: 'Elektrik enerjisi', service: 'Elektrik enerjisi', identifications: [household, business, request], ...isiq },
+  { id: 'azersu', name: 'Azərsu ASC', kind: 'Su təchizatı və kanalizasiya', service: 'Su təchizatı', identifications: [code], ...su },
+  { id: 'istilik', name: 'Azəristiliktəchizat ASC', kind: 'İstilik təchizatı', service: 'İstilik təchizatı', identifications: [code], ...qaz },
+  { id: 'menzil', name: 'Mənzil-kommunal xidmətləri', kind: 'Lift, xidmət haqqı, MTK', service: 'Lift, xidmət haqqı, MTK', identifications: [code], icon: iconBuilding },
 ]
 
 export type Subscriber = { code: string; name: string; address: string; tariff: string; debt: number }
 
 export const CODE_LENGTH = 10
 
-/** Demo answer of the provider: any 10-digit code is found, except all zeros. Replace with the provider's API. */
-export function findSubscriber(code: string, debt = 0): Subscriber | null {
-  if (code.length !== CODE_LENGTH || /^0+$/.test(code)) return null
-  return { code, name: 'Namiq M.', address: subscriberAddress, tariff: 'Əhali', debt }
+export const MIN_AMOUNT = 0.01
+export const MAX_AMOUNT = 5000
+
+/** One digit wrong, or two neighbours swapped. */
+export function isSlip(typed: string, real: string) {
+  if (typed.length !== real.length) return false
+  const wrong = [...real].flatMap((digit, i) => (digit === typed[i] ? [] : [i]))
+  const [a, b] = wrong
+  return wrong.length === 1 || (wrong.length === 2 && b === a + 1 && typed[a] === real[b] && typed[b] === real[a])
+}
+
+/** Demo answer of the provider: any 10-digit number is found, except all zeros and a slip in a saved code. Replace with the provider's API. */
+export function findSubscriber(number: string, { tariff }: Identification, debt = 0): Subscriber | null {
+  if (number.length !== CODE_LENGTH || /^0+$/.test(number) || templates.some((item) => isSlip(number, item.number))) return null
+  return { code: number, name: 'Namiq M.', address: subscriberAddress, tariff, debt }
 }
 
 export const subscriberAddress = 'Bakı ş., Nəsimi r-nu'

@@ -64,6 +64,13 @@
   margin-bottom: calc(var(--space-xl) - 112px);
 }
 
+/* GovAiPanel is a pill at the bottom only here */
+@media (max-width: 1179px) {
+  .page:has([data-govai-panel]) .shell {
+    padding-bottom: 112px;
+  }
+}
+
 .copyright {
   color: var(--color-on-surface-tertiary);
   font: var(--type-caption-1);
