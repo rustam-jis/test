@@ -451,13 +451,23 @@
   gap: var(--space-md);
 }
 
-.sideColumn {
+/* Saved codes under their provider, on the grey of a value cell */
+.savedCodes {
   display: flex;
-  flex: 0 0 300px;
   flex-direction: column;
-  align-self: stretch;
-  gap: var(--space-md);
-  min-width: 0;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savedCode {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-quaternary);
 }
 
 .sideCard,
@@ -792,8 +802,7 @@
     align-items: stretch;
   }
 
-  .mainColumn,
-  .sideColumn {
+  .mainColumn {
     flex: none;
   }
 }

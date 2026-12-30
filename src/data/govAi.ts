@@ -4,7 +4,7 @@ import iconShield from '../assets/cabinet/icons/shield-alert-24.svg'
 import iconBulb from '../assets/cabinet/icons/lightbulb-24.svg'
 import type { LozengeType } from '../components/Lozenge/Lozenge'
 import { cabinetBase } from '../lib/cabinetPath'
-import { bankCards, mainCard, paidHistoryHref, paymentsHref, utilitiesHref } from './cabinetPayments'
+import { bankCards, mainCard, paidHistoryHref, utilitiesHref } from './cabinetPayments'
 import { documentsBase } from './documents'
 import { answerFor, searchCatalog } from './search'
 
@@ -371,16 +371,6 @@ export const assistants = {
       { label: 'Müqaviləni imzala', href: `${documentsBase}/muqavileler/m-114900` },
       { label: 'Əməkhaqqı kartını dəyiş', href: '#' },
       { label: 'Əmək pensiyasını hesabla', href: '#' },
-    ],
-  },
-  kommunal: {
-    question: 'Abonent kodunu tapa bilmirsiniz?',
-    note: 'Kod kommunal qəbzin yuxarı hissəsindədir. Birlikdə tapaq.',
-    action: { label: 'Kodu tapaq', href: askHref('abonent-kodu') },
-    links: [
-      { label: 'Borclarıma bax', href: paymentsHref },
-      { label: 'Ödəniş tarixçəsi', href: paidHistoryHref },
-      { label: 'İstehlakçının adını dəyiş', href: '#' },
     ],
   },
 } satisfies Record<string, AssistantContent>

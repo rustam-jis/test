@@ -68,7 +68,7 @@ export function GovAiPanel({ context, knows }: { context: PanelContext; /** Ever
     >
       <button type="button" data-expand className={s.pill} aria-expanded={open} aria-controls={id} onClick={() => toggle(true)}>
         <GovAiOrb size={40} />
-        {context.title}
+        <span>{context.title}</span>
       </button>
 
       <div id={id} className={s.card}>
