@@ -69,6 +69,43 @@ export const jobs: Job[] = workplaces
 
 export const contractHref = (contract: CitizenDocument) => documentHref(contracts, contract)
 
+/* ── İş yerinə dair arayış ────────────────────────────── */
+
+export const certificateHref = `${workHref}/arayis`
+export const certificatesHref = typeHref(certificates)
+export const contractsHref = `${typeHref(contracts)}#is`
+
+const ready = certificates.categories.flatMap((category) => category.documents).find((document) => document.id === 'r-101450')!
+/** The one the citizen already has: it may be enough. */
+export const readyCertificate = {
+  href: documentHref(certificates, ready),
+  until: ready.fields.find((field) => field.label === 'Etibarlılıq müddəti')!.value,
+}
+
+export const purposes = [
+  { id: 'viza', label: 'Viza' },
+  { id: 'kredit', label: 'Kredit' },
+  { id: 'ipoteka', label: 'İpoteka' },
+  { id: 'diger', label: 'Digər' },
+] as const
+export type Purpose = (typeof purposes)[number]['id']
+export const purposeText = (id: Purpose) => (id === 'diger' ? 'Digər' : `${purposes.find((item) => item.id === id)!.label} almaq üçün`)
+
+export const embassies = ['Fransa Səfirliyi', 'İtaliya Konsulluğu', 'İspaniya Səfirliyi', 'Almaniya Səfirliyi']
+
+const PHONE_LENGTH = 9
+
+/** The digits after +994, however the number is written: 050…, 50…, +994 50…; `off` — how many are missing (below 0) or too many. */
+export function readPhone(text: string) {
+  const all = text.replace(/\D/g, '')
+  const digits = all.startsWith('994') ? all.slice(3) : all.replace(/^0/, '')
+  return { digits, off: digits.length - PHONE_LENGTH }
+}
+
+export const formatPhone = (digits: string) => `+994 (${digits.slice(0, 2)}) ${[digits.slice(2, 5), digits.slice(5, 7), digits.slice(7)].filter(Boolean).join(' ')}`
+
+export const validEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(text)
+
 type Row = { title: string; subtitle?: string; icon: string; href: string; status?: { label: string; type: LozengeType } }
 
 export const workRequests: Row[] = [
@@ -90,7 +127,7 @@ export const workServices: Row[] = [
 ]
 
 export const jobActions: Row[] = [
-  { title: 'İş yerinə dair arayış', icon: iconCertificate, href: '#' },
+  { title: 'İş yerinə dair arayış', icon: iconCertificate, href: certificateHref },
   { title: 'Əməkhaqqı kartını dəyiş', icon: iconCard, href: '#' },
 ]
 

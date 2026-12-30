@@ -503,6 +503,24 @@
   gap: var(--space-md);
 }
 
+.inlineLink {
+  color: var(--color-on-surface-quaternary);
+  text-decoration: underline;
+}
+
+/* Several questions in one form */
+.formSteps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.choiceLabel {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
 .hint {
   color: var(--color-on-surface-secondary);
   font: var(--type-caption-1);

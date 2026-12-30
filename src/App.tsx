@@ -24,7 +24,7 @@ function Home({ path }: { path: string }) {
   return <HomeV6Page />
 }
 
-/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq and its workplaces; `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/govai(/tarixce)` → GovAI chat and its history; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
+/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq, its workplaces and `/arayis` (İş yerinə dair arayış); `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/govai(/tarixce)` → GovAI chat and its history; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
 export function App() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === '/kabinet') return <CabinetPage />

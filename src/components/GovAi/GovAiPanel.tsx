@@ -85,7 +85,7 @@ export function GovAiPanel({ context, knows }: { context: PanelContext; /** Ever
           {reply ? (
             <div key="cavab" className={s.said}>
               <p className={s.asked}>{reply.question}</p>
-              <p className={s.answer}>{reply.answer ?? 'Bu suala burada cavab verə bilmirəm. GovAI söhbətində soruşsanız, ödəniş səhifəsindən çıxacaqsınız.'}</p>
+              <p className={s.answer}>{reply.answer ?? 'Bu suala burada cavab verə bilmirəm. GovAI söhbətində soruşsanız, bu səhifədən çıxacaqsınız.'}</p>
             </div>
           ) : (
             <div key={context.id} className={s.said}>

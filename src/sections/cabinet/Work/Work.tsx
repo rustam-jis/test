@@ -7,7 +7,7 @@ import { TextButton } from '../../../components/TextButton/TextButton'
 import { workHref } from '../../../data/cabinetHome'
 import { catalogEntry } from '../../../data/categoryHub'
 import type { CitizenDocument } from '../../../data/documents'
-import { contractHref, iconContract, jobActions, jobs, servicesHref, workRequests, workServices, type Job } from '../../../data/work'
+import { certificateHref, contractHref, iconContract, jobActions, jobs, servicesHref, workRequests, workServices, type Job } from '../../../data/work'
 import { Card, ExpiredCard, PageHeader } from '../PageParts/PageParts'
 import s from './Work.module.css'
 
@@ -38,7 +38,7 @@ export function WorkView() {
             </div>
           </div>
           <div className={s.jobActions}>
-            <Button href="#" aria-label={`${job.employer} — arayış al`}>
+            <Button href={certificateHref} aria-label={`${job.employer} — arayış al`}>
               Arayış al
             </Button>
             <TextButton href={job.href} iconRight={arrowRight}>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import check36 from '../../../assets/cabinet/icons/check-36.svg'
-import circleCheck from '../../../assets/cabinet/icons/circle-check-20.svg'
 import iconCard from '../../../assets/cabinet/icons/credit-card-24.svg'
 import iconDownload from '../../../assets/cabinet/icons/download-20.svg'
 import radioOff from '../../../assets/cabinet/icons/radio-off.svg'
@@ -38,6 +37,7 @@ import { cx } from '../../../lib/cx'
 import { addCard, addPayment, formatDay, formatTime, usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
 import { NewCardForm, SecureNote } from './Cards'
+import { DoneStep, Facts } from './FlowParts'
 import { PayeeMark, paymentsCrumb } from './PaidHistory'
 import { answers, helpFor, steps, type Situation } from './paymentHelp'
 import s from './Payments.module.css'
@@ -382,22 +382,6 @@ export function UtilityPaymentView({ utility }: { utility: Utility }) {
   )
 }
 
-/** A finished step: what was given, and the way back to it. */
-function DoneStep({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
-  return (
-    <li className={s.doneStep}>
-      <MaskIcon src={circleCheck} size={20} className={s.doneMark} />
-      <span className={s.methodText}>
-        <span className={s.methodNote}>{label}</span>
-        <span className={s.doneValue}>{value}</span>
-      </span>
-      <Button variant="secondary" size="small" onClick={onEdit}>
-        Dəyiş<span className="visually-hidden">: {label}</span>
-      </Button>
-    </li>
-  )
-}
-
 /** Kit list_item with a radio, in a frame of its own: 1px, or 2px brand when chosen. */
 function Method({ checked, onChoose, leading, title, note }: { checked: boolean; onChoose: () => void; leading: ReactNode; title: string; note: string }) {
   return (
@@ -410,19 +394,6 @@ function Method({ checked, onChoose, leading, title, note }: { checked: boolean;
       </span>
       <MaskIcon src={checked ? radioOn : radioOff} size={24} className={checked ? s.radioOn : s.radioOff} />
     </label>
-  )
-}
-
-function Facts({ facts, className }: { facts: [string, string][]; className?: string }) {
-  return (
-    <dl className={cx(s.facts, className)}>
-      {facts.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
   )
 }
 
