@@ -20,6 +20,8 @@ type ListItemProps = {
   subtitle?: string
   /** Kit `.list_item_trailing` · lozenge + chevron. On phones it moves under the text. */
   status?: ReactNode
+  /** A button of its own in a row that is a link ("Ödə"); the two never nest. On phones it moves under the text, like `status`. */
+  action?: ReactNode
   /** Kit `.list_item_trailing` · counter before the chevron. */
   counter?: ReactNode
   /** Kit `.list_item_trailing` · text (an amount, a value), kept on the right on phones too. */
@@ -33,14 +35,14 @@ type ListItemProps = {
 }
 
 /** Kit `list_item` (leading + center + trailing, 72 high) as a link or a button. Put it in a `ListItems` list. */
-export function ListItem({ href, onClick, icon, leading, title, titleAfter, subtitle, status, counter, value, chevron = true, expandable, details }: ListItemProps) {
-  const stretched = Boolean(titleAfter && href)
+export function ListItem({ href, onClick, icon, leading, title, titleAfter, subtitle, status, action, counter, value, chevron = true, expandable, details }: ListItemProps) {
+  const stretched = Boolean((titleAfter || action) && href)
   const parts = (
     <>
       {icon ? <IconBig src={icon} /> : leading}
       <span className={s.content}>
         <span className={s.center}>
-          {titleAfter ? (
+          {titleAfter || stretched ? (
             <span className={s.titleLine}>
               {stretched ? (
                 <a href={href} className={cx(s.title, s.stretchedLink)}>
@@ -49,7 +51,7 @@ export function ListItem({ href, onClick, icon, leading, title, titleAfter, subt
               ) : (
                 <span className={s.title}>{title}</span>
               )}
-              <span className={s.titleAfter}>{titleAfter}</span>
+              {titleAfter && <span className={s.titleAfter}>{titleAfter}</span>}
             </span>
           ) : (
             <span className={s.title}>{title}</span>
@@ -57,6 +59,7 @@ export function ListItem({ href, onClick, icon, leading, title, titleAfter, subt
           {subtitle && <span className={s.subtitle}>{subtitle}</span>}
         </span>
         {status}
+        {action && <span className={s.titleAfter}>{action}</span>}
       </span>
       {value !== undefined && <span className={s.value}>{value}</span>}
       {counter}

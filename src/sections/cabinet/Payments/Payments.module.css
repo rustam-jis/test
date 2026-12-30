@@ -451,12 +451,6 @@
   gap: var(--space-md);
 }
 
-.templateStatus {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
 .sideCard,
 .formCard,
 .success {

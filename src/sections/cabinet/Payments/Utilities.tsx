@@ -5,7 +5,7 @@ import { ListItem, ListItems } from '../../../components/ListItem/ListItem'
 import { Lozenge } from '../../../components/Lozenge/Lozenge'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { formatManat } from '../../../data/cabinet'
-import { templateHref, utilities, utilitiesHref, type Template } from '../../../data/cabinetPayments'
+import { templateHref, utilities, utilitiesHref } from '../../../data/cabinetPayments'
 import { cx } from '../../../lib/cx'
 import { usePayments } from '../../../lib/payments'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
@@ -59,7 +59,21 @@ export function UtilitiesView() {
               <div className={s.fullRows}>
                 <ListItems>
                   {templates.map((item) => (
-                    <ListItem key={item.id} leading={<PayeeMark payee={item} />} title={item.name} subtitle={item.number} chevron={false} status={<TemplateStatus template={item} />} />
+                    <ListItem
+                      key={item.id}
+                      href={templateHref(item)}
+                      leading={<PayeeMark payee={item} />}
+                      title={item.name}
+                      subtitle={item.number}
+                      status={!item.debt && <Lozenge type="positive">Borc yoxdur</Lozenge>}
+                      action={
+                        item.debt && (
+                          <Button href={templateHref(item)} size="small" aria-label={`${item.name}: ödə, ${formatManat(item.debt)}`}>
+                            Ödə · {formatManat(item.debt)}
+                          </Button>
+                        )
+                      }
+                    />
                   ))}
                 </ListItems>
               </div>
@@ -70,18 +84,5 @@ export function UtilitiesView() {
         <GovAiPanel context={utilitiesHelp(templates)} knows={utilitiesAnswers} />
       </div>
     </>
-  )
-}
-
-/** What is owed on a template and the way to pay it, also ahead. */
-function TemplateStatus({ template }: { template: Template }) {
-  const { name, debt } = template
-  return (
-    <span className={s.templateStatus}>
-      {!debt && <Lozenge type="positive">Borc yoxdur</Lozenge>}
-      <Button href={templateHref(template)} size="small" variant={debt ? 'primary' : 'secondary'} aria-label={debt ? `${name}: ödə, ${formatManat(debt)}` : `${name}: ödə`}>
-        {debt ? `Ödə · ${formatManat(debt)}` : 'Ödə'}
-      </Button>
-    </span>
   )
 }
