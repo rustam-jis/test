@@ -3,7 +3,6 @@ import arrowUp from '../../assets/icons/arrow-up.svg'
 import mic from '../../assets/icons/mic.svg'
 import { cx } from '../../lib/cx'
 import { MaskIcon } from '../MaskIcon/MaskIcon'
-import { GovAiOrb } from './GovAiOrb'
 import s from './GovAiInput.module.css'
 
 type GovAiInputProps = {
@@ -49,7 +48,6 @@ export function GovAiInput({ value, onChange, onSend, busy, compact, placeholder
     >
       <span aria-hidden="true" className={s.glow} />
       <div className={s.field} onClick={() => ref.current?.focus()}>
-        {!typing && <GovAiOrb size={compact ? 24 : 28} />}
         <textarea
           key="sual"
           ref={ref}
