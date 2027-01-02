@@ -139,7 +139,52 @@ export const purposes = [
 export type Purpose = (typeof purposes)[number]['id']
 export const purposeText = (id: Purpose) => (id === 'diger' ? 'Digər' : `${purposes.find((item) => item.id === id)!.label} almaq üçün`)
 
-export const embassies = ['Fransa Səfirliyi', 'İtaliya Konsulluğu', 'İspaniya Səfirliyi', 'Almaniya Səfirliyi']
+/** In alphabetical order. Demo list; replace with the register of the Ministry of Foreign Affairs. */
+export const embassies: { label: string; also?: string }[] = [
+  { label: 'ABŞ Səfirliyi', also: 'Amerika Birləşmiş Ştatları USA' },
+  { label: 'Almaniya Səfirliyi' },
+  { label: 'Avstriya Səfirliyi' },
+  { label: 'Belarus Səfirliyi' },
+  { label: 'Belçika Səfirliyi' },
+  { label: 'Birləşmiş Ərəb Əmirlikləri Səfirliyi', also: 'BƏƏ Dubay' },
+  { label: 'Bolqarıstan Səfirliyi' },
+  { label: 'Böyük Britaniya Səfirliyi', also: 'İngiltərə UK' },
+  { label: 'Braziliya Səfirliyi' },
+  { label: 'Çexiya Səfirliyi', also: 'Çex' },
+  { label: 'Çin Səfirliyi' },
+  { label: 'Fransa Səfirliyi' },
+  { label: 'Gürcüstan Səfirliyi' },
+  { label: 'Hindistan Səfirliyi' },
+  { label: 'Xorvatiya Səfirliyi' },
+  { label: 'İspaniya Səfirliyi' },
+  { label: 'İsrail Səfirliyi' },
+  { label: 'İsveç Səfirliyi' },
+  { label: 'İsveçrə Səfirliyi' },
+  { label: 'İtaliya Konsulluğu' },
+  { label: 'Koreya Respublikası Səfirliyi', also: 'Cənubi Koreya' },
+  { label: 'Qazaxıstan Səfirliyi' },
+  { label: 'Qətər Səfirliyi' },
+  { label: 'Qırğızıstan Səfirliyi' },
+  { label: 'Latviya Səfirliyi' },
+  { label: 'Litva Səfirliyi' },
+  { label: 'Macarıstan Səfirliyi' },
+  { label: 'Misir Səfirliyi' },
+  { label: 'Moldova Səfirliyi' },
+  { label: 'Niderland Səfirliyi', also: 'Hollandiya' },
+  { label: 'Özbəkistan Səfirliyi' },
+  { label: 'Pakistan Səfirliyi' },
+  { label: 'Polşa Səfirliyi' },
+  { label: 'Rumıniya Səfirliyi' },
+  { label: 'Rusiya Səfirliyi' },
+  { label: 'Serbiya Səfirliyi' },
+  { label: 'Səudiyyə Ərəbistanı Səfirliyi' },
+  { label: 'Slovakiya Səfirliyi' },
+  { label: 'Türkiyə Səfirliyi' },
+  { label: 'Türkmənistan Səfirliyi' },
+  { label: 'Ukrayna Səfirliyi' },
+  { label: 'Yaponiya Səfirliyi' },
+  { label: 'Yunanıstan Səfirliyi' },
+]
 
 const PHONE_LENGTH = 9
 

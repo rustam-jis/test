@@ -1,0 +1,96 @@
+.root {
+  position: relative;
+}
+
+/* Room for the icon on the right */
+.field {
+  position: relative;
+  padding-right: 56px;
+}
+
+.icon,
+.clear {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.icon {
+  right: var(--space-md);
+  color: var(--color-icon-secondary);
+  pointer-events: none;
+}
+
+/* 44 to press, the icon on the same spot */
+.clear {
+  right: var(--space-4xs);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+
+/* The list of Dropdown, as wide as the field */
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(64px + var(--space-2xs));
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 0 0 var(--stroke-2xs) var(--color-border-primary);
+}
+
+/* Half a row at the bottom shows that there is more */
+.list {
+  max-height: 250px;
+  margin: 0;
+  padding: var(--space-2xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.list:empty {
+  display: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-xl);
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2);
+  letter-spacing: var(--font-letter-spacing-dense);
+  cursor: pointer;
+}
+
+.active {
+  background: var(--color-surface-quaternary);
+}
+
+.option[aria-selected='true'] {
+  color: var(--color-on-surface-quaternary);
+  font: var(--type-body-2-bold);
+}
+
+.empty {
+  padding: var(--space-md);
+  color: var(--color-on-surface-secondary);
+  font: var(--type-caption-1);
+}
+
+.emptyTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-2-bold);
+}

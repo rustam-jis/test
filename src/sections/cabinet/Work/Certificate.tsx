@@ -6,6 +6,7 @@ import { Button } from '../../../components/Button/Button'
 import { Chip } from '../../../components/Chip/Chip'
 import { GovAiPanel } from '../../../components/GovAi/GovAiPanel'
 import { ListFields } from '../../../components/ListItem/ListItem'
+import { SearchSelect } from '../../../components/SearchSelect/SearchSelect'
 import { Stepper } from '../../../components/Stepper/Stepper'
 import { TextField } from '../../../components/TextField/TextField'
 import { workHref } from '../../../data/cabinetHome'
@@ -212,13 +213,14 @@ export function CertificateView() {
                       </Chip>
                     </Choice>
                     {addressed && visa && (
-                      <Choice id="arayis-sefirlik" label="Səfirlik və ya konsulluq">
-                        {embassies.map((item) => (
-                          <Chip key={item} selected={item === recipient} onClick={() => setRecipient(item)}>
-                            {item}
-                          </Chip>
-                        ))}
-                      </Choice>
+                      <SearchSelect
+                        label="Səfirlik və ya konsulluq"
+                        placeholder="Ölkənin adını yazın"
+                        options={embassies}
+                        value={recipient}
+                        onChange={setRecipient}
+                        emptyNote="Adı yoxlayın və ya təqdimat formasında “Ümumi” seçin."
+                      />
                     )}
                     {addressed && purpose && !visa && <TextField label="Qurumun adı" placeholder="Arayışı verəcəyiniz yer" autoComplete="off" maxLength={80} value={recipient} onChange={setRecipient} />}
                     <Button type="submit" size="large" disabled={!purposeReady}>

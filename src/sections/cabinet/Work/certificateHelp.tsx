@@ -68,7 +68,7 @@ export function helpFor(now: Situation): PanelContext {
             tip: faq.form,
           }
         }
-        return { id: visa ? 'sefirlik' : 'qurum', title: 'Hara verəcəksiniz?', note: visa ? 'Səfirlik və ya konsulluğu seçin.' : 'Qurumun adını yazın.', faq: visa ? [faq.embassy, faq.form] : [faq.form] }
+        return { id: visa ? 'sefirlik' : 'qurum', title: 'Hara verəcəksiniz?', note: visa ? 'Ölkənin adını yazın, sonra siyahıdan seçin.' : 'Qurumun adını yazın.', faq: visa ? [faq.embassy, faq.form] : [faq.form] }
       }
       return { id: 'teyinat-tamam', title: 'Bu addım hazırdır', note: 'Növbəti addımda əlaqə nömrənizi yazacaqsınız.', faq: [faq.form, faq.change] }
     }
