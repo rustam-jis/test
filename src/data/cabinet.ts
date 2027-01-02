@@ -244,7 +244,7 @@ export const notifications: CabinetNotification[] = [
     text: 'Əmək müqaviləniz təsdiq üçün sizi gözləyir',
     meta: 'Kapital Bank ASC',
     illustration: dialogSignLayer,
-    action: { label: 'İmzala', href: `${cabinetBase}/senedler/muqavileler/m-114900` },
+    action: { label: 'İmzala', href: `${cabinetBase}/xidmetler/mesgulluq/m-114900` },
   },
 ]
 

@@ -1,5 +1,6 @@
 import type { LogoLayer } from '../components/Avatar/Avatar'
 import type { LozengeType } from '../components/Lozenge/Lozenge'
+import { cabinetBase } from '../lib/cabinetPath'
 import { catalogCategories, type CategoryWithServices } from './catalog'
 import { govLogos } from './homeV2'
 
@@ -201,7 +202,7 @@ export const workplaces: Workplace[] = [
       { label: 'İş stajı', value: '2 il 3 ay' },
       { label: 'Müqavilə bitir', value: '10.06.2027' },
     ],
-    notice: { tone: 'warning', text: 'Yeni müqavilə imza gözləyir', action: { label: 'İmzala', href: '#' } },
+    notice: { tone: 'warning', text: 'Yeni müqavilə imza gözləyir', action: { label: 'İmzala', href: `${cabinetBase}/xidmetler/mesgulluq/m-114900` } },
   },
   {
     id: 'studiya',

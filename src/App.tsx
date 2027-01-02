@@ -24,7 +24,7 @@ function Home({ path }: { path: string }) {
   return <HomeV6Page />
 }
 
-/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq, its workplaces and `/arayis` (İş yerinə dair arayış); `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/govai(/tarixce)` → GovAI chat and its history; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
+/** `/kabinet` → Şəxsi kabinet · Ana səhifə; `/kabinet/v2` → the same without the category cards; `…/xidmetler` → their Xidmətlər page; `…/xidmetler/mesgulluq/…` → Məşğulluq, `/arayis` (İş yerinə dair arayış) and a contract by its id (`/m-114900`); `…/bildirisler` → Bildirişlər; `…/odenisler(/sablonlar|/kommunal|/kommunal/azeriqaz…|/tarixce|/kartlar)` → Ödənişlər; `…/tarixce` → Tarixçəm; `…/govai(/tarixce)` → GovAI chat and its history; `…/senedler/…` → Sənədlərim and its inner pages; every other path → a Home version with the "mygov nədir?" button. */
 export function App() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === '/kabinet') return <CabinetPage />
@@ -37,7 +37,7 @@ export function App() {
   const payments = path.match(/^\/kabinet(?:\/v2)?\/odenisler(?:\/(sablonlar|kommunal|tarixce|kartlar)(?:\/([^/]+))?)?$/)
   if (payments) return <CabinetPaymentsPage view={payments[1] as PaymentsPageView | undefined} item={payments[2]} />
   const work = path.match(/^\/kabinet(?:\/v2)?\/xidmetler\/mesgulluq(?:\/([^/]+))?$/)
-  if (work) return <CabinetWorkPage jobId={work[1]} />
+  if (work) return <CabinetWorkPage item={work[1]} />
   const documents = path.match(/^\/kabinet(?:\/v2)?\/senedler(?:\/(.*))?$/)
   if (documents) return <CabinetDocumentsPage path={documents[1] ?? ''} />
   return (

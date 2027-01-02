@@ -7,7 +7,7 @@ import { matches } from '../components/SearchField/SearchField'
 import { catalogLifeEvents } from './catalog'
 import { documentHref, documentsBase, documentsOf, documentTypes } from './documents'
 import { searchCatalog } from './search'
-import { workServices } from './work'
+import { certificateHref, contractsService, workServices } from './work'
 
 /*
  * Ana səhifə search (Figma website 652:4734–6061): the citizen's services, documents and life events.
@@ -24,7 +24,7 @@ const powers = `${documentsBase}/etibarnameler`
 const popular: SearchRow[] = [
   { title: 'Qurumlarda təmsilçilik etibarnaməsi', icon: iconService, href: powers },
   { title: 'Nəqliyyat vasitəsindən istifadə üçün etibarnamənin verilməsi', icon: iconCar, href: powers },
-  { title: 'İş yeri haqqında arayış', icon: iconBriefcase, href: '#' },
+  { title: 'İş yeri haqqında arayış', icon: iconBriefcase, href: certificateHref },
 ]
 
 /** "Ən çox axtarılan": three on the first visit, two under the recent searches. */
@@ -35,7 +35,7 @@ const services: SearchRow[] = [
   popular[1],
   popular[0],
   popular[2],
-  ...workServices.map(({ title, subtitle, icon, href }) => ({ title, note: subtitle, icon, href })),
+  ...[contractsService, ...workServices].map(({ title, subtitle, icon, href }) => ({ title, note: subtitle, icon, href })),
 ]
 
 const documents: SearchRow[] = documentTypes.flatMap((type) =>

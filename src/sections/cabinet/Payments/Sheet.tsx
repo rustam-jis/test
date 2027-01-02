@@ -6,8 +6,8 @@ import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { cx } from '../../../lib/cx'
 import s from './Sheet.module.css'
 
-/** A dialog on desktop, a sheet from the bottom on phones. `label` — id of its title. */
-export function Sheet({ open, label, onClose, className, children }: { open: boolean; label: string; onClose: () => void; className?: string; children: ReactNode }) {
+/** A dialog on desktop, a sheet from the bottom on phones. `label` — id of its title. `narrow`: 380 wide, r24, no padding of its own. */
+export function Sheet({ open, label, onClose, narrow, className, children }: { narrow?: boolean; open: boolean; label: string; onClose: () => void; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current
@@ -19,13 +19,13 @@ export function Sheet({ open, label, onClose, className, children }: { open: boo
     <dialog
       ref={ref}
       aria-labelledby={label}
-      className={s.dialog}
+      className={cx(s.dialog, narrow && s.narrow)}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className={cx(s.body, className)}>{children}</div>
+      <div className={cx(!narrow && s.body, className)}>{children}</div>
     </dialog>
   )
 }

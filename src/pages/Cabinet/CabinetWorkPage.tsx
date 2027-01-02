@@ -1,22 +1,22 @@
-import { jobs } from '../../data/work'
-import { CertificateView } from '../../sections/cabinet/Work/Certificate'
-import { JobView, WorkView } from '../../sections/cabinet/Work/Work'
 import { GovAiAssistant } from '../../components/GovAi/GovAiAssistant'
+import { findContract } from '../../data/work'
+import { CertificateView } from '../../sections/cabinet/Work/Certificate'
+import { ContractView } from '../../sections/cabinet/Work/Contract'
+import { WorkView } from '../../sections/cabinet/Work/Work'
 import { CabinetLayout } from './CabinetLayout'
 
-/** Məlumatlar və xidmətlər · Məşğulluq (Figma 522:522); `arayis` — ordering a certificate, with GovAI beside it instead of the floating one; a job id — that workplace (522:1182). An unknown id shows the category. */
-export function CabinetWorkPage({ jobId }: { jobId?: string }) {
-  if (jobId === 'arayis') {
-    return (
-      <CabinetLayout current="xidmetler">
-        <CertificateView />
-      </CabinetLayout>
-    )
+/**
+ * Məlumatlar və xidmətlər · Məşğulluq; `arayis` — ordering a certificate, a contract id — that contract, both with GovAI beside
+ * them instead of the floating one. Any other address shows the category.
+ */
+export function CabinetWorkPage({ item }: { item?: string }) {
+  const contract = item ? findContract(item) : undefined
+  if (item === 'arayis' || contract) {
+    return <CabinetLayout current="xidmetler">{contract ? <ContractView contract={contract} /> : <CertificateView />}</CabinetLayout>
   }
-  const job = jobs.find((item) => item.id === jobId)
   return (
     <CabinetLayout current="xidmetler">
-      {job ? <JobView job={job} /> : <WorkView />}
+      <WorkView />
       <GovAiAssistant section="mesgulluq" />
     </CabinetLayout>
   )

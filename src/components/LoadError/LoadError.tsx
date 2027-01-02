@@ -10,18 +10,20 @@ type LoadErrorProps = {
   /** What did not load, for screen readers: several cards can fail at once. */
   subject: string
   onRetry: () => void
+  title?: string
+  note?: string
   /** `wide`: text on the left, the button on the right (full-width cards; stacked on phones). */
   layout?: 'stack' | 'wide'
 }
 
 /** The agency did not answer (Figma `kabinet / yüklənmə xətası`). "Yenilə" loads this one card again. */
-export function LoadError({ subject, onRetry, layout = 'stack' }: LoadErrorProps) {
+export function LoadError({ subject, onRetry, title = 'Məlumat yüklənmədi', note = 'Qurum hazırda cavab vermir, bir azdan yeniləyin', layout = 'stack' }: LoadErrorProps) {
   return (
     <div className={cx(s.error, layout === 'wide' && s.wide)}>
       <IconBig src={cloudOff} />
       <div className={s.text}>
-        <p className={s.title}>Məlumat yüklənmədi</p>
-        <p className={s.note}>Qurum hazırda cavab vermir, bir azdan yeniləyin</p>
+        <p className={s.title}>{title}</p>
+        <p className={s.note}>{note}</p>
       </div>
       <button
         type="button"

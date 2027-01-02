@@ -20,6 +20,7 @@ import { cabinetUser, formatManat } from '../../../data/cabinet'
 import { categories } from '../../../data/home'
 import { homeView, type HomeView } from '../../../data/cabinetHome'
 import { utilitiesHref } from '../../../data/cabinetPayments'
+import { certificateHref } from '../../../data/work'
 import { largeCategories, smallCategories, type HubStatus } from '../../../data/categoryHub'
 import { cabinetBase } from '../../../lib/cabinetPath'
 import { cx } from '../../../lib/cx'
@@ -198,7 +199,7 @@ function WorkCard({ view: { employment, cards } }: CardProps) {
       category={cards.work}
       action={
         !jobless && (
-          <Button href="#" variant="secondary">
+          <Button href={employment.kind === 'worker' ? certificateHref : '#'} variant="secondary">
             {employment.kind === 'worker' ? 'İş yeri arayışı al' : 'Pensiya arayışı al'}
           </Button>
         )

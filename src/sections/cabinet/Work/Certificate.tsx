@@ -9,11 +9,12 @@ import { ListFields } from '../../../components/ListItem/ListItem'
 import { Stepper } from '../../../components/Stepper/Stepper'
 import { TextField } from '../../../components/TextField/TextField'
 import { workHref } from '../../../data/cabinetHome'
-import { embassies, formatPhone, jobs, purposes, purposeText, readPhone, readyCertificate, servicesHref, validEmail, type Purpose } from '../../../data/work'
+import { embassies, formatPhone, jobs, purposes, purposeText, readPhone, readyCertificate, servicesHref, startJob, validEmail, type Purpose } from '../../../data/work'
 import { cx } from '../../../lib/cx'
 import { PageHead, PageTitle } from '../PageParts/PageParts'
 import { DoneStep, Facts } from '../Payments/FlowParts'
 import p from '../Payments/Payments.module.css'
+import { RatingDialog } from './Rating'
 import { answers, helpFor, steps, type Situation } from './certificateHelp'
 
 const order = ['terkib', 'teyinat', 'elaqe', 'tesdiq'] as const
@@ -33,7 +34,7 @@ const links = [
  */
 export function CertificateView() {
   const [step, setStep] = useState<Step>('terkib')
-  const [jobId, setJobId] = useState(jobs[0].id)
+  const [jobId, setJobId] = useState(startJob)
   const [withSalary, setWithSalary] = useState<boolean>()
   const [purpose, setPurpose] = useState<Purpose>()
   const [addressed, setAddressed] = useState<boolean>()
@@ -290,6 +291,8 @@ export function CertificateView() {
 
         <GovAiPanel context={helpFor(situation)} knows={answers} />
       </div>
+
+      {done && <RatingDialog />}
     </>
   )
 }

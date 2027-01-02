@@ -368,7 +368,7 @@ export const assistants = {
     note: 'İş yerinə dair arayışı sizin yerinizə hazırlaya bilərəm.',
     action: { label: 'Arayışı hazırla', href: askHref('arayis') },
     links: [
-      { label: 'Müqaviləni imzala', href: `${documentsBase}/muqavileler/m-114900` },
+      { label: 'Müqaviləni imzala', href: `${cabinetBase}/xidmetler/mesgulluq/m-114900` },
       { label: 'Əməkhaqqı kartını dəyiş', href: '#' },
       { label: 'Əmək pensiyasını hesabla', href: '#' },
     ],

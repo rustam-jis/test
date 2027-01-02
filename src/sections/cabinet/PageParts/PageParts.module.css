@@ -70,6 +70,16 @@
   letter-spacing: var(--font-letter-spacing-dense);
 }
 
+.expired {
+  border-top: var(--stroke-2xs) solid var(--color-border-primary);
+}
+
+.expiredTitle {
+  color: var(--color-on-surface-primary);
+  font: var(--type-body-1-bold);
+  letter-spacing: var(--font-letter-spacing-dense);
+}
+
 .toggleIcon {
   transition: transform 0.2s ease;
 }
@@ -191,6 +201,15 @@
   font: var(--type-title-3);
 }
 
+.large {
+  margin-bottom: var(--space-2xs);
+}
+
+.large .headTitle {
+  font: var(--type-title-2);
+  letter-spacing: var(--font-letter-spacing-denser);
+}
+
 .headSubtitle {
   color: var(--color-on-surface-secondary);
   font: var(--type-body-2);
@@ -210,5 +229,12 @@
   .headAside {
     flex-basis: 100%;
     padding-bottom: 0;
+  }
+  .large {
+    margin-bottom: 0;
+  }
+
+  .large .headTitle {
+    font: var(--type-title-3);
   }
 }

@@ -62,7 +62,7 @@ export const allNotifications: CitizenNotification[] = [
     date: '16 dekabr 2026',
     time: '15:30',
     unread: true,
-    action: { label: 'İmzaya keç', href: `${documentsBase}/muqavileler/m-114900` },
+    action: { label: 'İmzaya keç', href: `${cabinetBase}/xidmetler/mesgulluq/m-114900` },
   },
   {
     id: 'cerime',

@@ -118,16 +118,17 @@ export function ListItems({ children, label, columns, grid, framed }: { children
   )
 }
 
-export type ListField = { label: string; value: string; /** The value in red: a debt. */ negative?: boolean }
+export type ListField = { label: string; value: string; /** The value in red: a debt. */ negative?: boolean; /** Takes the whole row: a long value, or one that starts a new pair. */ wide?: boolean; /** A 40px icon button on the right of the cell. */ action?: ReactNode }
 
 /** Kit `list_item` with combination=subtitle + title and no leading: label above its value, two columns. `compact` — the kit's compact=yes, bold=yes: 64 high cells, two in a row on phones too. */
 export function ListFields({ fields, compact, className }: { fields: ListField[]; compact?: boolean; className?: string }) {
   return (
     <dl className={cx(s.fields, compact && s.compact, className)}>
       {fields.map((field) => (
-        <div key={field.label} className={s.field}>
+        <div key={field.label} className={cx(s.field, field.wide && s.wideField, field.action !== undefined && s.withAction)}>
           <dt className={s.subtitle}>{field.label}</dt>
           <dd className={cx(s.value, field.negative && s.negative)}>{field.value}</dd>
+          {field.action !== undefined && <dd className={s.fieldAction}>{field.action}</dd>}
         </div>
       ))}
     </dl>

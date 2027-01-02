@@ -4,6 +4,7 @@ import { Button } from '../../../components/Button/Button'
 import { MaskIcon } from '../../../components/MaskIcon/MaskIcon'
 import { SegmentedControl } from '../../../components/SegmentedControl/SegmentedControl'
 import { formatManat } from '../../../data/cabinet'
+import { certificateHref } from '../../../data/work'
 import {
   familyMembers,
   homes,
@@ -104,7 +105,7 @@ function WorkCard({ category }: CardProps) {
     <HubCard
       category={category}
       action={
-        <Button href="#" variant="secondary">
+        <Button href={certificateHref} variant="secondary">
           İş yeri arayışı al
         </Button>
       }

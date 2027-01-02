@@ -35,13 +35,13 @@ export function PageIntro({ title, actions, compact, children }: { title: string
   )
 }
 
-/** White card; with a title it becomes a named section. Kit list items inside bring their own 16px padding. */
-export function Card({ id, title, action, children }: { children?: ReactNode } & ({ id: string; title: string; action?: ReactNode } | { id?: never; title?: never; action?: never })) {
+/** White card; with a title it becomes a named section. Kit list items inside bring their own 16px padding. `small`: the title in heading-2. */
+export function Card({ id, title, action, small, children }: { children?: ReactNode; small?: boolean } & ({ id: string; title: string; action?: ReactNode } | { id?: never; title?: never; action?: never })) {
   if (!title) return <div className={s.card}>{children}</div>
   return (
     <section aria-labelledby={id} className={s.card}>
       <div className={s.cardHeader}>
-        <PageTitle id={id}>{title}</PageTitle>
+        <PageTitle id={id} small={small}>{title}</PageTitle>
         {action}
       </div>
       {children}
@@ -74,10 +74,10 @@ export function PageHeader({ links, title, status, action, loose }: { links: { l
  * Figma `kabinet / səhifə başlığı` (715:6534), levels 2 and 3: breadcrumb, then title-3 with an optional line under it.
  * It starts with the back button, or with `mark` (a 48px icon or logo) in its place. `aside` (a stepper) stands at the right end of the title row, under it on phones. Used by Ödənişlər so far.
  */
-export function PageHead({ links, title, subtitle, mark, aside }: { links: { label: string; href: string }[]; title: string; subtitle?: string; mark?: ReactNode; aside?: ReactNode }) {
+export function PageHead({ links, title, subtitle, mark, aside, large }: { /** title-2, for a category page (Məşğulluq); 32 to the content instead of 24. */ large?: boolean; links: { label: string; href: string }[]; title: string; subtitle?: string; mark?: ReactNode; aside?: ReactNode }) {
   const parent = links[links.length - 1]
   return (
-    <header className={s.head}>
+    <header className={cx(s.head, large && s.large)}>
       <Breadcrumb links={links} current={title} />
       <div className={s.headRow}>
         {mark ?? <IconButton icon={arrowLeft} label={`Geri: ${parent.label}`} href={parent.href} className={s.back} />}
@@ -91,23 +91,34 @@ export function PageHead({ links, title, subtitle, mark, aside }: { links: { lab
   )
 }
 
-/** "Müddəti bitmiş" — closed until asked for. */
-export function ExpiredCard({ count, children }: { count: number; children: ReactNode }) {
+/** "Müddəti bitmiş" — closed until asked for. `inside`: the last row of the card that holds the current ones (Məşğulluq). */
+export function ExpiredCard({ count, inside, children }: { count: number; inside?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  return (
-    <Card
-      id="muddeti-bitmis"
-      title="Müddəti bitmiş"
-      action={
-        <button type="button" aria-expanded={open} aria-controls="muddeti-bitmis-siyahi" className={s.toggle} onClick={() => setOpen(!open)}>
-          {open ? 'Gizlət' : `Hamısı (${count})`}
-          <MaskIcon src={chevronDown} size={20} className={cx(s.toggleIcon, open && s.toggleOpen)} />
-        </button>
-      }
-    >
-      <div id="muddeti-bitmis-siyahi" hidden={!open}>
-        {children}
+  const toggle = (
+    <button type="button" aria-expanded={open} aria-controls="muddeti-bitmis-siyahi" className={s.toggle} onClick={() => setOpen(!open)}>
+      {open ? 'Gizlət' : `Hamısı (${count})`}
+      <MaskIcon src={chevronDown} size={20} className={cx(s.toggleIcon, open && s.toggleOpen)} />
+    </button>
+  )
+  const list = (
+    <div id="muddeti-bitmis-siyahi" hidden={!open}>
+      {children}
+    </div>
+  )
+  if (inside) {
+    return (
+      <div className={s.expired}>
+        <div className={s.cardHeader}>
+          <h3 className={s.expiredTitle}>Müddəti bitmiş</h3>
+          {toggle}
+        </div>
+        {list}
       </div>
+    )
+  }
+  return (
+    <Card id="muddeti-bitmis" title="Müddəti bitmiş" action={toggle}>
+      {list}
     </Card>
   )
 }

@@ -3,10 +3,9 @@ import type { ListField } from '../components/ListItem/ListItem'
 import { cabinetBase } from '../lib/cabinetPath'
 import { workHref } from './cabinetHome'
 import { workplaces } from './categoryHub'
-import { documentHref, documentTypes, typeHref, type CitizenDocument } from './documents'
+import { documentHref, documentTypes, NEW, typeHref, type CitizenDocument } from './documents'
 
 import iconCalculator from '../assets/cabinet/icons/captions-24.svg'
-import iconCard from '../assets/cabinet/icons/credit-card-24.svg'
 import iconAccount from '../assets/cabinet/icons/file-chart-column-increasing-24.svg'
 import iconCertificate from '../assets/cabinet/icons/file-check-corner-24.svg'
 import iconContract from '../assets/cabinet/icons/file-pen-line-24.svg'
@@ -19,8 +18,7 @@ import iconUserStar from '../assets/cabinet/icons/user-star-24.svg'
 import iconWallet from '../assets/cabinet/icons/wallet-minimal-24.svg'
 
 /*
- * Məlumatlar və xidmətlər · Məşğulluq (Figma 522:522 and 522:1182), after the mobile kit's `category / work` and
- * `work / work_details`. Demo data; replace with the cabinet API.
+ * Məlumatlar və xidmətlər · Məşğulluq (Figma KwvFUEN7PmgmTli9lBhUzL, 1:5). Demo data; replace with the cabinet API.
  */
 
 export const servicesHref = `${cabinetBase}/xidmetler`
@@ -29,49 +27,99 @@ const contracts = documentTypes.find((type) => type.id === 'muqavileler')!
 const certificates = documentTypes.find((type) => type.id === 'arayislar')!
 const allContracts = contracts.categories.find((category) => category.id === 'is')!.documents
 
+/* ── Demo variations ─────────────────────────────────── */
+
+/**
+ * Which variation of the page is shown (Figma Məşğulluq 1:5): `?hal=2-is-yeri | yoxdur | yuklenir | xeta | sehife-xetasi`.
+ * Demo only; without it — one workplace.
+ */
+const variations = ['2-is-yeri', 'yoxdur', 'yuklenir', 'xeta', 'sehife-xetasi'] as const
+export type WorkVariation = (typeof variations)[number]
+const query = new URLSearchParams(window.location.search)
+export const workVariation = variations.find((name) => name === query.get('hal'))
+
+/* ── İş yerləri ───────────────────────────────────────── */
+
 export type Job = {
   id: string
   employer: string
   position: string
+  /** Under the employer in the selector. */
+  role: string
   experience: string
   status: { label: string; type: LozengeType }
-  href: string
   details: ListField[]
-  contracts: CitizenDocument[]
 }
 
-/** What the employer reports; the rest of a job is the same data as on Ana səhifə. */
-const reported: Record<string, ListField[]> = {
-  kapital: [
-    { label: 'İşəgötürənin tam adı', value: 'Kapital Bank Açıq Səhmdar Cəmiyyəti' },
-    { label: 'Struktur bölmənin adı', value: 'İnsan resurslarının idarə edilməsi departamenti' },
-    { label: 'Vəzifə / peşənin adı', value: 'İnsan resursları üzrə baş mütəxəssis' },
-    { label: 'Əmək müqaviləsinin müddətinin növü', value: 'İllik' },
-    { label: 'Əmək müqaviləsinin bağlandığı tarix', value: '10.06.2026' },
-    { label: 'Əmək müqaviləsinin bitdiyi tarix', value: '10.06.2027' },
-    { label: 'Aylıq əməkhaqqı', value: '2 500,00 ₼' },
-  ],
+const kapital = workplaces.find((place) => place.id === 'kapital')!
+
+const everyJob: Job[] = [
+  {
+    // The same workplace as on Ana səhifə
+    id: kapital.id,
+    employer: kapital.employer,
+    position: kapital.position,
+    role: 'Baş mütəxəssis',
+    experience: kapital.facts[0].value,
+    status: kapital.status,
+    details: [
+      { label: 'İşəgötürənin tam adı', value: 'Kapital Bank Açıq Səhmdar Cəmiyyəti' },
+      { label: 'Struktur bölmənin adı', value: 'İnsan resurslarının idarə edilməsi departamenti' },
+      { label: 'Əmək müqaviləsinin müddətinin növü', value: 'İllik' },
+      { label: 'Aylıq əməkhaqqı', value: '2 500,00 ₼' },
+      { label: 'Əmək müqaviləsinin bağlandığı tarix', value: '10.06.2026' },
+      { label: 'Əmək müqaviləsinin bitdiyi tarix', value: '10.06.2027' },
+    ],
+  },
+  {
+    id: 'jeyhun',
+    employer: 'Jeyhun Imanov Studio',
+    position: 'Layihə meneceri',
+    role: 'Layihə meneceri',
+    experience: '9 ay',
+    status: { label: 'Qüvvədədir', type: 'positive' },
+    details: [
+      { label: 'İşəgötürənin tam adı', value: 'Jeyhun Imanov Studio' },
+      { label: 'Struktur bölmənin adı', value: 'Layihələrin idarə edilməsi' },
+      { label: 'Əmək müqaviləsinin müddətinin növü', value: 'İllik' },
+      { label: 'Aylıq əməkhaqqı', value: '1 500,00 ₼' },
+      { label: 'Əmək müqaviləsinin bağlandığı tarix', value: '01.03.2026' },
+      { label: 'Əmək müqaviləsinin bitdiyi tarix', value: '01.03.2027' },
+    ],
+  },
+]
+
+export const jobs = workVariation === '2-is-yeri' ? everyJob : everyJob.slice(0, 1)
+
+/** The workplace named in the address (`?is-yeri=`), or the first one. */
+export const startJob = (jobs.find((job) => job.id === query.get('is-yeri')) ?? jobs[0]).id
+
+/* ── Əmək müqavilələri ────────────────────────────────── */
+
+/** Each contract has its own page inside Məşğulluq: `…/mesgulluq/m-114900`. */
+export const contractHref = (contract: CitizenDocument) => `${workHref}/${contract.id}`
+export const newContractHref = `${typeHref(contracts)}/${NEW}#is`
+
+export const workContracts = allContracts.filter((contract) => everyJob.some((job) => job.employer === contract.party && jobs.includes(job)))
+export const findContract = (id: string) => allContracts.find((contract) => contract.id === id)
+
+/** What the contract page shows besides the document: demo amounts, only for the contracts that are drawn. */
+const salaries: Record<string, string> = { 'm-114900': '3 000,00 ₼', 'm-078110': '2 500,00 ₼' }
+
+export function contractFacts(contract: CitizenDocument) {
+  const employer = everyJob.find((job) => job.employer === contract.party)
+  return {
+    employer: employer?.details[0].value ?? contract.party ?? '',
+    number: contract.fields.find((field) => field.label === 'Müqavilənin nömrəsi')?.value ?? '',
+    salary: salaries[contract.id],
+  }
 }
-
-/** The same workplaces as in the Məşğulluq card ("1 iş yeri"). */
-export const jobs: Job[] = workplaces
-  .filter((place) => place.id in reported)
-  .map((place) => ({
-    id: place.id,
-    employer: place.employer,
-    position: place.position,
-    experience: place.facts[0].value,
-    status: place.status,
-    href: `${workHref}/${place.id}`,
-    details: reported[place.id],
-    contracts: allContracts.filter((contract) => contract.party === place.employer),
-  }))
-
-export const contractHref = (contract: CitizenDocument) => documentHref(contracts, contract)
 
 /* ── İş yerinə dair arayış ────────────────────────────── */
 
 export const certificateHref = `${workHref}/arayis`
+/** The certificate for this workplace; the variation goes along, or the second workplace would be lost. */
+export const jobCertificateHref = (job: Job) => (jobs.length > 1 ? `${certificateHref}?hal=${workVariation}&is-yeri=${job.id}` : certificateHref)
 export const certificatesHref = typeHref(certificates)
 export const contractsHref = `${typeHref(contracts)}#is`
 
@@ -113,8 +161,10 @@ export const workRequests: Row[] = [
   { title: 'İş yerinə dair arayış', subtitle: '12.10.2026 · Mərhələ 3 / 3', icon: iconCertificate, href: `${typeHref(certificates)}/r-101450`, status: { label: 'Sənəd hazırdır', type: 'positive' } },
 ]
 
+/** A service of its own only while there is no workplace: otherwise the contracts have their own card on the page. */
+export const contractsService: Row = { title: 'Əmək müqavilələrim', subtitle: 'Bütün müqavilələr, yeni müqavilənin bağlanması', icon: iconContract, href: `${typeHref(contracts)}#is` }
+
 export const workServices: Row[] = [
-  { title: 'Əmək müqavilələrim', subtitle: 'Bütün müqavilələr, yeni müqavilənin bağlanması', icon: iconContract, href: `${typeHref(contracts)}#is` },
   { title: 'Fərdi şəxsi hesab', subtitle: 'Məlumatlarım və arayışın alınması', icon: iconAccount, href: '#' },
   { title: 'Əmək pensiyası', subtitle: 'Məlumatlarım, pensiya kalkulyatoru', icon: iconWallet, href: '#' },
   { title: 'Məşğulluq', subtitle: 'Məlumatlarım və arayışın alınması', icon: iconRuler, href: '#' },
@@ -124,11 +174,6 @@ export const workServices: Row[] = [
   { title: 'Aktivlərlə təmin edilmə', icon: iconLayers, href: '#' },
   { title: 'İstehsalat zədəsi', icon: iconFlame, href: '#', status: { label: 'Yeni', type: 'positive' } },
   { title: 'Əməkhaqqını hesabla', icon: iconCalculator, href: '#' },
-]
-
-export const jobActions: Row[] = [
-  { title: 'İş yerinə dair arayış', icon: iconCertificate, href: certificateHref },
-  { title: 'Əməkhaqqı kartını dəyiş', icon: iconCard, href: '#' },
 ]
 
 export { iconContract }
